@@ -5,14 +5,49 @@ response does not guarantee a fast user interface.
 
 ## Experiments
 
-- **Baseline:** render 5,000 records using a standard Vue `v-for` loop.
-- **Pagination:** display the same dataset with client-side pagination, 30 records per page.
-- **Virtualization:** implement a virtual scroller with fixed-height rows.
+- **Baseline (implemented):** render 5,000 records using a standard Vue `v-for` loop.
+- **Pagination (planned):** display the same dataset with client-side pagination, 30 records per page.
+- **Virtualization (planned):** implement a virtual scroller with fixed-height rows.
 
-These experiments are planned. The project currently contains a shared, responsive
-dashboard and a deterministic dataset. The dashboard displays disabled experiment
-controls, unmeasured metrics, empty order headers, and an empty performance timeline.
-Data loading and rendering strategies will be connected in later tasks.
+The project contains a shared responsive dashboard, a deterministic dataset, and
+the Baseline experiment. Pagination and Virtualization remain interface previews.
+Network, JSON parsing, DOM update, and the timeline remain unmeasured.
+
+## Baseline experiment
+
+Open `/baseline` and click **Run experiment** to load the shared JSON through
+`fetchOrders`. No data is fetched on route entry. `BaselineView` owns a normal
+`ref<Order[]>([])`, an `idle` / `loading` / `success` / `error` state, and the active
+`AbortController`. Errors are displayed in English and Run experiment allows retrying.
+
+Each run clears the old records, waits for `nextTick` to remove the previous results
+table, and makes a fresh request. The complete response is assigned at once and
+rendered with `v-for` and `:key="order.id"`. The loaded table is a new component
+instance on every run. No custom caching, pagination, virtualization, batching,
+or skipped row rendering is used.
+
+`OrdersTable` is the shared native HTML table for future experiments. It contains
+the five column headers, fixed column widths, USD formatting, and status labels.
+Every order occupies one 40 px row inside a 360 px scroll container, with sticky
+headers and horizontal scrolling when needed. Cells use plain HTML and CSS. A
+single module-level `Intl.NumberFormat` instance is shared by table instances.
+
+Run experiment is disabled during loading; Reset remains available to cancel the
+request. Reset clears records, errors, row count, and scroll position by returning
+to the idle table. Unmounting cancels any in-flight request. Controller identity
+checks prevent late responses or errors from changing state after Reset or route
+navigation, even if a transport ignores cancellation.
+
+Rendered rows is populated after Vue's DOM update and matches the number of order
+rows, excluding headers and empty states. `nextTick` is used for DOM sequencing;
+it is not a measurement of paint or user-visible rendering time. AbortController
+cannot interrupt synchronous Vue rendering already executing on the main thread.
+
+Tests cover state transitions, retry, fresh nodes on rerun, cancellation, stale
+responses, and the complete 5,000-record dataset. The browser check confirmed
+5,000 body rows, 25,000 cells, 40 px sampled row heights, a sticky header, and no
+growth in page height after loading. Mobile checks at 390 px found no page-wide
+horizontal overflow. jsdom test durations are not browser performance results.
 
 ## Shared dashboard
 
@@ -26,16 +61,19 @@ All three experiment routes use the same components:
   `controls`, `metrics`, `table`, and `timeline` slots allow future experiments to
   reuse the shell while supplying their own implementations.
 - `ExperimentControls` accepts typed `disabled` and `loading` props and emits
-  `run` and `reset` events. Controls are disabled by default on every route.
+  `run` and `reset` events. Baseline enables these controls; the planned routes
+  retain disabled controls. Loading disables Run while keeping Reset available
+  when the control group is enabled.
 - `MetricsOverview` uses `MetricCard` for Network, JSON parsing, DOM update, and
   Rendered rows. Typed numeric props default to `null`, shown as a dash and
   Not measured. Zero is treated as a measured value.
-- `OrdersPanel` supplies native table headers and an empty state. A default slot
-  can replace the table area. `PerformanceTimeline` displays three empty stages.
+- `OrdersPanel` supplies the shell and status badge around `OrdersTable`. A default
+  slot can replace the table area; the table's `empty` slot supports idle, loading,
+  and error messages. `PerformanceTimeline` displays three empty stages.
 
 The dashboard uses the existing light theme tokens, locally bundled Inter,
-named Lucide imports, and shadcn-vue Button, Card, Badge, and Separator. It does
-not fetch the dataset, collect performance measurements, or simulate results.
+named Lucide imports, and shadcn-vue Button, Card, Badge, and Separator. Baseline
+fetches orders only on explicit runs. Performance measurements are not collected.
 
 Experiment cards form three columns from 768 px. Metrics use one column on narrow
 screens, two from 360 px, and four from 768 px. At 1024 px and above, the orders
@@ -139,7 +177,7 @@ src/components/ui/             Button, Card, Badge, Tabs, Tooltip, Separator
 src/components/layout/         Shared header, footer, and application layout
 src/components/experiments/    Experiment navigation, controls, and layout
 src/components/performance/    Metric cards, overview, and empty timeline
-src/components/orders/         Orders panel with native table headers and slot
+src/components/orders/         Orders panel and shared native 40 px row table
 src/composables/               Reserved for future composables
 src/experiments/
   baseline/BaselineView.vue
@@ -148,13 +186,14 @@ src/experiments/
 src/lib/utils.ts               Generated class-name utility export
 src/router/index.ts            Hash routes and root redirect
 src/types/order.ts             Shared Order and OrderStatus model
-src/utils/                     Reserved for future utilities
+src/utils/currency.ts          Single shared USD formatter
 src/App.vue                    Shared dashboard entry point
 src/main.ts                    Application entry point and local font
 tests/app.test.ts              Shell, redirect, navigation, and icon smoke test
 tests/orders-data.test.ts      Dataset model and byte-for-byte regeneration
 tests/orders-api.test.ts       Mock Fetch success and error paths
 tests/dashboard-components.test.ts  Shared component contracts and empty states
+tests/baseline.test.ts         Baseline lifecycle, cancellation, reruns, and 5,000 rows
 components.json                shadcn-vue configuration
 eslint.config.js               Flat ESLint configuration
 vite.config.ts                 Vue, Tailwind, alias, base path, and Vitest

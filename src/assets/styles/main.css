@@ -57,6 +57,12 @@
   --input: var(--border);
   --ring: var(--primary);
   --radius: 10px;
+  --status-completed-background: #ecfdf5;
+  --status-completed-foreground: #047857;
+  --status-pending-background: #fffbeb;
+  --status-pending-foreground: #92400e;
+  --status-cancelled-background: #fef2f2;
+  --status-cancelled-foreground: #b91c1c;
 }
 
 @layer base {
