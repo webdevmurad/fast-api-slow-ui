@@ -53,7 +53,8 @@ describe('application shell and hash routes', () => {
           .filter((p) => p.text() === 'Not measured'),
       ).toHaveLength(4)
       for (const control of wrapper.findAll('[aria-label="Experiment controls"] button')) {
-        expect(control.attributes('disabled')).toBeDefined()
+        if (path === '/baseline') expect(control.attributes('disabled')).toBeUndefined()
+        else expect(control.attributes('disabled')).toBeDefined()
       }
     }
     expect(

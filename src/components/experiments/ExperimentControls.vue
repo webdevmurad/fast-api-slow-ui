@@ -18,14 +18,18 @@ defineEmits<{ run: []; reset: [] }>()
       class="h-10 gap-2 px-4"
       @click="$emit('run')"
     >
-      <LoaderCircle v-if="loading" class="size-4" aria-hidden="true" />
+      <LoaderCircle
+        v-if="loading"
+        class="size-4 animate-spin motion-reduce:animate-none"
+        aria-hidden="true"
+      />
       <Play v-else class="size-4" aria-hidden="true" />
       {{ loading ? 'Running…' : 'Run experiment' }}
     </Button>
     <Button
       type="button"
       variant="outline"
-      :disabled="disabled || loading"
+      :disabled="disabled"
       class="h-10 gap-2 bg-surface px-4"
       @click="$emit('reset')"
     >

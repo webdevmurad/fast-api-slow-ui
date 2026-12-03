@@ -37,7 +37,9 @@ describe('shared experiment components', () => {
     expect(run!.attributes('aria-busy')).toBe('true')
     expect(run!.text()).toBe('Running…')
     expect(run!.attributes('disabled')).toBeDefined()
-    expect(reset!.attributes('disabled')).toBeDefined()
+    expect(reset!.attributes('disabled')).toBeUndefined()
+    await reset!.trigger('click')
+    expect(wrapper.emitted('reset')).toHaveLength(2)
   })
 
   it('allows a future table implementation to replace the entire empty state', () => {

@@ -6,7 +6,19 @@ import PerformanceTimeline from '@/components/performance/PerformanceTimeline.vu
 import OrdersPanel from '@/components/orders/OrdersPanel.vue'
 import { Badge } from '@/components/ui/badge'
 
-defineProps<{ title: string; description: string; number: string }>()
+withDefaults(
+  defineProps<{
+    title: string
+    description: string
+    number: string
+    notice?: string
+    ordersStatus?: string
+  }>(),
+  {
+    notice: 'Experiment controls will be enabled in a future update.',
+    ordersStatus: 'Awaiting experiment',
+  },
+)
 </script>
 
 <template>
@@ -31,8 +43,7 @@ defineProps<{ title: string; description: string; number: string }>()
         <Database class="size-3.5" aria-hidden="true" /> Shared dataset · 5,000 orders
       </p>
       <p class="flex items-center gap-1.5">
-        <Info class="size-3.5" aria-hidden="true" /> Experiment controls will be enabled in a future
-        update.
+        <Info class="size-3.5" aria-hidden="true" /> {{ notice }}
       </p>
     </div>
 
@@ -40,7 +51,7 @@ defineProps<{ title: string; description: string; number: string }>()
       <slot name="metrics"><MetricsOverview /></slot>
     </div>
     <div class="mt-6 grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <OrdersPanel><slot name="table" /></OrdersPanel>
+      <OrdersPanel :status="ordersStatus"><slot name="table" /></OrdersPanel>
       <slot name="timeline"><PerformanceTimeline /></slot>
     </div>
   </section>
