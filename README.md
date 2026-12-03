@@ -9,9 +9,53 @@ response does not guarantee a fast user interface.
 - **Pagination:** display the same dataset with client-side pagination, 30 records per page.
 - **Virtualization:** implement a virtual scroller with fixed-height rows.
 
-These experiments are planned. This initial version contains infrastructure, a
-minimal application shell, and route placeholders only. No datasets, tables,
-measurements, charts, or performance results are included.
+These experiments are planned. The project currently contains infrastructure, a
+minimal application shell, route placeholders, and a shared deterministic dataset.
+No tables, measurements, charts, or performance results are included.
+
+## Shared test data
+
+`public/data/orders.json` is the single source of synthetic orders for all three
+future experiments. The generated JSON is stored in the repository, so running
+the app does not require generation or a separate backend.
+
+Each of the 5,000 records follows `Order` in `src/types/order.ts`:
+
+| Field      | Type                                      | Meaning                                                       |
+| ---------- | ----------------------------------------- | ------------------------------------------------------------- |
+| `id`       | `number`                                  | Unique sequential ID from 1001 to 6000                        |
+| `customer` | `string`                                  | Synthetic English first and last name                         |
+| `product`  | `string`                                  | Product name from a fixed catalog                             |
+| `amount`   | `number`                                  | Positive amount, generated in integer cents ($1.00–$1,000.00) |
+| `status`   | `'completed' \| 'pending' \| 'cancelled'` | Order status                                                  |
+
+Regenerate the checked-in file explicitly:
+
+```sh
+pnpm generate:data
+```
+
+The dependency-free Node.js script `scripts/generate-orders.mjs` uses a 32-bit
+linear congruential generator with seed `0x5eed1234`, fixed name/product lists,
+and a fixed record count. It emits UTF-8 JSON with two-space indentation and LF
+line endings, preserved on checkout by `.gitattributes`. Repeated runs produce identical bytes. IDs do not depend on the
+random sequence. Amounts are generated as integer cents before conversion to
+numbers; JSON numbers may omit trailing fractional zeros. Customers may repeat;
+order IDs are unique. Changing the seed, catalogs, or algorithm changes the data.
+
+`fetchOrders(signal?: AbortSignal): Promise<Order[]>` in `src/api/orders.ts` loads
+the JSON with native Fetch using `${import.meta.env.BASE_URL}data/orders.json`
+(normally `/fast-api-slow-ui/data/orders.json`). It checks HTTP status and propagates
+network, JSON parsing, and cancellation errors. It performs no transformations,
+custom caching, artificial delays, or performance instrumentation. All experiments
+should call this function rather than import the JSON into JavaScript.
+
+A static HTTP resource keeps the input identical and avoids introducing a backend
+implementation into client-side rendering experiments. This dataset supports
+research into **client performance**, not backend performance or throughput. It
+does not simulate production API behavior. The HTTP server and browser retain
+their normal caching behavior. The loader trusts the checked-in data model;
+dataset tests validate every record instead of adding runtime schema validation.
 
 ## Stack
 
@@ -34,23 +78,26 @@ Open the local URL printed by Vite (normally
 
 ## Commands
 
-| Command             | Purpose                                                |
-| ------------------- | ------------------------------------------------------ |
-| `pnpm dev`          | Start the development server                           |
-| `pnpm build`        | Check types and build for production                   |
-| `pnpm preview`      | Serve the production build locally                     |
-| `pnpm typecheck`    | Check application, tests, and Vite configuration types |
-| `pnpm lint`         | Check ESLint rules                                     |
-| `pnpm lint:fix`     | Apply ESLint fixes                                     |
-| `pnpm format`       | Format source and configuration files                  |
-| `pnpm format:check` | Check formatting                                       |
-| `pnpm test`         | Run unit tests in watch mode                           |
-| `pnpm test:run`     | Run unit tests once                                    |
+| Command              | Purpose                                                |
+| -------------------- | ------------------------------------------------------ |
+| `pnpm dev`           | Start the development server                           |
+| `pnpm build`         | Check types and build for production                   |
+| `pnpm preview`       | Serve the production build locally                     |
+| `pnpm generate:data` | Regenerate the deterministic shared order dataset      |
+| `pnpm typecheck`     | Check application, tests, and Vite configuration types |
+| `pnpm lint`          | Check ESLint rules                                     |
+| `pnpm lint:fix`      | Apply ESLint fixes                                     |
+| `pnpm format`        | Format source and configuration files                  |
+| `pnpm format:check`  | Check formatting                                       |
+| `pnpm test`          | Run unit tests in watch mode                           |
+| `pnpm test:run`      | Run unit tests once                                    |
 
 ## Project layout
 
 ```text
-public/data/                   Reserved for future shared datasets
+public/data/orders.json        Shared dataset of 5,000 synthetic orders
+scripts/generate-orders.mjs    Seeded, explicit dataset generation
+src/api/orders.ts              Shared HTTP loader with optional cancellation
 src/assets/styles/main.css     Light theme tokens and Tailwind 4 integration
 src/components/ui/             Button, Card, Badge, Tabs, Tooltip, Separator
 src/composables/               Reserved for future composables
@@ -60,11 +107,13 @@ src/experiments/
   virtualization/VirtualizationView.vue
 src/lib/utils.ts               Generated class-name utility export
 src/router/index.ts            Hash routes and root redirect
-src/types/                     Reserved for shared types
+src/types/order.ts             Shared Order and OrderStatus model
 src/utils/                     Reserved for future utilities
 src/App.vue                    Minimal shell
 src/main.ts                    Application entry point and local font
 tests/app.test.ts              Shell, redirect, navigation, and icon smoke test
+tests/orders-data.test.ts      Dataset model and byte-for-byte regeneration
+tests/orders-api.test.ts       Mock Fetch success and error paths
 components.json                shadcn-vue configuration
 eslint.config.js               Flat ESLint configuration
 vite.config.ts                 Vue, Tailwind, alias, base path, and Vitest

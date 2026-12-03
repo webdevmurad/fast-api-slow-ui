@@ -1,0 +1,2 @@
+# Preserve byte-for-byte dataset reproducibility on Windows and Unix.
+public/data/orders.json text eol=lf
