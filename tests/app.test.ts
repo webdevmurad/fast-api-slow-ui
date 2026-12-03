@@ -51,11 +51,9 @@ describe('application shell and hash routes', () => {
         wrapper
           .findAll('section[aria-label="Performance metrics"] p')
           .filter((p) => p.text() === 'Not measured'),
-      ).toHaveLength(path === '/pagination' ? 3 : 4)
+      ).toHaveLength(path === '/baseline' ? 4 : 3)
       for (const control of wrapper.findAll('[aria-label="Experiment controls"] button')) {
-        if (path === '/baseline' || path === '/pagination')
-          expect(control.attributes('disabled')).toBeUndefined()
-        else expect(control.attributes('disabled')).toBeDefined()
+        expect(control.attributes('disabled')).toBeUndefined()
       }
     }
     expect(

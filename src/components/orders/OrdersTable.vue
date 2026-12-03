@@ -4,15 +4,28 @@ import { useTemplateRef } from 'vue'
 import type { Order, OrderStatus } from '@/types/order'
 import { usdFormatter } from '@/utils/currency'
 
-withDefaults(defineProps<{ orders: Order[]; loading?: boolean }>(), { loading: false })
+withDefaults(
+  defineProps<{
+    orders: Order[]
+    loading?: boolean
+    virtualWindow?: {
+      totalItems: number
+      startIndex: number
+      topSpacerHeight: number
+      bottomSpacerHeight: number
+    }
+  }>(),
+  { loading: false, virtualWindow: undefined },
+)
 
 const viewport = useTemplateRef<HTMLDivElement>('viewport')
+const header = useTemplateRef<HTMLTableSectionElement>('header')
 
 function scrollToTop() {
   if (viewport.value) viewport.value.scrollTop = 0
 }
 
-defineExpose({ scrollToTop })
+defineExpose({ scrollToTop, viewport, header })
 
 const statusLabels: Record<OrderStatus, string> = {
   completed: 'Completed',
@@ -30,7 +43,10 @@ const statusLabels: Record<OrderStatus, string> = {
     :aria-busy="loading"
     tabindex="0"
   >
-    <table class="orders-table">
+    <table
+      class="orders-table"
+      :aria-rowcount="virtualWindow ? virtualWindow.totalItems + 1 : undefined"
+    >
       <caption class="sr-only">
         Orders
       </caption>
@@ -41,7 +57,7 @@ const statusLabels: Record<OrderStatus, string> = {
         <col style="width: 120px" />
         <col style="width: 120px" />
       </colgroup>
-      <thead>
+      <thead ref="header">
         <tr>
           <th scope="col">ID</th>
           <th scope="col">Customer</th>
@@ -51,7 +67,19 @@ const statusLabels: Record<OrderStatus, string> = {
         </tr>
       </thead>
       <tbody>
-        <tr v-for="order in orders" :key="order.id">
+        <tr
+          v-if="virtualWindow"
+          class="virtual-spacer"
+          aria-hidden="true"
+          :style="{ height: `${virtualWindow.topSpacerHeight}px` }"
+        >
+          <td colspan="5" :style="{ height: `${virtualWindow.topSpacerHeight}px` }" />
+        </tr>
+        <tr
+          v-for="(order, index) in orders"
+          :key="order.id"
+          :aria-rowindex="virtualWindow ? virtualWindow.startIndex + index + 2 : undefined"
+        >
           <td>{{ order.id }}</td>
           <td>{{ order.customer }}</td>
           <td>{{ order.product }}</td>
@@ -61,6 +89,14 @@ const statusLabels: Record<OrderStatus, string> = {
               statusLabels[order.status]
             }}</span>
           </td>
+        </tr>
+        <tr
+          v-if="virtualWindow"
+          class="virtual-spacer"
+          aria-hidden="true"
+          :style="{ height: `${virtualWindow.bottomSpacerHeight}px` }"
+        >
+          <td colspan="5" :style="{ height: `${virtualWindow.bottomSpacerHeight}px` }" />
         </tr>
       </tbody>
     </table>
@@ -89,6 +125,8 @@ const statusLabels: Record<OrderStatus, string> = {
   width: 100%;
   min-width: 740px;
   table-layout: fixed;
+  /* Collapsed neighboring borders can give zero-height spacers a fractional height. */
+  border-collapse: separate;
   border-spacing: 0;
   font-size: 12px;
   text-align: left;
@@ -122,6 +160,13 @@ const statusLabels: Record<OrderStatus, string> = {
 .orders-table .amount {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.orders-table .virtual-spacer td {
+  padding: 0;
+  border: 0;
+  line-height: 0;
+  font-size: 0;
 }
 
 .orders-empty {
