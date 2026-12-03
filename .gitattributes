@@ -1,2 +1,2 @@
-# Preserve byte-for-byte dataset reproducibility on Windows and Unix.
-public/data/orders.json text eol=lf
+# Keep source formatting and dataset bytes stable on Windows and Unix.
+* text=auto eol=lf
