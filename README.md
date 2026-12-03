@@ -7,10 +7,10 @@ response does not guarantee a fast user interface.
 
 - **Baseline (implemented):** render 5,000 records using a standard Vue `v-for` loop.
 - **Pagination (implemented):** display the same dataset with client-side pagination, 30 records per page.
-- **Virtualization (planned):** implement a virtual scroller with fixed-height rows.
+- **Virtualization (implemented):** use a custom fixed-height virtual scroller with five overscan rows on either side.
 
 The project contains a shared responsive dashboard, a deterministic dataset, and
-the Baseline and Pagination experiments. Virtualization remains an interface preview.
+all three rendering experiments.
 Network, JSON parsing, DOM update, and the timeline remain unmeasured.
 
 ## Baseline experiment
@@ -84,6 +84,50 @@ cancellation, and stale responses. Browser checks at 1440, 768, and 390 px verif
 the first/last page DOM counts, keyboard navigation, Reset, reruns, and no
 page-wide overflow or console warnings/errors.
 
+## Custom virtual scrolling experiment
+
+Open `/virtualization` and click **Run experiment**. The full 5,000-record dataset
+is fetched once through `fetchOrders` and stored in a normal reactive array.
+Scrolling changes only the rendered slice and never initiates another request.
+
+- `calculateVirtualRange` in `src/utils/virtual-range.ts` is a pure TypeScript
+  function. It clamps the scroll offset, computes the first/last visible indices,
+  expands by five rows per side, clamps the render range to the dataset, and
+  calculates the two spacer heights. Each data row is 40 px; total virtual row
+  height is `totalItems * 40`.
+- `useVirtualScroll` owns scroll/viewport state and observes the container and
+  header with ResizeObserver. Row viewport height is `clientHeight - headerHeight`,
+  accounting for the sticky header and any horizontal scrollbar. Scroll handlers
+  read only scrollTop and perform constant-time range calculations; only the
+  small rendered slice is copied. There is no full-array scan, animation loop,
+  timer, or requestAnimationFrame callback to manage.
+- `VirtualizedOrdersTable` uses the existing `OrdersTable` for the same columns,
+  currency formatter, status styles, cell markup, fixed row height, and container
+  size as Baseline/Pagination. Two `aria-hidden` spacer rows surround the data
+  rows in tbody, with colspan 5 and zero padding, borders, and line height. Shared
+  `border-collapse: separate` and zero border spacing prevent collapsed neighboring
+  borders from giving a nominally zero-height spacer a fractional height.
+- Rendered rows reports the actual render-range length after Vue's DOM update,
+  excluding both spacers. aria-rowcount and aria-rowindex describe the complete
+  logical table to assistive technology. Other metrics and the timeline stay
+  Not measured.
+
+The request lifecycle matches Baseline/Pagination. Reset and rerun dispose the
+old table, scroll position, observer, and listener; unmount also aborts any active
+request. Guards ignore stale responses and errors. A new run waits for old DOM
+rows to be removed before fetching again. Empty/short arrays, zero-height or
+hidden containers, data shrinkage, partial rows, and viewport/header resizing
+are supported. Variable-height rows are outside this implementation's scope.
+
+Tests cover the pure range arithmetic, conserved spacer height, bounded DOM rows,
+resizing, latest-position scroll bursts, bounds, cancellation, stale responses,
+and observer/listener cleanup. Browser checks at 1440, 768, and 390 px confirmed
+40 px data rows, exact spacer heights, access to order 6000, Reset/rerun behavior,
+and no page-wide overflow or console warnings/errors. With the current desktop
+360 px container and 40 px header, 13 data rows are rendered at an edge and up to
+19 at fractional positions in the middle, plus two spacers. These counts describe
+DOM structure, not measured rendering speed.
+
 ## Shared dashboard
 
 All three experiment routes use the same components:
@@ -96,8 +140,8 @@ All three experiment routes use the same components:
   `controls`, `metrics`, `table`, and `timeline` slots allow future experiments to
   reuse the shell while supplying their own implementations.
 - `ExperimentControls` accepts typed `disabled` and `loading` props and emits
-  `run` and `reset` events. Baseline and Pagination enable these controls; Virtualization
-  retains disabled controls. Loading disables Run while keeping Reset available
+  `run` and `reset` events. All three experiments enable these controls.
+  Loading disables Run while keeping Reset available
   when the control group is enabled.
 - `MetricsOverview` uses `MetricCard` for Network, JSON parsing, DOM update, and
   Rendered rows. Typed numeric props default to `null`, shown as a dash and
@@ -107,8 +151,8 @@ All three experiment routes use the same components:
   and error messages. `PerformanceTimeline` displays three empty stages.
 
 The dashboard uses the existing light theme tokens, locally bundled Inter,
-named Lucide imports, and shadcn-vue Button, Card, Badge, and Separator. Baseline and Pagination
-fetch orders only on explicit runs. Performance measurements are not collected.
+named Lucide imports, and shadcn-vue Button, Card, Badge, and Separator. All three
+experiments fetch orders only on explicit runs. Performance measurements are not collected.
 
 Experiment cards form three columns from 768 px. Metrics use one column on narrow
 screens, two from 360 px, and four from 768 px. At 1024 px and above, the orders
@@ -212,8 +256,8 @@ src/components/ui/             Button, Card, Badge, Tabs, Tooltip, Separator
 src/components/layout/         Shared header, footer, and application layout
 src/components/experiments/    Experiment navigation, controls, and layout
 src/components/performance/    Metric cards, overview, and empty timeline
-src/components/orders/         Orders panel, shared 40 px row table, and pagination controls
-src/composables/               Reserved for future composables
+src/components/orders/         Shared table, pagination controls, and virtualized wrapper
+src/composables/useVirtualScroll.ts  Scroll state, ResizeObserver, and cleanup
 src/experiments/
   baseline/BaselineView.vue
   pagination/PaginationView.vue
@@ -222,6 +266,7 @@ src/lib/utils.ts               Generated class-name utility export
 src/router/index.ts            Hash routes and root redirect
 src/types/order.ts             Shared Order and OrderStatus model
 src/utils/currency.ts          Single shared USD formatter
+src/utils/virtual-range.ts     Pure fixed-height range and spacer calculations
 src/App.vue                    Shared dashboard entry point
 src/main.ts                    Application entry point and local font
 tests/app.test.ts              Shell, redirect, navigation, and icon smoke test
@@ -230,6 +275,8 @@ tests/orders-api.test.ts       Mock Fetch success and error paths
 tests/dashboard-components.test.ts  Shared component contracts and empty states
 tests/baseline.test.ts         Baseline lifecycle, cancellation, reruns, and 5,000 rows
 tests/pagination.test.ts       Page navigation, row counts, bounds, and request lifecycle
+tests/virtual-range.test.ts    Pure range arithmetic and boundary conditions
+tests/virtualization.test.ts   Virtual window, resize, lifecycle, and cleanup
 components.json                shadcn-vue configuration
 eslint.config.js               Flat ESLint configuration
 vite.config.ts                 Vue, Tailwind, alias, base path, and Vitest
