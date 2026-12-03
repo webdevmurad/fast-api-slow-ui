@@ -9,9 +9,45 @@ response does not guarantee a fast user interface.
 - **Pagination:** display the same dataset with client-side pagination, 30 records per page.
 - **Virtualization:** implement a virtual scroller with fixed-height rows.
 
-These experiments are planned. The project currently contains infrastructure, a
-minimal application shell, route placeholders, and a shared deterministic dataset.
-No tables, measurements, charts, or performance results are included.
+These experiments are planned. The project currently contains a shared, responsive
+dashboard and a deterministic dataset. The dashboard displays disabled experiment
+controls, unmeasured metrics, empty order headers, and an empty performance timeline.
+Data loading and rendering strategies will be connected in later tasks.
+
+## Shared dashboard
+
+All three experiment routes use the same components:
+
+- `AppLayout` combines `AppHeader`, `AppFooter`, `ExperimentNavigation`, and the
+  router view. Active experiment cards use Vue Router state, `aria-current`, a
+  checkmark, and a visible Selected label. Comparison and How it works are marked
+  Soon and disabled; the GitHub link points to this repository.
+- `ExperimentLayout` receives each route's title, description, and number. Named
+  `controls`, `metrics`, `table`, and `timeline` slots allow future experiments to
+  reuse the shell while supplying their own implementations.
+- `ExperimentControls` accepts typed `disabled` and `loading` props and emits
+  `run` and `reset` events. Controls are disabled by default on every route.
+- `MetricsOverview` uses `MetricCard` for Network, JSON parsing, DOM update, and
+  Rendered rows. Typed numeric props default to `null`, shown as a dash and
+  Not measured. Zero is treated as a measured value.
+- `OrdersPanel` supplies native table headers and an empty state. A default slot
+  can replace the table area. `PerformanceTimeline` displays three empty stages.
+
+The dashboard uses the existing light theme tokens, locally bundled Inter,
+named Lucide imports, and shadcn-vue Button, Card, Badge, and Separator. It does
+not fetch the dataset, collect performance measurements, or simulate results.
+
+Experiment cards form three columns from 768 px. Metrics use one column on narrow
+screens, two from 360 px, and four from 768 px. At 1024 px and above, the orders
+panel and timeline sit side by side; below that, the timeline follows the table.
+Horizontal scrolling is contained within the table region. Navigation links
+support Tab/Enter, visible keyboard focus, and a skip-to-content link.
+
+Browser checks were performed at viewport widths 1440, 768, and 390 px, including
+navigation, keyboard focus, table scrolling, and console errors. No page-wide
+horizontal overflow or console warnings/errors were observed. Unit tests cover
+all three routes without fetching orders, disabled/loading control behavior,
+metric zero values, and replacement of the empty table through its slot.
 
 ## Shared test data
 
@@ -100,6 +136,10 @@ scripts/generate-orders.mjs    Seeded, explicit dataset generation
 src/api/orders.ts              Shared HTTP loader with optional cancellation
 src/assets/styles/main.css     Light theme tokens and Tailwind 4 integration
 src/components/ui/             Button, Card, Badge, Tabs, Tooltip, Separator
+src/components/layout/         Shared header, footer, and application layout
+src/components/experiments/    Experiment navigation, controls, and layout
+src/components/performance/    Metric cards, overview, and empty timeline
+src/components/orders/         Orders panel with native table headers and slot
 src/composables/               Reserved for future composables
 src/experiments/
   baseline/BaselineView.vue
@@ -109,11 +149,12 @@ src/lib/utils.ts               Generated class-name utility export
 src/router/index.ts            Hash routes and root redirect
 src/types/order.ts             Shared Order and OrderStatus model
 src/utils/                     Reserved for future utilities
-src/App.vue                    Minimal shell
+src/App.vue                    Shared dashboard entry point
 src/main.ts                    Application entry point and local font
 tests/app.test.ts              Shell, redirect, navigation, and icon smoke test
 tests/orders-data.test.ts      Dataset model and byte-for-byte regeneration
 tests/orders-api.test.ts       Mock Fetch success and error paths
+tests/dashboard-components.test.ts  Shared component contracts and empty states
 components.json                shadcn-vue configuration
 eslint.config.js               Flat ESLint configuration
 vite.config.ts                 Vue, Tailwind, alias, base path, and Vitest

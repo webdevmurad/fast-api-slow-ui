@@ -1,0 +1,70 @@
+<script setup lang="ts">
+import { ArrowUpRight, FlaskConical, Github } from 'lucide-vue-next'
+import { RouterLink } from 'vue-router'
+import { Button } from '@/components/ui/button'
+</script>
+
+<template>
+  <header class="border-b bg-surface">
+    <div
+      class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-5 sm:px-8"
+    >
+      <RouterLink to="/baseline" class="flex min-w-0 items-center gap-3 rounded-lg focus-ring">
+        <span
+          class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+        >
+          <FlaskConical class="size-5" aria-hidden="true" />
+        </span>
+        <span>
+          <span class="block text-base font-semibold tracking-tight">Fast API, Slow UI</span>
+          <span class="block text-xs leading-5 text-muted-foreground"
+            >Frontend Performance Lab</span
+          >
+        </span>
+      </RouterLink>
+
+      <nav
+        aria-label="Primary navigation"
+        class="order-last flex w-full flex-wrap items-center gap-1 sm:gap-2 lg:order-none lg:w-auto"
+      >
+        <RouterLink
+          to="/baseline"
+          aria-current="true"
+          class="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-primary focus-ring"
+        >
+          Experiments
+        </RouterLink>
+        <Button
+          type="button"
+          variant="ghost"
+          disabled
+          class="gap-2 px-3 disabled:opacity-100 disabled:text-muted-foreground"
+        >
+          Comparison
+          <span class="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] font-medium">Soon</span>
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          disabled
+          class="gap-2 px-3 disabled:opacity-100 disabled:text-muted-foreground"
+        >
+          How it works
+          <span class="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] font-medium">Soon</span>
+        </Button>
+      </nav>
+
+      <a
+        href="https://github.com/webdevmurad/fast-api-slow-ui"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="View Fast API, Slow UI on GitHub (opens in a new tab)"
+        class="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted focus-ring"
+      >
+        <Github class="size-4" aria-hidden="true" />
+        GitHub
+        <ArrowUpRight class="size-3.5 text-muted-foreground" aria-hidden="true" />
+      </a>
+    </div>
+  </header>
+</template>

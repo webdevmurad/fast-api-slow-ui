@@ -1,9 +1,11 @@
+<script setup lang="ts">
+import ExperimentLayout from '@/components/experiments/ExperimentLayout.vue'
+</script>
+
 <template>
-  <section aria-labelledby="baseline-title">
-    <h2 id="baseline-title" class="text-xl font-semibold tracking-tight">Baseline</h2>
-    <p class="mt-2 text-sm leading-6 text-muted-foreground">
-      Planned: render 5,000 records with a standard Vue v-for loop.
-    </p>
-    <p class="mt-6 text-sm text-muted-foreground">This experiment is not implemented yet.</p>
-  </section>
+  <ExperimentLayout
+    title="Baseline"
+    number="01"
+    description="Render all 5,000 orders with a standard Vue v-for loop. The starting point for exploring the cost of a full DOM update."
+  />
 </template>

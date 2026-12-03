@@ -1,9 +1,11 @@
+<script setup lang="ts">
+import ExperimentLayout from '@/components/experiments/ExperimentLayout.vue'
+</script>
+
 <template>
-  <section aria-labelledby="pagination-title">
-    <h2 id="pagination-title" class="text-xl font-semibold tracking-tight">Pagination</h2>
-    <p class="mt-2 text-sm leading-6 text-muted-foreground">
-      Planned: display the same dataset using client-side pagination, 30 records per page.
-    </p>
-    <p class="mt-6 text-sm text-muted-foreground">This experiment is not implemented yet.</p>
-  </section>
+  <ExperimentLayout
+    title="Pagination"
+    number="02"
+    description="Display the shared dataset in pages of 30 orders. Explore how limiting the number of rendered rows affects the interface."
+  />
 </template>
