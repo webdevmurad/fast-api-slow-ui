@@ -6,11 +6,11 @@ response does not guarantee a fast user interface.
 ## Experiments
 
 - **Baseline (implemented):** render 5,000 records using a standard Vue `v-for` loop.
-- **Pagination (planned):** display the same dataset with client-side pagination, 30 records per page.
+- **Pagination (implemented):** display the same dataset with client-side pagination, 30 records per page.
 - **Virtualization (planned):** implement a virtual scroller with fixed-height rows.
 
 The project contains a shared responsive dashboard, a deterministic dataset, and
-the Baseline experiment. Pagination and Virtualization remain interface previews.
+the Baseline and Pagination experiments. Virtualization remains an interface preview.
 Network, JSON parsing, DOM update, and the timeline remain unmeasured.
 
 ## Baseline experiment
@@ -49,6 +49,41 @@ responses, and the complete 5,000-record dataset. The browser check confirmed
 growth in page height after loading. Mobile checks at 390 px found no page-wide
 horizontal overflow. jsdom test durations are not browser performance results.
 
+## Client-side pagination experiment
+
+Open `/pagination` and click **Run experiment**. The full dataset is loaded through
+one call to the same `fetchOrders` function used by Baseline. The complete array
+stays in a normal reactive `ref<Order[]>`; page changes do not make HTTP requests.
+
+The fixed page size is 30. A `ref` holds the current page; `computed` values provide
+the page count, start/end indices, and `orders.slice(startIndex, endIndex)` passed
+to the existing `OrdersTable`. For 5,000 orders, pages 1–166 contain 30 rows and
+page 167 contains 20. Only the current page's rows exist in the DOM. Baseline's
+row markup, formatting, 40 px heights, column widths, styles, and 360 px scroll
+container are shared without changes.
+
+`OrderPagination` uses existing shadcn-vue Buttons and Lucide icons for first,
+previous, next, last, and numbered page controls. At most five numbered buttons
+are shown. The active button has `aria-current="page"`; a live summary displays
+the current range and page count. Invalid page changes are ignored, boundary
+buttons are disabled, and vertical table scrolling resets after a page change.
+Horizontal scroll is preserved between pages. Controls wrap on narrow screens.
+
+The request lifecycle follows Baseline: idle/loading/success/error, explicit runs,
+retry, AbortController cancellation, and stale-response guards. Reset clears the
+dataset, page, errors, scroll, and results. Each rerun clears the previous table,
+waits for `nextTick`, refetches all orders, and starts on page 1. An empty successful
+response has no pagination controls or invalid ranges; short and exactly divisible
+datasets are supported.
+
+Rendered rows is 0 before loading and after Reset, and reflects only the current
+page after success (30 or 20 for the standard dataset). Other metrics and the
+timeline stay Not measured. Unit tests cover all 167 pages with one fetch call,
+empty/short/divisible datasets, navigation bounds, scroll resets, errors, retry,
+cancellation, and stale responses. Browser checks at 1440, 768, and 390 px verify
+the first/last page DOM counts, keyboard navigation, Reset, reruns, and no
+page-wide overflow or console warnings/errors.
+
 ## Shared dashboard
 
 All three experiment routes use the same components:
@@ -61,8 +96,8 @@ All three experiment routes use the same components:
   `controls`, `metrics`, `table`, and `timeline` slots allow future experiments to
   reuse the shell while supplying their own implementations.
 - `ExperimentControls` accepts typed `disabled` and `loading` props and emits
-  `run` and `reset` events. Baseline enables these controls; the planned routes
-  retain disabled controls. Loading disables Run while keeping Reset available
+  `run` and `reset` events. Baseline and Pagination enable these controls; Virtualization
+  retains disabled controls. Loading disables Run while keeping Reset available
   when the control group is enabled.
 - `MetricsOverview` uses `MetricCard` for Network, JSON parsing, DOM update, and
   Rendered rows. Typed numeric props default to `null`, shown as a dash and
@@ -72,8 +107,8 @@ All three experiment routes use the same components:
   and error messages. `PerformanceTimeline` displays three empty stages.
 
 The dashboard uses the existing light theme tokens, locally bundled Inter,
-named Lucide imports, and shadcn-vue Button, Card, Badge, and Separator. Baseline
-fetches orders only on explicit runs. Performance measurements are not collected.
+named Lucide imports, and shadcn-vue Button, Card, Badge, and Separator. Baseline and Pagination
+fetch orders only on explicit runs. Performance measurements are not collected.
 
 Experiment cards form three columns from 768 px. Metrics use one column on narrow
 screens, two from 360 px, and four from 768 px. At 1024 px and above, the orders
@@ -90,7 +125,7 @@ metric zero values, and replacement of the empty table through its slot.
 ## Shared test data
 
 `public/data/orders.json` is the single source of synthetic orders for all three
-future experiments. The generated JSON is stored in the repository, so running
+experiments. The generated JSON is stored in the repository, so running
 the app does not require generation or a separate backend.
 
 Each of the 5,000 records follows `Order` in `src/types/order.ts`:
@@ -177,7 +212,7 @@ src/components/ui/             Button, Card, Badge, Tabs, Tooltip, Separator
 src/components/layout/         Shared header, footer, and application layout
 src/components/experiments/    Experiment navigation, controls, and layout
 src/components/performance/    Metric cards, overview, and empty timeline
-src/components/orders/         Orders panel and shared native 40 px row table
+src/components/orders/         Orders panel, shared 40 px row table, and pagination controls
 src/composables/               Reserved for future composables
 src/experiments/
   baseline/BaselineView.vue
@@ -194,6 +229,7 @@ tests/orders-data.test.ts      Dataset model and byte-for-byte regeneration
 tests/orders-api.test.ts       Mock Fetch success and error paths
 tests/dashboard-components.test.ts  Shared component contracts and empty states
 tests/baseline.test.ts         Baseline lifecycle, cancellation, reruns, and 5,000 rows
+tests/pagination.test.ts       Page navigation, row counts, bounds, and request lifecycle
 components.json                shadcn-vue configuration
 eslint.config.js               Flat ESLint configuration
 vite.config.ts                 Vue, Tailwind, alias, base path, and Vitest
