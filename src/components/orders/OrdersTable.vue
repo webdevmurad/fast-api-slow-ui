@@ -1,9 +1,18 @@
 <script setup lang="ts">
 import { Inbox } from 'lucide-vue-next'
+import { useTemplateRef } from 'vue'
 import type { Order, OrderStatus } from '@/types/order'
 import { usdFormatter } from '@/utils/currency'
 
 withDefaults(defineProps<{ orders: Order[]; loading?: boolean }>(), { loading: false })
+
+const viewport = useTemplateRef<HTMLDivElement>('viewport')
+
+function scrollToTop() {
+  if (viewport.value) viewport.value.scrollTop = 0
+}
+
+defineExpose({ scrollToTop })
 
 const statusLabels: Record<OrderStatus, string> = {
   completed: 'Completed',
@@ -14,6 +23,7 @@ const statusLabels: Record<OrderStatus, string> = {
 
 <template>
   <div
+    ref="viewport"
     class="orders-viewport focus-ring"
     role="region"
     aria-label="Orders table, scroll to view more rows or columns"
