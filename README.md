@@ -1,10 +1,39 @@
 # Fast API, Slow UI — Frontend Performance Lab
 
-An educational, open-source lab exploring why a fast API response does not
-guarantee a fast user interface. All experiments load the same 5,000 orders and
-use a shared measurement lifecycle.
+## Overview
 
-## Run locally
+**A fast API response does not guarantee a fast user interface.** This educational
+frontend lab explores the client work that follows a response: body reading, JSON
+parsing, Vue updates, and DOM creation. Frontend developers can inspect three
+rendering strategies with the same 5,000 orders and shared measurement lifecycle.
+Browser frame opportunities and Long Tasks provide additional, limited context.
+
+> **Release status: blocked.** The [technical audit](docs/audit/technical-audit.md)
+> found a confirmed P1 issue (AUD-01): Long Task comparisons can use different end
+> boundaries when a frame estimate is unavailable. This release-preparation change
+> does not alter measurement methodology. Resolve and validate that finding before
+> approving publication or citing its comparative Long Task percentages.
+
+## Live demo
+
+[Open the existing published demo](https://webdevmurad.github.io/fast-api-slow-ui/).
+The address was confirmed by the repository's Pages configuration and an HTTP 200
+response on December 4, 2026. It is an existing published snapshot, currently served
+from `gh-pages`; it is not a deployment of this release-preparation checkout and
+may differ from current `dev`. It should not be treated as a validated benchmark
+build. No new public deployment has been performed for this change.
+
+## Features
+
+- Explicit manual runs, cancellation, Reset and retry for all three strategies.
+- Separate request/body, JSON parsing, DOM update and Time to DOM Ready measurements.
+- Bounded approximate frame estimation and feature-detected Long Tasks observation.
+- Named User Timing marks/measures and a timestamp-based performance timeline.
+- In-memory latest-result comparison and a sequential automated benchmark.
+- Median/Min–Max/availability, operation-specific relative values and CSS bar charts.
+- An English educational guide with diagrams, definitions and a DevTools workflow.
+
+## Getting started
 
 Requirements: Node.js `^22.18.0 || >=24.12.0` and pnpm 9.7.1 (pinned in
 `packageManager`).
@@ -43,6 +72,14 @@ All experiments retain their original rendering algorithms:
   container/header; scrolling reads scrollTop and updates only the small slice.
   Variable-height rows are outside this implementation's scope.
 
+| Characteristic                           | Baseline  | Pagination        | Virtualization            |
+| ---------------------------------------- | --------- | ----------------- | ------------------------- |
+| Received records / requests per run      | 5,000 / 1 | 5,000 / 1         | 5,000 / 1                 |
+| Stored array                             | Complete  | Complete          | Complete                  |
+| Rendered data rows                       | 5,000     | Up to 30          | Dynamic window + overscan |
+| Continuous scrolling through all records | Yes       | No; page controls | Yes                       |
+| Additional requests during navigation    | No        | No                | No                        |
+
 The shared native HTML table has 40 px data rows, a 360 px scroll container,
 sticky headers, fixed columns, USD formatting, and status labels. Headers and
 virtual spacer rows are excluded from order-row counts. Virtualization's existing
@@ -51,8 +88,9 @@ add forced layout reads.
 
 The light dashboard includes accessible navigation, keyboard focus, responsive
 metric cards, definition tooltips, compact measurement details, and a CSS timeline.
-Comparison is available at `/comparison`; the educational guide is at `/how-it-works`. No Pinia,
-persistent history, export, backend, or deployment automation is included.
+Comparison is available at `/comparison`; the educational guide is at `/how-it-works`.
+No Pinia, persistent result history, export or backend is included. CI/Pages
+automation is prepared below, with publication blocked until audit clearance.
 
 ## How it works guide
 
@@ -67,7 +105,7 @@ not a recorded result or a graph to scale.
 The responsive table of contents uses native buttons to scroll to and focus
 headings without changing the Vue Router hash. Code/table overflow stays inside
 keyboard-focusable regions. The page loads lazily and starts no measurements or
-requests; experiment algorithms, instrumentation and benchmark modes are unchanged.
+experiment data requests; experiment algorithms, instrumentation and benchmark modes are unchanged.
 Official Vue, MDN, web.dev and Chrome reference links were checked during this
 implementation. No profiling results or fabricated DevTools screenshots are added.
 
@@ -137,6 +175,11 @@ samples, never a sum of per-stage medians.
 The median reduces sensitivity to a single unusually high/low observation, but
 five runs do **not** establish statistical significance. Min–Max exposes the
 observed spread rather than claiming confidence bounds.
+
+The frame estimate has a 250 ms waiting deadline after DOM ready. Available values
+can therefore be a load-dependent subset, not a random sample. Do not interpret
+partial-availability frame medians as medians of every run. AUD-01 also limits
+relative Long Task comparisons when frame availability changes the window endpoint.
 
 For each timing metric, Baseline is the reference:
 
@@ -371,7 +414,94 @@ Static JSON keeps the input identical and avoids a separate backend implementati
 It supports research into **client performance**, not backend performance or
 throughput, and does not simulate production API behavior.
 
-## Development and verification
+## Benchmark results
+
+No publication-grade performance results are claimed in this README. The audit
+contains preliminary browser observations for investigation, not a final benchmark
+report: hardware and all profiling conditions were not recorded. Do not copy those
+numbers into a release as validated comparative evidence. Resolve AUD-01 and finish
+the raw timing/background-tab checks listed in the audit before collecting final
+results. A future result report must identify hardware, OS, browser version,
+production build/SHA, viewport, warmup/measured counts and measurement date.
+
+## Limitations
+
+This lab primarily studies initial dataset rendering. Static JSON is not a backend
+performance test. All strategies download/store the full array. Fixed-height
+virtualization does not establish a general scrolling or memory advantage. The lab
+does not separately measure Style, Layout, Paint, Rasterization or Composite, nor
+the exact arrival of pixels on a display. API support, timer precision, observer
+delivery, JIT, GC, network reuse, background load and profiling overhead limit
+reproducibility. The same row-count reduction need not produce a proportional
+reduction in total interface latency. Findings in a demonstration do not establish
+universal superiority for production applications.
+
+## CI and GitHub Pages
+
+The verified repository default branch is **dev**. `.github/workflows/ci-pages.yml`
+runs on pushes and pull requests to dev, with manual dispatch available. The verify
+job checks out code, installs pnpm from `packageManager` (9.7.1), sets up Node.js
+22.22.3 and a pnpm store cache keyed by `pnpm-lock.yaml`, then runs exactly one
+frozen-lockfile installation followed by typecheck, ESLint, Prettier, tests and a
+production build. Build also runs its existing typecheck. `VITE_APP_VERSION` is set
+to the checked-out GitHub SHA for measurement metadata.
+
+Actions are pinned to full commit SHAs of stable vendor releases verified on
+December 4, 2026: checkout 7.0.1, setup-node 7.2.0, pnpm/action-setup 6.1.1,
+configure-pages 6.0.0, upload-pages-artifact 5.0.0, deploy-pages 5.0.1. These Actions
+run on current GitHub-hosted Ubuntu runners; their internal Node runtime is
+separate from the project's configured Node version. No third-party deployment
+package or repository-write permission is used.
+
+### Release gate
+
+`.github/release-readiness.json` currently records `ready: false` and AUD-01.
+`scripts/check-release-readiness.mjs` exposes that status to the workflow; malformed
+or inconsistent records fail closed. While blocked, CI still verifies the project,
+but no Pages artifact is uploaded and the deployment job is skipped. Passing CI
+does **not** mean the audit blocker is resolved. The gate is a reviewed release
+record, not an automatic proof that measurement methodology is valid.
+
+After the finding is resolved and validated in a separate reviewed change, update
+the readiness record to `ready: true` with an empty blocker list. That change and
+the first publication require the owner's separate authorization. PRs and manual
+dispatches from feature branches cannot publish. Only a successful push/manual
+run on `refs/heads/dev`, with a clear gate, uploads **dist only** using the official
+Pages artifact action. The deploy job depends on verification and uses official
+configure-pages/deploy-pages with `pages: write`, `id-token: write` and the
+`github-pages` environment. CI otherwise has only `contents: read`. Concurrency
+keeps dev workflows ordered and serializes Pages deployment jobs.
+
+### First Actions deployment (not performed yet)
+
+1. Resolve AUD-01, complete its validation, and obtain owner approval for release.
+   Update the release gate in that reviewed change; do not flip it merely to make
+   deployment run.
+2. With separate authorization, push the preparation/fix changes through the normal
+   PR process to dev. This task itself does not create commits, push or deploy.
+3. In repository **Settings → Pages → Build and deployment → Source**, select
+   **GitHub Actions**. The setting was inspected as legacy `gh-pages`/root on
+   December 4, 2026 and has not been changed by this task.
+4. Ensure Actions is enabled, vendor actions are allowed, and the `github-pages`
+   environment permits dev. Review any existing environment protection rules;
+   satisfy required approvals rather than removing them. No personal token is
+   required in the workflow.
+5. After readiness is clear, push the approved change to dev or run **CI and GitHub
+   Pages** manually with **dev** selected. Check the verify, artifact upload and
+   deployment outcomes. The environment link is the deployment's authoritative URL.
+6. Smoke-test all hash routes, JS/CSS/local fonts, `data/orders.json`, favicon,
+   manual runs/Reset, Benchmark/Cancel and the guide at the published base path.
+   Inspect console/network for 404s before declaring the new release successful.
+
+Production configuration stays at Vite base `/fast-api-slow-ui/` and Router hash
+history. JSON loads via BASE_URL; HTML favicon uses the same base. No guessed
+canonical or Open Graph URL is configured. The current legacy demo's availability
+is not evidence that these new workflows have executed successfully.
+
+See [Vite's Pages guide](https://vite.dev/guide/static-deploy.html#github-pages) and
+[GitHub's custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+## Technology stack and verification
 
 Stack: Vue 3, TypeScript, Vite, Vue Router, Tailwind CSS 4, shadcn-vue/Reka UI,
 Lucide Vue Next, Vitest, ESLint, Prettier, and pnpm. Inter is bundled locally.
@@ -421,4 +551,25 @@ src/components/orders/                    Table, pagination and virtual wrapper
 src/experiments/                          Three rendering strategies
 scripts/generate-orders.mjs               Seeded dataset generator
 public/data/orders.json                   Checked-in shared data
+.github/workflows/                        CI and gated Pages publication
+.github/release-readiness.json            Explicit unresolved-release blocker record
+docs/audit/                              Technical audit and preliminary verification evidence
 ```
+
+## Further reading
+
+- [Vue: Reactivity in Depth](https://vuejs.org/guide/extras/reactivity-in-depth.html),
+  [Rendering Mechanism](https://vuejs.org/guide/extras/rendering-mechanism.html),
+  [Performance](https://vuejs.org/guide/best-practices/performance.html).
+- [MDN: Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API),
+  [Resource Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming),
+  [PerformanceObserver](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver).
+- [web.dev: Rendering performance](https://web.dev/articles/rendering-performance),
+  [Optimize long tasks](https://web.dev/articles/optimize-long-tasks/).
+- [Chrome DevTools: Performance reference](https://developer.chrome.com/docs/devtools/performance/reference/).
+
+## License
+
+No license file is currently included. A public repository is not itself a license
+grant. MIT is a proposed option for the owner to approve; no license or copyright
+holder has been assigned by this preparation task.

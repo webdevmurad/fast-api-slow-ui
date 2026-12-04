@@ -1,0 +1,6 @@
+{
+  "ready": false,
+  "blockingFindings": ["AUD-01"],
+  "audit": "docs/audit/technical-audit.md",
+  "note": "Release remains blocked until the Long Tasks comparison finding is resolved and validated in a separate reviewed change."
+}
