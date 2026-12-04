@@ -8,11 +8,12 @@ parsing, Vue updates, and DOM creation. Frontend developers can inspect three
 rendering strategies with the same 5,000 orders and shared measurement lifecycle.
 Browser frame opportunities and Long Tasks provide additional, limited context.
 
-> **Release status: blocked.** The [technical audit](docs/audit/technical-audit.md)
-> found a confirmed P1 issue (AUD-01): Long Task comparisons can use different end
-> boundaries when a frame estimate is unavailable. This release-preparation change
-> does not alter measurement methodology. Resolve and validate that finding before
-> approving publication or citing its comparative Long Task percentages.
+> **Release status: awaiting review and release approval.** Task 10.2 replaces the
+> AUD-01 mixed Long Task windows with methodology v2: `[fetchStart, domReady)`.
+> See the [validation report](docs/audit/aud-01-validation.md) and
+> [measurement policy](docs/measurement-methodology.md). Publication remains gated
+> off pending review, independent publication profiling and the owner's separate
+> release approval. Local automated and production-browser validation passed.
 
 ## Live demo
 
@@ -178,8 +179,9 @@ observed spread rather than claiming confidence bounds.
 
 The frame estimate has a 250 ms waiting deadline after DOM ready. Available values
 can therefore be a load-dependent subset, not a random sample. Do not interpret
-partial-availability frame medians as medians of every run. AUD-01 also limits
-relative Long Task comparisons when frame availability changes the window endpoint.
+partial-availability frame medians as medians of every run. Partial series are
+explicitly labelled; relative frame comparisons require five available estimates
+in both series. Long Task windows are independent of frame availability in v2.
 
 For each timing metric, Baseline is the reference:
 
@@ -276,7 +278,7 @@ identifies the run's wall-clock start; runId distinguishes successive runs.
 | Received records                      | Length of the complete parsed array from this request                                         |
 | Rendered rows / Initial rendered rows | Saved count at initial DOM ready, unaffected by later pagination/scrolling                    |
 | Current rendered rows                 | Live count after page or virtual-range changes                                                |
-| Long Tasks                            | Count of qualifying observed tasks overlapping the current measurement interval               |
+| Long Tasks                            | Count of tasks starting in [fetchStart, domReady), independently of rAF                       |
 | Total Long Task duration              | Sum of full durations of those tasks, not Total Blocking Time                                 |
 | Longest task                          | Maximum full duration of those tasks                                                          |
 | Transfer size                         | Resource Timing transferSize, in bytes, including response headers                            |
@@ -326,19 +328,37 @@ a missing entry is legitimately N/A. Timer precision restrictions also apply.
 
 PerformanceObserver is enabled only when supportedEntryTypes includes longtask.
 Observation begins before the measured interval, without buffered historical entries.
-The interval is **[fetchStart, estimated render opportunity)**, or **[fetchStart,
-domReady)** when the estimate is unavailable. Tasks with duration at least 50 ms
-are included when they overlap this interval at all. A task crossing either boundary
-contributes its **full duration**, not a clipped duration; duplicates with the same
-start/duration are ignored. Totals can therefore exceed the interval length.
+Methodology v2 always uses **[fetchStart, domReady)** for all three strategies.
+Tasks with duration at least 50 ms qualify only if their start is inside this
+half-open interval. A task starting before fetchStart is excluded even if it
+overlaps the interval. A qualifying task ending after DOM Ready contributes its
+**full duration**, without clipping. Starts at/after DOM Ready are excluded.
+Duplicates with the same start/duration are ignored. Totals can exceed the interval
+length and do not represent exact blocking time within it or all work before paint.
 
 Entries arrive asynchronously. Finalization drains takeRecords(), leaves a bounded
 100 ms delivery grace period, drains again, and disconnects. That grace is excluded
 from DOM update, Time to DOM Ready and estimated render opportunity. Timers cannot
 execute while the main thread is blocked, and bounded delivery cannot guarantee
 receipt of every future notification. Hidden/aborted finalization returns unavailable
-metrics rather than claiming zero. Unsupported observation likewise returns null;
-a supported completed collection with no qualifying tasks returns three zeros.
+metrics rather than claiming zero, even if visibility was lost before finalization
+and later restored. Failed queue reads also return null. Results record methodology
+version, boundaries, inclusion/duration/delivery policy and collection status
+(`collected`, `unsupported`, `incomplete`). A supported, uninterrupted bounded
+collection with no qualifying tasks returns three zeros; `collected` is not a
+guarantee that the browser will never deliver another entry later.
+
+Relative Long Task durations require matching supported v2 methodology and
+collected, finite measurements throughout both compared samples. Legacy/mixed or
+unavailable measurements show N/A without altering raw values. See the
+[measurement policy](docs/measurement-methodology.md) for precise rules.
+
+Manual runs monitor viewport and table-container dimensions until DOM Ready using
+resize events, ResizeObserver, and a final size check. Unavailable/failed container
+monitoring rejects the manual run rather than publishing an unguarded result. A detected
+change cancels the request/measurement and shows a retry explanation without
+replacing a saved successful result. Resizing during later observer delivery or
+after completion does not retroactively alter the saved result.
 
 Long Tasks can include unrelated page/browser work and are not exclusively Vue
 work. Their full durations are not Total Blocking Time. See the official
@@ -419,8 +439,9 @@ throughput, and does not simulate production API behavior.
 No publication-grade performance results are claimed in this README. The audit
 contains preliminary browser observations for investigation, not a final benchmark
 report: hardware and all profiling conditions were not recorded. Do not copy those
-numbers into a release as validated comparative evidence. Resolve AUD-01 and finish
-the raw timing/background-tab checks listed in the audit before collecting final
+numbers into a release as validated comparative evidence. Those numbers use the
+superseded Long Task methodology. Finish the raw timing/background-tab checks
+listed in the audit before collecting final
 results. A future result report must identify hardware, OS, browser version,
 production build/SHA, viewport, warmup/measured counts and measurement date.
 
@@ -455,11 +476,13 @@ package or repository-write permission is used.
 
 ### Release gate
 
-`.github/release-readiness.json` currently records `ready: false` and AUD-01.
+`.github/release-readiness.json` keeps publication disabled (`ready: false`).
+AUD-01 is resolved in Task 10.2; its blocker entry is cleared after local validation,
+while release review/approval remains pending.
 `scripts/check-release-readiness.mjs` exposes that status to the workflow; malformed
 or inconsistent records fail closed. While blocked, CI still verifies the project,
 but no Pages artifact is uploaded and the deployment job is skipped. Passing CI
-does **not** mean the audit blocker is resolved. The gate is a reviewed release
+does **not** alone establish measurement validity. The gate is a reviewed release
 record, not an automatic proof that measurement methodology is valid.
 
 After the finding is resolved and validated in a separate reviewed change, update
@@ -474,7 +497,8 @@ keeps dev workflows ordered and serializes Pages deployment jobs.
 
 ### First Actions deployment (not performed yet)
 
-1. Resolve AUD-01, complete its validation, and obtain owner approval for release.
+1. Review the Task 10.2 validation report, finish the independent timing checks,
+   and obtain owner approval for release.
    Update the release gate in that reviewed change; do not flip it merely to make
    deployment run.
 2. With separate authorization, push the preparation/fix changes through the normal

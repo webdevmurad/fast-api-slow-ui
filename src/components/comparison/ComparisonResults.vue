@@ -11,6 +11,7 @@ import {
 import type { ExperimentType } from '@/types/performance'
 import { statistics, relativeComparison } from '@/utils/statistics'
 import MetricHelp from '@/components/performance/MetricHelp.vue'
+import { compatibleLongTasks, measurementText } from '@/utils/measurement-policy'
 
 const props = defineProps<{
   runs: Partial<Record<ExperimentType, readonly ComparisonRun[]>>
@@ -40,9 +41,32 @@ function range(id: ExperimentType, key: MetricKey, unit: string) {
   return s.count ? `${displayMetric(s.min, unit)} – ${displayMetric(s.max, unit)}` : 'N/A'
 }
 function relative(id: ExperimentType, key: MetricKey) {
+  const baseline = props.runs.baseline ?? []
+  const optimized = props.runs[id] ?? []
+  if (key === 'totalLongTaskDuration' || key === 'longestTaskDuration') {
+    if (
+      !compatibleLongTasks([...baseline, ...optimized]) ||
+      [...baseline, ...optimized].some((run) => run[key] === null || !Number.isFinite(run[key])) ||
+      !baseline.length ||
+      !optimized.length
+    )
+      return measurementText.incompatible
+  }
+  if (
+    key === 'estimatedRenderOpportunity' &&
+    props.benchmark &&
+    (baseline.length !== 5 ||
+      optimized.length !== 5 ||
+      [...baseline, ...optimized].some((run) => run[key] === null || !Number.isFinite(run[key])))
+  )
+    return measurementText.incompleteFrames
   const comparison = relativeComparison(value('baseline', key), value(id, key))
   if (comparison.reduction === null) return 'Relative comparison N/A'
   return `${comparison.reduction.toFixed(1)}% reduction${comparison.speedup === null ? '; speedup N/A' : `; ${comparison.speedup.toFixed(2)}× speedup`}`
+}
+function partialEstimate(id: ExperimentType, key: MetricKey) {
+  const count = summaries.value[key]![id]!.count
+  return props.benchmark && key === 'estimatedRenderOpportunity' && count > 0 && count < 5
 }
 const charts = metrics.filter((m) =>
   ['domUpdateDuration', 'timeToDomReady', 'renderedRows'].includes(m.key),
@@ -192,6 +216,12 @@ function width(id: ExperimentType, key: MetricKey) {
                 :data-result-cell="`${metric.key}:${strategy.id}`"
               >
                 <p class="font-medium">{{ label(strategy.id, metric.key, metric.unit) }}</p>
+                <p
+                  v-if="partialEstimate(strategy.id, metric.key)"
+                  class="mt-1 text-muted-foreground"
+                >
+                  {{ measurementText.partial }}
+                </p>
                 <template v-if="benchmark && runs[strategy.id]?.length"
                   ><p class="mt-1 text-[11px] text-muted-foreground">
                     Min–Max: {{ range(strategy.id, metric.key, metric.unit) }}

@@ -24,6 +24,12 @@ class ResizeObserverMock {
   }
 }
 
+// Select the table observer by its target, independently of measurement guards.
+const tableObserver = () =>
+  ResizeObserverMock.instances.find((observer) =>
+    observer.observe.mock.calls.some(([target]) => (target as Element).matches('.orders-viewport')),
+  )!
+
 let viewportHeight = 360
 let headerHeight = 40
 let heightReads = 0
@@ -116,7 +122,7 @@ describe('custom virtual scrolling', () => {
     expect(dataRows()[0]!.attributes('aria-rowindex')).toBe('2')
     expect(rowsMetric().text()).toContain('13')
     expect(wrapper.text()).toContain('5,000 orders loaded')
-    expect(ResizeObserverMock.instances[0]!.observe).toHaveBeenCalledTimes(2)
+    expect(tableObserver().observe).toHaveBeenCalledTimes(2)
     expect(
       dataRows()[0]!
         .findAll('td')
@@ -164,16 +170,16 @@ describe('custom virtual scrolling', () => {
     await load()
     expect(dataRows()).toHaveLength(0)
     viewportHeight = 360
-    ResizeObserverMock.instances[0]!.resize()
+    tableObserver().resize()
     await flushPromises()
     expect(dataRows()).toHaveLength(13)
     viewportHeight = 240
-    ResizeObserverMock.instances[0]!.resize()
+    tableObserver().resize()
     await flushPromises()
     expect(dataRows()).toHaveLength(10)
     viewportHeight = 360
     headerHeight = 80
-    ResizeObserverMock.instances[0]!.resize()
+    tableObserver().resize()
     await flushPromises()
     expect(dataRows()).toHaveLength(12)
     expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -205,7 +211,7 @@ describe('custom virtual scrolling', () => {
     await scroll(100000)
     const element = wrapper.get('.orders-viewport').element
     const removeListener = vi.spyOn(element, 'removeEventListener')
-    const observer = ResizeObserverMock.instances[0]!
+    const observer = tableObserver()
     await resetButton().trigger('click')
     await flushPromises()
     expect(observer.disconnect).toHaveBeenCalledTimes(1)
@@ -220,7 +226,7 @@ describe('custom virtual scrolling', () => {
     await load()
     await scroll(100000)
     const oldTable = wrapper.get('table').element
-    const observer = ResizeObserverMock.instances[0]!
+    const observer = tableObserver()
     fetchMock.mockImplementationOnce(async () => {
       expect(dataRows()).toHaveLength(0)
       expect(wrapper.get('table').element).not.toBe(oldTable)
@@ -283,7 +289,7 @@ describe('custom virtual scrolling', () => {
 
   it('cleans up on unmount and aborts unfinished requests', async () => {
     await load()
-    const observer = ResizeObserverMock.instances[0]!
+    const observer = tableObserver()
     wrapper.unmount()
     expect(observer.disconnect).toHaveBeenCalledTimes(1)
     const request = deferredOrders()

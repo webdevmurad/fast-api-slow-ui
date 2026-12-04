@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { measurementText } from '@/utils/measurement-policy'
 const metrics = [
   {
     name: 'Network Duration',
@@ -50,15 +51,15 @@ const metrics = [
   },
   {
     name: 'Long Task Count',
-    how: 'PerformanceObserver entries of at least 50 ms overlapping the measured interval.',
+    how: measurementText.longTasks,
     meaning:
       'A supported collection with no qualifying tasks reports zero; unsupported or incomplete collection is N/A. Zero does not prove ideal responsiveness.',
   },
   {
     name: 'Total Long Task Duration',
-    how: 'Sum of full durations of the qualifying overlapping tasks.',
+    how: measurementText.longTasks,
     meaning:
-      'Not Total Blocking Time. Partially overlapping tasks count in full, so totals can exceed the interval; other application or browser work may contribute.',
+      'Not Total Blocking Time. Tasks starting inside the interval count in full even if they end later, so totals can exceed the interval; other application or browser work may contribute.',
   },
   {
     name: 'Longest Task Duration',

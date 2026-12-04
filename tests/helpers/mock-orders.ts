@@ -24,5 +24,12 @@ export async function timedFetchMock(
 beforeEach(() => {
   vi.stubGlobal('requestAnimationFrame', undefined)
   vi.stubGlobal('PerformanceObserver', undefined)
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  )
 })
 afterEach(() => vi.unstubAllGlobals())
