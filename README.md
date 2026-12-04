@@ -51,8 +51,25 @@ add forced layout reads.
 
 The light dashboard includes accessible navigation, keyboard focus, responsive
 metric cards, definition tooltips, compact measurement details, and a CSS timeline.
-Comparison is available at `/comparison`; How it works remains disabled. No Pinia,
+Comparison is available at `/comparison`; the educational guide is at `/how-it-works`. No Pinia,
 persistent history, export, backend, or deployment automation is included.
+
+## How it works guide
+
+The English guide at `/how-it-works` explains the response-to-pixels path, Vue
+reactivity and DOM patching, the three actual rendering strategies, all eleven
+comparison metrics, benchmark methodology, a practical Chrome DevTools workflow,
+limitations, and official further reading. CSS diagrams, source extracts, and a
+strategy table describe the current implementation rather than hypothetical
+optimizations. The illustrative 100/1,500 ms timeline is explicitly hypothetical,
+not a recorded result or a graph to scale.
+
+The responsive table of contents uses native buttons to scroll to and focus
+headings without changing the Vue Router hash. Code/table overflow stays inside
+keyboard-focusable regions. The page loads lazily and starts no measurements or
+requests; experiment algorithms, instrumentation and benchmark modes are unchanged.
+Official Vue, MDN, web.dev and Chrome reference links were checked during this
+implementation. No profiling results or fabricated DevTools screenshots are added.
 
 ## Comparison: latest results and benchmark
 
@@ -395,6 +412,8 @@ src/composables/useExperimentResults.ts    In-memory independent result snapshot
 src/composables/useBenchmark.ts            Sequential series and condition guards
 src/comparison/                           Comparison route and metric definitions
 src/components/comparison/                Charts, result table and conditions
+src/pages/HowItWorksPage.vue               Educational guide route
+src/components/education/                 Article sections, navigation, diagrams and references
 src/composables/useVirtualScroll.ts        Existing virtual scrolling lifecycle
 src/utils/virtual-range.ts                Fixed-height range arithmetic
 src/components/performance/               Cards, tooltips, details and CSS timeline

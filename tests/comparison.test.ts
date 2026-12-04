@@ -112,7 +112,9 @@ describe('Comparison display and route persistence', () => {
         .get('nav[aria-label="Primary navigation"] a[href$="#/comparison"]')
         .attributes('aria-current'),
     ).toBe('page')
-    expect(button('How it works Soon').attributes('disabled')).toBeDefined()
+    expect(
+      wrapper.get('nav[aria-label="Primary navigation"] a[href$="#/how-it-works"]').text(),
+    ).toBe('How it works')
   })
   it('warns about different known conditions', async () => {
     store.saveManual(fixtureResult(), fixtureConditions())
