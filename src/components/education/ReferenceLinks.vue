@@ -1,37 +1,50 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useLabI18n } from '@/i18n'
 import { ArrowUpRight } from 'lucide-vue-next'
-const references = [
-  ['Vue — Reactivity in Depth', 'https://vuejs.org/guide/extras/reactivity-in-depth.html'],
-  ['Vue — Rendering Mechanism', 'https://vuejs.org/guide/extras/rendering-mechanism.html'],
-  ['Vue — Performance', 'https://vuejs.org/guide/best-practices/performance.html'],
-  ['Vue — nextTick', 'https://vuejs.org/api/general.html#nexttick'],
-  ['MDN — Performance API', 'https://developer.mozilla.org/en-US/docs/Web/API/Performance_API'],
+
+const { t } = useLabI18n()
+const references = computed(() => [
+  [t('education.references.reactivity'), 'https://vuejs.org/guide/extras/reactivity-in-depth.html'],
+  [t('education.references.rendering'), 'https://vuejs.org/guide/extras/rendering-mechanism.html'],
   [
-    'MDN — PerformanceResourceTiming',
+    t('education.references.performance'),
+    'https://vuejs.org/guide/best-practices/performance.html',
+  ],
+  [t('education.references.nextTick'), 'https://vuejs.org/api/general.html#nexttick'],
+  [
+    t('education.references.performanceApi'),
+    'https://developer.mozilla.org/en-US/docs/Web/API/Performance_API',
+  ],
+  [
+    t('education.references.resourceTiming'),
     'https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming',
   ],
   [
-    'MDN — PerformanceObserver',
+    t('education.references.observer'),
     'https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver',
   ],
   [
-    'MDN — PerformanceLongTaskTiming',
+    t('education.references.longTiming'),
     'https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming',
   ],
   [
-    'MDN — requestAnimationFrame',
+    t('education.references.raf'),
     'https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame',
   ],
-  ['web.dev — Rendering performance', 'https://web.dev/articles/rendering-performance'],
-  ['web.dev — Optimize long tasks', 'https://web.dev/articles/optimize-long-tasks/'],
   [
-    'Chrome DevTools — Performance reference',
+    t('education.references.renderingPerformance'),
+    'https://web.dev/articles/rendering-performance',
+  ],
+  [t('education.references.longTasks'), 'https://web.dev/articles/optimize-long-tasks/'],
+  [
+    t('education.references.devtools'),
     'https://developer.chrome.com/docs/devtools/performance/reference/',
   ],
-]
+])
 </script>
 <template>
-  <ul class="grid min-w-0 gap-2 sm:grid-cols-2" aria-label="Official documentation">
+  <ul class="grid min-w-0 gap-2 sm:grid-cols-2" :aria-label="t('education.references.region')">
     <li v-for="[title, url] in references" :key="url" class="min-w-0">
       <a
         :href="url"
@@ -41,7 +54,7 @@ const references = [
         >{{ title }}<ArrowUpRight class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" /><span
           class="sr-only"
         >
-          (opens in a new tab)</span
+          {{ t('common.newTab') }}</span
         ></a
       >
     </li>

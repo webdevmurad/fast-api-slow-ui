@@ -49,7 +49,7 @@ describe('measurement UI', () => {
     const snapshot = result()
     const wrapper = mount(MetricsOverview, { props: { result: snapshot, currentRenderedRows: 30 } })
     onTestFinished(() => wrapper.unmount())
-    expect(wrapper.get('output[aria-label="Received records"]').text()).toBe('5000')
+    expect(wrapper.get('output[aria-label="Received records"]').text()).toBe('5,000')
     expect(wrapper.get('output[aria-label="Initial rendered rows"]').text()).toBe('30')
     await wrapper.setProps({ currentRenderedRows: 20 })
     expect(wrapper.get('output[aria-label="Current rendered rows"]').text()).toBe('20')

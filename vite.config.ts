@@ -15,6 +15,7 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['tests/**/*.test.ts'],
     clearMocks: true,
+    setupFiles: ['tests/setup-i18n.ts'],
     env: { BASE_URL: base },
     environmentOptions: { jsdom: { url: `http://localhost${base}` } },
   },

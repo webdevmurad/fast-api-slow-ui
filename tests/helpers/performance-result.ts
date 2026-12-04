@@ -32,6 +32,7 @@ export function fixtureConditions(
   changes: Partial<MeasurementConditions> = {},
 ): MeasurementConditions {
   return {
+    locale: 'en',
     timestamp: 1000,
     viewport: { width: 1200, height: 900 },
     container: { width: 800, height: 360 },

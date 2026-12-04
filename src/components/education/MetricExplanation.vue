@@ -1,83 +1,138 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { measurementText } from '@/utils/measurement-policy'
+
+const { t } = useLabI18n()
 const metrics = [
   {
-    name: 'Network Duration',
-    how: 'The current request’s matched PerformanceResourceTiming.duration.',
-    meaning:
-      'Inspect resource loading, not backend processing alone. Missing or ambiguous entries are N/A; browser buffering, restrictions and reused connections affect interpretation.',
+    get name() {
+      return t('education.metrics.network.name')
+    },
+    get how() {
+      return t('education.metrics.network.how')
+    },
+    get meaning() {
+      return t('education.metrics.network.meaning')
+    },
   },
   {
-    name: 'Fetch & Body Read Duration',
-    how: 'performance.now() from fetch start until response.text() completes.',
-    meaning:
-      'Includes fetching, body reading and scheduling overhead. Excludes explicit JSON.parse; it overlaps Network and must not be added after it.',
+    get name() {
+      return t('education.metrics.body.name')
+    },
+    get how() {
+      return t('education.metrics.body.how')
+    },
+    get meaning() {
+      return t('education.metrics.body.meaning')
+    },
   },
   {
-    name: 'JSON Parsing Duration',
-    how: 'performance.now() immediately before and after synchronous JSON.parse(text).',
-    meaning:
-      'The parsing cost of this implementation. It excludes transport and subsequent Vue work; timer precision and runtime conditions affect small values.',
+    get name() {
+      return t('education.metrics.parse.name')
+    },
+    get how() {
+      return t('education.metrics.parse.how')
+    },
+    get meaning() {
+      return t('education.metrics.parse.meaning')
+    },
   },
   {
-    name: 'DOM Update Duration',
-    how: 'From reactive-state assignment through nextTick and initial virtual-window readiness.',
-    meaning:
-      'Includes scheduling and the relevant DOM patch. It is not exact Vue renderer CPU time and does not guarantee paint completion.',
+    get name() {
+      return t('education.metrics.dom.name')
+    },
+    get how() {
+      return t('education.metrics.dom.how')
+    },
+    get meaning() {
+      return t('education.metrics.dom.meaning')
+    },
   },
   {
-    name: 'Time to DOM Ready',
-    how: 'Fetch start to initial DOM ready, including gaps between measured stages.',
-    meaning:
-      'A directly measured end-to-DOM interval, not exact time to visible pixels. Removal of the previous table happens before timing.',
+    get name() {
+      return t('performance.labels.domReady')
+    },
+    get how() {
+      return t('education.metrics.ready.how')
+    },
+    get meaning() {
+      return t('education.metrics.ready.meaning')
+    },
   },
   {
-    name: 'Estimated Render Opportunity ≈',
-    how: 'Fetch start to the second requestAnimationFrame callback after DOM ready.',
-    meaning:
-      'An approximate frame opportunity, not guaranteed display of particular pixels. Hidden documents, unavailable callbacks or a 250 ms waiting deadline make it N/A.',
+    get name() {
+      return t('education.metrics.frame.name')
+    },
+    get how() {
+      return t('education.metrics.frame.how')
+    },
+    get meaning() {
+      return t('education.metrics.frame.meaning')
+    },
   },
   {
-    name: 'Received Records',
-    how: 'The complete parsed array’s length.',
-    meaning:
-      'Normally 5,000 for every strategy. A record is not a DOM node; downloading less is not what these experiments compare.',
+    get name() {
+      return t('education.metrics.records.name')
+    },
+    get how() {
+      return t('education.metrics.records.how')
+    },
+    get meaning() {
+      return t('education.metrics.records.meaning')
+    },
   },
   {
-    name: 'Rendered Rows',
-    how: 'Count of initial data rows after the DOM patch, excluding headers and spacers.',
-    meaning:
-      'A saved structural count, not all DOM nodes. Current rendered rows is separate and may change with pagination or scrolling without rewriting the initial result.',
+    get name() {
+      return t('education.metrics.rows.name')
+    },
+    get how() {
+      return t('education.metrics.rows.how')
+    },
+    get meaning() {
+      return t('education.metrics.rows.meaning')
+    },
   },
   {
-    name: 'Long Task Count',
+    get name() {
+      return t('education.metrics.longCount.name')
+    },
     how: measurementText.longTasks,
-    meaning:
-      'A supported collection with no qualifying tasks reports zero; unsupported or incomplete collection is N/A. Zero does not prove ideal responsiveness.',
+    get meaning() {
+      return t('education.metrics.longCount.meaning')
+    },
   },
   {
-    name: 'Total Long Task Duration',
+    get name() {
+      return t('education.metrics.longTotal.name')
+    },
     how: measurementText.longTasks,
-    meaning:
-      'Not Total Blocking Time. Tasks starting inside the interval count in full even if they end later, so totals can exceed the interval; other application or browser work may contribute.',
+    get meaning() {
+      return t('education.metrics.longTotal.meaning')
+    },
   },
   {
-    name: 'Longest Task Duration',
-    how: 'Maximum full duration among those same observed tasks.',
-    meaning:
-      'Highlights the longest observed stall, not necessarily Vue work. Zero means no qualifying task in a supported, finalized collection.',
+    get name() {
+      return t('education.metrics.longest.name')
+    },
+    get how() {
+      return t('education.metrics.longest.how')
+    },
+    get meaning() {
+      return t('education.metrics.longest.meaning')
+    },
   },
 ]
 </script>
 <template>
-  <dl class="space-y-3" aria-label="Metric definitions">
+  <dl class="space-y-3" :aria-label="t('education.metrics.region')">
     <div v-for="metric in metrics" :key="metric.name" class="rounded-xl border bg-surface p-4">
       <dt class="font-semibold text-foreground">{{ metric.name }}</dt>
       <dd class="mt-2 text-xs leading-6">
-        <span class="font-medium text-foreground">Measured:</span> {{ metric.how }}
+        <span class="font-medium text-foreground">{{ t('education.metrics.measuredPrefix') }}</span>
+        {{ metric.how }}
       </dd>
       <dd class="mt-1 text-xs leading-6">
-        <span class="font-medium text-foreground">Interpretation & limits:</span>
+        <span class="font-medium text-foreground">{{ t('education.metrics.meaningPrefix') }}</span>
         {{ metric.meaning }}
       </dd>
     </div>

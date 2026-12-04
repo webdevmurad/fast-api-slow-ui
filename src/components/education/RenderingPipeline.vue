@@ -1,29 +1,65 @@
 <script setup lang="ts">
-const steps = [
-  'HTTP response',
-  'Body reading',
-  'JSON parsing',
-  'Reactive state update',
-  'Vue scheduler',
-  'Render and DOM patching',
-  'Browser rendering',
-]
+import { computed } from 'vue'
+import { useLabI18n } from '@/i18n'
+
+const { t } = useLabI18n()
+const steps = computed(() => [
+  t('education.pipeline.response'),
+  t('education.pipeline.body'),
+  t('performance.labels.parse'),
+  t('education.pipeline.state'),
+  t('education.pipeline.scheduler'),
+  t('education.pipeline.patch'),
+  t('education.pipeline.browser'),
+])
 const browserSteps = [
-  { title: 'Style', detail: 'Resolve matching CSS and computed styles.' },
-  { title: 'Layout', detail: 'Determine element sizes and positions.' },
-  { title: 'Paint', detail: 'Record drawing instructions for visual content.' },
-  { title: 'Rasterization', detail: 'Turn drawing instructions into pixels in tiles.' },
-  { title: 'Composite', detail: 'Combine layers to produce a frame.' },
+  {
+    get title() {
+      return t('education.pipeline.style')
+    },
+    get detail() {
+      return t('education.pipeline.styleDetail')
+    },
+  },
+  {
+    get title() {
+      return t('education.pipeline.layout')
+    },
+    get detail() {
+      return t('education.pipeline.layoutDetail')
+    },
+  },
+  {
+    get title() {
+      return t('education.pipeline.paint')
+    },
+    get detail() {
+      return t('education.pipeline.paintDetail')
+    },
+  },
+  {
+    get title() {
+      return t('education.pipeline.raster')
+    },
+    get detail() {
+      return t('education.pipeline.rasterDetail')
+    },
+  },
+  {
+    get title() {
+      return t('education.pipeline.composite')
+    },
+    get detail() {
+      return t('education.pipeline.compositeDetail')
+    },
+  },
 ]
 </script>
 <template>
   <div class="space-y-5">
-    <figure
-      class="rounded-xl border bg-surface p-4"
-      aria-label="Simplified response-to-pixels pipeline"
-    >
+    <figure class="rounded-xl border bg-surface p-4" :aria-label="t('education.pipeline.region')">
       <figcaption class="mb-4 text-xs font-semibold text-foreground">
-        Response → application work → browser rendering
+        {{ t('education.pipeline.caption') }}
       </figcaption>
       <ol class="grid gap-2 sm:grid-cols-2">
         <li
@@ -36,16 +72,15 @@ const browserSteps = [
         </li>
       </ol>
       <p class="mt-3 text-xs leading-5">
-        Simplified dependency model, not a measured timeline. Work may overlap or be scheduled
-        across frames.
+        {{ t('education.pipeline.note') }}
       </p>
     </figure>
     <figure
-      aria-label="Simplified browser rendering stages"
+      :aria-label="t('education.pipeline.browserRegion')"
       class="rounded-xl border bg-surface p-4"
     >
       <figcaption class="mb-4 text-xs font-semibold text-foreground">
-        Inside browser rendering
+        {{ t('education.pipeline.browserCaption') }}
       </figcaption>
       <ol class="space-y-2">
         <li
@@ -57,8 +92,7 @@ const browserSteps = [
         </li>
       </ol>
       <p class="mt-3 text-xs leading-5">
-        Not every DOM change requires every stage. Compositor and raster work can run away from the
-        main thread; details depend on the browser and the change.
+        {{ t('education.pipeline.browserNote') }}
       </p>
     </figure>
   </div>

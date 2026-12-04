@@ -1,6 +1,8 @@
 import type { ExperimentResult, ExperimentType } from './performance'
+import type { SupportedLocale } from '@/i18n/types'
 
 export interface MeasurementConditions {
+  locale: SupportedLocale
   timestamp: number
   viewport: { width: number; height: number }
   container: { width: number; height: number }

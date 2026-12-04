@@ -1,3 +1,5 @@
+import { getLocale, translate as t } from '@/i18n'
+import { formatNumber } from '@/i18n/format'
 import type { ExperimentResult, ExperimentType } from '@/types/performance'
 import { measurementText } from '@/utils/measurement-policy'
 export const strategies: {
@@ -8,21 +10,33 @@ export const strategies: {
 }[] = [
   {
     id: 'baseline',
-    label: 'Baseline',
+    get label() {
+      return t('experiments.names.baseline')
+    },
     color: '#64748B',
-    description: 'All 5,000 rows in the DOM.',
+    get description() {
+      return t('comparison.strategies.baseline')
+    },
   },
   {
     id: 'pagination',
-    label: 'Pagination',
+    get label() {
+      return t('experiments.names.pagination')
+    },
     color: '#2563EB',
-    description: '30 rows on the initial page.',
+    get description() {
+      return t('comparison.strategies.pagination')
+    },
   },
   {
     id: 'virtualization',
-    label: 'Virtualization',
+    get label() {
+      return t('experiments.names.virtualization')
+    },
     color: '#0D9488',
-    description: 'Visible rows with fixed-height overscan.',
+    get description() {
+      return t('comparison.strategies.virtualization')
+    },
   },
 ]
 export type MetricKey =
@@ -40,70 +54,113 @@ export type MetricKey =
 export const metrics: { key: MetricKey; label: string; unit: string; description: string }[] = [
   {
     key: 'receivedRecords',
-    label: 'Received records',
+    get label() {
+      return t('performance.labels.records')
+    },
     unit: 'records',
-    description: 'Complete parsed dataset length.',
+    get description() {
+      return t('comparison.descriptions.records')
+    },
   },
   {
     key: 'networkDuration',
-    label: 'Network duration',
+    get label() {
+      return t('comparison.labels.network')
+    },
     unit: 'ms',
-    description: 'Matched Resource Timing duration, not backend processing time.',
+    get description() {
+      return t('comparison.descriptions.network')
+    },
   },
   {
     key: 'fetchAndReadDuration',
-    label: 'Fetch & Body Read',
+    get label() {
+      return t('performance.labels.body')
+    },
     unit: 'ms',
-    description: 'Fetch start through response.text() completion, excluding JSON.parse.',
+    get description() {
+      return t('comparison.descriptions.body')
+    },
   },
   {
     key: 'jsonParsingDuration',
-    label: 'JSON parsing',
+    get label() {
+      return t('performance.labels.parse')
+    },
     unit: 'ms',
-    description: 'Synchronous JSON.parse duration.',
+    get description() {
+      return t('comparison.descriptions.parse')
+    },
   },
   {
     key: 'domUpdateDuration',
-    label: 'DOM update',
+    get label() {
+      return t('performance.labels.dom')
+    },
     unit: 'ms',
-    description:
-      'Assignment through initial Vue DOM patch and virtual-window readiness, not paint completion.',
+    get description() {
+      return t('comparison.descriptions.dom')
+    },
   },
   {
     key: 'timeToDomReady',
-    label: 'Time to DOM Ready',
+    get label() {
+      return t('performance.labels.domReady')
+    },
     unit: 'ms',
-    description: 'Fetch start through initial DOM readiness, measured directly.',
+    get description() {
+      return t('comparison.descriptions.ready')
+    },
   },
   {
     key: 'estimatedRenderOpportunity',
-    label: 'Estimated render opportunity ≈',
+    get label() {
+      return t('comparison.labels.frame')
+    },
     unit: 'ms',
-    description: 'Approximate fetch-to-second-rAF interval, not guaranteed pixel visibility.',
+    get description() {
+      return t('comparison.descriptions.frame')
+    },
   },
   {
     key: 'renderedRows',
-    label: 'Rendered rows',
+    get label() {
+      return t('performance.labels.rows')
+    },
     unit: 'rows',
-    description: 'Initial data rows only, excluding headers and spacers.',
+    get description() {
+      return t('comparison.descriptions.rows')
+    },
   },
   {
     key: 'longTaskCount',
-    label: 'Long Task count',
+    get label() {
+      return t('comparison.labels.longCount')
+    },
     unit: 'tasks',
-    description: measurementText.longTasks,
+    get description() {
+      return measurementText.longTasks
+    },
   },
   {
     key: 'totalLongTaskDuration',
-    label: 'Total Long Task duration',
+    get label() {
+      return t('performance.labels.longTotal')
+    },
     unit: 'ms',
-    description: measurementText.longTasks,
+    get description() {
+      return measurementText.longTasks
+    },
   },
   {
     key: 'longestTaskDuration',
-    label: 'Longest task',
+    get label() {
+      return t('performance.labels.longest')
+    },
     unit: 'ms',
-    description: measurementText.longTasks,
+    get description() {
+      return measurementText.longTasks
+    },
   },
 ]
 export type ComparisonRun = Pick<
@@ -112,6 +169,6 @@ export type ComparisonRun = Pick<
 >
 export function displayMetric(value: number | null, unit: string) {
   return value === null
-    ? 'N/A'
-    : `${unit === 'ms' ? value.toFixed(2) : value.toLocaleString('en-US')} ${unit}`
+    ? t('common.states.na')
+    : `${formatNumber(value, getLocale(), unit === 'ms' ? 'decimal' : 'integer')} ${t(`common.units.${unit}`, { count: value })}`
 }

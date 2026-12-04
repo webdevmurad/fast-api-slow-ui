@@ -1,6 +1,7 @@
 import { readonly, shallowRef } from 'vue'
 import type { BenchmarkResult, MeasurementConditions, SavedExperiment } from '@/types/benchmark'
 import type { ExperimentResult, ExperimentType } from '@/types/performance'
+import { getLocale } from '@/i18n'
 
 const latest = shallowRef<Partial<Record<ExperimentType, SavedExperiment>>>({})
 const benchmark = shallowRef<BenchmarkResult | null>(null)
@@ -11,6 +12,7 @@ function snapshot<T>(value: T): T {
 export function captureConditions(container?: HTMLElement | null): MeasurementConditions {
   const size = container?.getBoundingClientRect()
   return {
+    locale: getLocale(),
     timestamp: Date.now(),
     viewport: { width: window.innerWidth, height: window.innerHeight },
     container: { width: size?.width ?? 0, height: size?.height ?? 0 },
@@ -23,6 +25,7 @@ export function captureConditions(container?: HTMLElement | null): MeasurementCo
 }
 export function comparableConditions(a: MeasurementConditions, b: MeasurementConditions) {
   return (
+    a.locale === b.locale &&
     a.viewport.width === b.viewport.width &&
     a.viewport.height === b.viewport.height &&
     a.container.width === b.container.width &&

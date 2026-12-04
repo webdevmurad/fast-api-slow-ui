@@ -202,7 +202,7 @@ describe('sequential benchmark lifecycle', () => {
     vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
     vi.stubGlobal('ResizeObserver', undefined)
     await session.run()
-    expect(session.message.value).toContain('ResizeObserver')
+    expect(session.message.value).toBe('comparison.messages.resizeRequired')
     expect(useExperimentResults().benchmark.value).toBeNull()
     expect(fixtureConditions().cache).toBe('no-store')
   })

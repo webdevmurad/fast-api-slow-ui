@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { computed } from 'vue'
 import { Braces, Globe2, LayoutList, Rows3, Timer, Activity } from 'lucide-vue-next'
 import MetricCard from './MetricCard.vue'
@@ -6,52 +7,72 @@ import MetricHelp from './MetricHelp.vue'
 import type { ExperimentResult } from '@/types/performance'
 import { measurementText } from '@/utils/measurement-policy'
 
+const { t, num, unit: unitLabel } = useLabI18n()
+
 const props = withDefaults(
   defineProps<{ result?: ExperimentResult | null; currentRenderedRows?: number | null }>(),
   { result: null, currentRenderedRows: 0 },
 )
 const cards = computed(() => [
   {
-    label: 'Network',
+    get label() {
+      return t('performance.labels.network')
+    },
     icon: Globe2,
     value: props.result?.networkDuration ?? null,
     unit: 'ms',
-    description:
-      'Resource Timing duration for this exact fetch. May reflect caching; not backend processing time. N/A if missing or ambiguous.',
+    get description() {
+      return t('performance.descriptions.network')
+    },
   },
   {
-    label: 'JSON parsing',
+    get label() {
+      return t('performance.labels.parse')
+    },
     icon: Braces,
     value: props.result?.jsonParsingDuration ?? null,
     unit: 'ms',
-    description: 'Synchronous JSON.parse of the text body, measured with performance.now().',
+    get description() {
+      return t('performance.descriptions.parse')
+    },
   },
   {
-    label: 'DOM update',
+    get label() {
+      return t('performance.labels.dom')
+    },
     icon: LayoutList,
     value: props.result?.domUpdateDuration ?? null,
     unit: 'ms',
-    description:
-      'From assigning records through the initial Vue DOM patch, including virtual-window initialization. Not exact Vue renderer or paint time.',
+    get description() {
+      return t('performance.descriptions.dom')
+    },
   },
   {
-    label: 'Time to DOM Ready',
+    get label() {
+      return t('performance.labels.domReady')
+    },
     icon: Timer,
     value: props.result?.timeToDomReady ?? null,
     unit: 'ms',
-    description:
-      'From fetch start through the initial DOM update. Previous-run removal and final observer collection are excluded.',
+    get description() {
+      return t('performance.descriptions.ready')
+    },
   },
   {
-    label: 'Rendered rows',
+    get label() {
+      return t('performance.labels.rows')
+    },
     icon: Rows3,
     value: props.result?.renderedRows ?? null,
     unit: 'rows',
-    description:
-      'Order rows at completion of the initial DOM update, excluding headers/spacers. This saved count does not change on pagination or scrolling.',
+    get description() {
+      return t('performance.descriptions.rows')
+    },
   },
   {
-    label: 'Long Tasks',
+    get label() {
+      return t('performance.labels.longTasks')
+    },
     icon: Activity,
     value: props.result?.longTaskCount ?? null,
     unit: 'tasks',
@@ -60,69 +81,88 @@ const cards = computed(() => [
 ])
 const details = computed(() => [
   {
-    label: 'Fetch & Body Read',
+    get label() {
+      return t('performance.labels.body')
+    },
     value: props.result?.fetchAndReadDuration ?? null,
     unit: 'ms',
-    description:
-      'Fetch start until response.text() finishes. Includes scheduling and body reading, not only network transfer.',
+    get description() {
+      return t('performance.descriptions.body')
+    },
   },
   {
-    label: 'Estimated render opportunity',
+    get label() {
+      return t('performance.labels.frame')
+    },
     value: props.result?.estimatedRenderOpportunity ?? null,
     unit: 'ms',
     approximate: true,
-    description:
-      'Approximate interval from fetch start to a second requestAnimationFrame callback. Does not guarantee pixel visibility or paint completion; N/A when hidden, cancelled, or timed out.',
+    get description() {
+      return t('performance.descriptions.frame')
+    },
   },
   {
-    label: 'Total Long Task duration',
+    get label() {
+      return t('performance.labels.longTotal')
+    },
     value: props.result?.totalLongTaskDuration ?? null,
     unit: 'ms',
     description: measurementText.longTasks,
   },
   {
-    label: 'Longest task',
+    get label() {
+      return t('performance.labels.longest')
+    },
     value: props.result?.longestTaskDuration ?? null,
     unit: 'ms',
     description: measurementText.longTasks,
   },
   {
-    label: 'Transfer size',
+    get label() {
+      return t('performance.labels.transfer')
+    },
     value: props.result?.transferSize ?? null,
     unit: 'bytes',
-    description:
-      'Resource Timing transferSize, including response headers. A recorded zero can indicate cached transfer or timing restrictions.',
+    get description() {
+      return t('performance.descriptions.transfer')
+    },
   },
   {
-    label: 'Encoded body size',
+    get label() {
+      return t('performance.labels.encoded')
+    },
     value: props.result?.encodedBodySize ?? null,
     unit: 'bytes',
-    description:
-      'Resource Timing body size before decoding content encoding. N/A without a matched entry.',
+    get description() {
+      return t('performance.descriptions.encoded')
+    },
   },
   {
-    label: 'Decoded body size',
+    get label() {
+      return t('performance.labels.decoded')
+    },
     value: props.result?.decodedBodySize ?? null,
     unit: 'bytes',
-    description:
-      'Resource Timing body size after decoding content encoding. N/A without a matched entry.',
+    get description() {
+      return t('performance.descriptions.decoded')
+    },
   },
 ])
 function display(value: number | null, unit: string) {
   return value === null
     ? props.result
-      ? 'N/A'
-      : 'Not measured'
+      ? t('common.states.na')
+      : t('common.states.unmeasured')
     : unit === 'ms'
-      ? value.toFixed(2)
-      : value.toLocaleString('en-US')
+      ? num(value, 'decimal')
+      : num(value)
 }
 </script>
 
 <template>
   <div class="space-y-3">
     <section
-      aria-label="Performance metrics"
+      :aria-label="t('performance.region')"
       class="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-3 sm:gap-4"
     >
       <MetricCard
@@ -134,42 +174,46 @@ function display(value: number | null, unit: string) {
     </section>
     <div
       class="flex flex-wrap gap-x-6 gap-y-2 px-1 text-xs text-muted-foreground"
-      aria-label="Record counts"
+      :aria-label="t('performance.recordCounts')"
     >
       <p class="flex items-center gap-1.5">
-        Received records
+        {{ t('performance.labels.records') }}
         <MetricHelp
-          label="Received records"
-          description="Complete parsed dataset length from this run's one request."
+          :label="t('performance.labels.records')"
+          :description="t('performance.descriptions.records')"
         />
-        <output aria-label="Received records" class="font-medium text-foreground">{{
-          result?.receivedRecords ?? '—'
+        <output :aria-label="t('performance.labels.records')" class="font-medium text-foreground">{{
+          result ? num(result.receivedRecords) : '—'
         }}</output>
       </p>
       <p class="flex items-center gap-1.5">
-        Initial rendered rows
+        {{ t('performance.labels.initialRows') }}
         <MetricHelp
-          label="Initial rendered rows"
-          description="Saved order-row count at initial DOM ready; excludes spacers and stays unchanged after navigation."
+          :label="t('performance.labels.initialRows')"
+          :description="t('performance.descriptions.initialRows')"
         />
-        <output aria-label="Initial rendered rows" class="font-medium text-foreground">{{
-          result?.renderedRows ?? '—'
-        }}</output>
+        <output
+          :aria-label="t('performance.labels.initialRows')"
+          class="font-medium text-foreground"
+          >{{ result ? num(result.renderedRows) : '—' }}</output
+        >
       </p>
       <p class="flex items-center gap-1.5">
-        Current rendered rows
+        {{ t('performance.labels.currentRows') }}
         <MetricHelp
-          label="Current rendered rows"
-          description="Live count of current order rows, excluding header and spacer rows. Changes on pagination or virtual scrolling."
+          :label="t('performance.labels.currentRows')"
+          :description="t('performance.descriptions.currentRows')"
         />
-        <output aria-label="Current rendered rows" class="font-medium text-foreground">{{
-          currentRenderedRows ?? 0
-        }}</output>
+        <output
+          :aria-label="t('performance.labels.currentRows')"
+          class="font-medium text-foreground"
+          >{{ num(currentRenderedRows ?? 0) }}</output
+        >
       </p>
     </div>
     <details class="rounded-xl border bg-surface px-5 py-4 text-xs">
       <summary class="cursor-pointer rounded-sm font-medium focus-ring">
-        Measurement details
+        {{ t('performance.details') }}
       </summary>
       <dl class="mt-4 grid gap-3 sm:grid-cols-2">
         <div
@@ -185,17 +229,18 @@ function display(value: number | null, unit: string) {
             <span v-if="detail.approximate && detail.value !== null">≈ </span
             >{{ display(detail.value, detail.unit)
             }}<span v-if="detail.value !== null" class="ml-1 text-muted-foreground">{{
-              detail.unit
+              unitLabel(detail.unit, detail.value ?? 0)
             }}</span>
           </dd>
         </div>
       </dl>
       <p class="mt-4 leading-5 text-muted-foreground">
-        The render opportunity is approximate. Browser layout and paint require a separate DevTools
-        recording.
+        {{ t('performance.frameNote') }}
       </p>
       <p v-if="result" class="mt-2 break-all font-mono text-[10px] text-muted-foreground">
-        {{ measurementText.collection }} {{ result.longTaskStatus }}. Run {{ result.runId }}
+        {{ measurementText.collection }}
+        {{ t(`performance.collectionStatus.${result.longTaskStatus}`) }}.
+        {{ t('performance.runId', { id: result.runId }) }}
       </p>
     </details>
   </div>

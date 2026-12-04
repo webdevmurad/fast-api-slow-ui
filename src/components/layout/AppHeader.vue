@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { ArrowUpRight, FlaskConical, Github } from 'lucide-vue-next'
 import { RouterLink, useRoute } from 'vue-router'
+import LanguageSwitcher from './LanguageSwitcher.vue'
+
+const { t } = useLabI18n()
 const route = useRoute()
 const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes(String(route.name))
 </script>
@@ -18,14 +22,14 @@ const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes
         </span>
         <span>
           <span class="block text-base font-semibold tracking-tight">Fast API, Slow UI</span>
-          <span class="block text-xs leading-5 text-muted-foreground"
-            >Frontend Performance Lab</span
-          >
+          <span class="block text-xs leading-5 text-muted-foreground">{{
+            t('common.subtitle')
+          }}</span>
         </span>
       </RouterLink>
 
       <nav
-        aria-label="Primary navigation"
+        :aria-label="t('common.navigation.label')"
         class="order-last flex w-full flex-wrap items-center gap-1 sm:gap-2 lg:order-none lg:w-auto"
       >
         <RouterLink
@@ -34,7 +38,7 @@ const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes
           class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
           :class="isExperiment() ? 'bg-accent text-primary' : 'text-muted-foreground'"
         >
-          Experiments
+          {{ t('common.navigation.experiments') }}
         </RouterLink>
         <RouterLink
           to="/comparison"
@@ -42,7 +46,7 @@ const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes
           class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
           :class="route.name === 'comparison' ? 'bg-accent text-primary' : 'text-muted-foreground'"
         >
-          Comparison
+          {{ t('common.navigation.comparison') }}
         </RouterLink>
         <RouterLink
           to="/how-it-works"
@@ -52,21 +56,24 @@ const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes
             route.name === 'how-it-works' ? 'bg-accent text-primary' : 'text-muted-foreground'
           "
         >
-          How it works
+          {{ t('common.navigation.education') }}
         </RouterLink>
       </nav>
 
-      <a
-        href="https://github.com/webdevmurad/fast-api-slow-ui"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="View Fast API, Slow UI on GitHub (opens in a new tab)"
-        class="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted focus-ring"
-      >
-        <Github class="size-4" aria-hidden="true" />
-        GitHub
-        <ArrowUpRight class="size-3.5 text-muted-foreground" aria-hidden="true" />
-      </a>
+      <div class="flex flex-wrap items-center gap-3">
+        <LanguageSwitcher />
+        <a
+          href="https://github.com/webdevmurad/fast-api-slow-ui"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="t('common.githubLabel')"
+          class="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted focus-ring"
+        >
+          <Github class="size-4" aria-hidden="true" />
+          GitHub
+          <ArrowUpRight class="size-3.5 text-muted-foreground" aria-hidden="true" />
+        </a>
+      </div>
     </div>
   </header>
 </template>

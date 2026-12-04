@@ -33,6 +33,7 @@ export interface LongTaskMetrics {
 }
 
 export interface ExperimentResult extends LongTaskMetrics {
+  locale: import('@/i18n/types').SupportedLocale
   longTaskMethodology: {
     version: string
     start: string

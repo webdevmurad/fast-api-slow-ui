@@ -1,3 +1,4 @@
+import { acquireMeasurementLock } from '@/i18n/measurement-lock'
 import { onBeforeUnmount, ref, shallowRef } from 'vue'
 import type { BenchmarkResult, BenchmarkState, ExperimentHandle } from '@/types/benchmark'
 import type { ExperimentType } from '@/types/performance'
@@ -8,6 +9,15 @@ import {
 } from './useExperimentResults'
 import { estimateRenderOpportunity } from '@/utils/performance'
 
+export type BenchmarkMessage =
+  `comparison.messages.${keyof typeof import('@/i18n/locales/en/comparison.json').messages}`
+class BenchmarkFailure extends Error {
+  code: BenchmarkMessage
+  constructor(code: BenchmarkMessage) {
+    super(code)
+    this.code = code
+  }
+}
 const order: ExperimentType[] = ['baseline', 'pagination', 'virtualization']
 export function benchmarkSchedule() {
   return [
@@ -26,24 +36,35 @@ export function useBenchmark(
   unmount: () => Promise<void>,
 ) {
   const state = ref<BenchmarkState>('idle')
-  const message = ref('')
+  const message = ref<BenchmarkMessage | ''>('')
+  const diagnostic = shallowRef<unknown>(null)
   const completed = ref(0)
   const current = shallowRef<ReturnType<typeof benchmarkSchedule>[number] | null>(null)
   const store = useExperimentResults()
-  let active: { controller: AbortController; handle: ExperimentHandle | null } | null = null
+  let active: {
+    controller: AbortController
+    handle: ExperimentHandle | null
+    releaseLocaleLock: () => void
+  } | null = null
   let releaseEnvironment = () => {}
-  function cancel(reason = 'Benchmark cancelled. No partial series was saved.') {
+  function cancel(reason: BenchmarkMessage = 'comparison.messages.cancelled') {
     if (!active) return
     active.controller.abort()
     active.handle?.reset()
+    active.releaseLocaleLock()
     releaseEnvironment()
     state.value = 'cancelled'
     message.value = reason
   }
   async function run() {
     if (active) return
-    const context = { controller: new AbortController(), handle: null as ExperimentHandle | null }
+    const context = {
+      controller: new AbortController(),
+      handle: null as ExperimentHandle | null,
+      releaseLocaleLock: acquireMeasurementLock(),
+    }
     active = context
+    diagnostic.value = null
     const { signal } = context.controller
     state.value = 'running'
     message.value = ''
@@ -53,14 +74,12 @@ export function useBenchmark(
     const check = () => {
       if (signal.aborted) return
       if (document.visibilityState !== 'visible') {
-        cancel('Benchmark cancelled because the tab became hidden. Keep it foregrounded and retry.')
+        cancel('comparison.messages.hidden')
       } else if (
         series &&
         !comparableConditions(series.conditions, captureConditions(context.handle?.getContainer()))
       ) {
-        cancel(
-          'Benchmark cancelled because viewport or table container dimensions changed. Retry with fixed dimensions.',
-        )
+        cancel('comparison.messages.conditionsChanged')
       }
     }
     document.addEventListener('visibilitychange', check)
@@ -72,25 +91,23 @@ export function useBenchmark(
     }
     try {
       if (document.visibilityState !== 'visible')
-        throw new Error('Keep this tab visible before running a benchmark.')
+        throw new BenchmarkFailure('comparison.messages.visibleRequired')
       if (typeof ResizeObserver === 'undefined')
-        throw new Error(
-          'ResizeObserver is required to monitor benchmark conditions in this browser.',
-        )
+        throw new BenchmarkFailure('comparison.messages.resizeRequired')
       for (const step of benchmarkSchedule()) {
         if (signal.aborted) return
         current.value = step
         context.handle = await mount(step.experiment, signal)
         if (signal.aborted) return
         const container = context.handle.getContainer()
-        if (!container) throw new Error('The measured table container is unavailable.')
+        if (!container) throw new BenchmarkFailure('comparison.messages.containerMissing')
         // Preparation only: reveal the real table and settle the browser before timing.
         container.scrollIntoView({ block: 'center', behavior: 'instant' })
         await estimateRenderOpportunity(signal)
         if (signal.aborted) return
         const conditions = captureConditions(container)
         if (conditions.container.width <= 0 || conditions.container.height <= 0)
-          throw new Error('The benchmark requires a visible, non-empty table container.')
+          throw new BenchmarkFailure('comparison.messages.containerEmpty')
         if (!series)
           series = {
             conditions,
@@ -105,12 +122,11 @@ export function useBenchmark(
         const result = await context.handle.run()
         check()
         if (signal.aborted) return
-        if (!result)
-          throw new Error(
-            'An experiment failed. Check the connection and retry; no partial series was saved.',
-          )
+        if (!result) throw new BenchmarkFailure('comparison.messages.experimentFailed')
         if (result.receivedRecords !== 5000)
-          throw new Error('Expected the shared dataset of 5,000 records. No series was saved.')
+          throw new BenchmarkFailure('comparison.messages.datasetMismatch')
+        if (result.locale !== series.conditions.locale)
+          throw new BenchmarkFailure('comparison.messages.localeMismatch')
         if (!step.warmup) series.results[step.experiment].push(result)
         observer.disconnect()
         observer = null
@@ -125,15 +141,16 @@ export function useBenchmark(
       if (signal.aborted || !series) return
       store.saveBenchmark(series)
       state.value = 'completed'
-      message.value =
-        'Benchmark completed: 18 of 18 runs. Warmups excluded; five measured runs per strategy.'
+      message.value = 'comparison.messages.completed'
     } catch (error) {
       if (!signal.aborted) {
         state.value = 'error'
+        diagnostic.value = error
         message.value =
-          error instanceof Error ? error.message : 'Benchmark failed. Retry the series.'
+          error instanceof BenchmarkFailure ? error.code : 'comparison.messages.failed'
       }
     } finally {
+      context.releaseLocaleLock()
       releaseEnvironment()
       context.handle?.reset()
       await unmount()
@@ -144,6 +161,6 @@ export function useBenchmark(
       }
     }
   }
-  onBeforeUnmount(() => cancel('Benchmark cancelled on navigation. No partial series was saved.'))
-  return { state, message, completed, current, run, cancel }
+  onBeforeUnmount(() => cancel('comparison.messages.navigation'))
+  return { state, message, diagnostic, completed, current, run, cancel }
 }

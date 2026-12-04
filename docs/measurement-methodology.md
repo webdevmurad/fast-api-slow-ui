@@ -60,10 +60,17 @@ If container monitoring is unsupported or fails, a manual run is rejected with
 an explanation rather than saved as an ordinary comparable measurement.
 The automated benchmark retains its stricter whole-series guards and cancellation.
 
-There is no EN/RU localization subsystem or README.ru.md in this checkout. Existing
-English presentation is retained; new measurement messages live in the shared
-`measurementText` object rather than new component literals. No locale switching
-or stored-locale field existed to change.
+Task 12 adds EN/RU localization with eagerly loaded dictionaries and reusable
+formatters. A shared lock blocks switching throughout active experiments and the
+whole benchmark series, including preparation and finalization. Each result and
+saved conditions include the measurement locale. Changing display locale later
+only reformats values; it never changes the saved locale or numeric inputs.
+`comparableConditions` includes locale, so mixed-locale latest results trigger the
+existing limited-comparability warning. Use a fixed locale for controlled
+comparisons: translation length and numeric formatting may change layout and cost.
+The shared row loop uses a prebuilt status map and cached USD formatters rather
+than calling t() or constructing formatters per record. Errors are typed codes
+translated in the presentation layer. See [Task 12 validation](audit/localization-validation.md).
 
 ## Validation and release
 

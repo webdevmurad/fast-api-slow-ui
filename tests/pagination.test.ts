@@ -98,8 +98,8 @@ describe('client-side pagination experiment', () => {
     expect(rowIds()).toHaveLength(20)
     expect(rowsMetric().text()).toContain('20')
     expect(wrapper.get('output[aria-label="Initial rendered rows"]').text()).toBe('30')
-    expect(wrapper.get('output[aria-label="Received records"]').text()).toBe('5000')
-    expect(wrapper.text()).toContain('Showing 4981–5000 of 5,000 orders')
+    expect(wrapper.get('output[aria-label="Received records"]').text()).toBe('5,000')
+    expect(wrapper.text()).toContain('Showing 4,981–5,000 of 5,000 orders')
     expect(wrapper.text()).toContain('Page 167 of 167')
     expect(
       wrapper.findAll('button[aria-label^="Go to page"]').map((button) => button.text()),

@@ -48,12 +48,17 @@ describe('Pages release gate', () => {
   it('keeps verification successful but disables publication while an audit blocker remains', () => {
     const gate = isolatedReadiness({ ready: false, blockingFindings: ['AUD-01'] })
     expect(gate.run()).toContain('blocked (AUD-01)')
-    expect(gate.output()).toBe('ready=false\n')
+    expect(gate.output()).toBe('ready=false\ndemo_allowed=false\n')
   })
   it('allows publication only after a reviewed clear readiness record', () => {
     const gate = isolatedReadiness({ ready: true, blockingFindings: [] })
     expect(gate.run()).toContain('ready (no recorded blocking findings)')
-    expect(gate.output()).toBe('ready=true\n')
+    expect(gate.output()).toBe('ready=true\ndemo_allowed=true\n')
+  })
+  it('allows an explicit manual demo without claiming final readiness when no blockers remain', () => {
+    const gate = isolatedReadiness({ ready: false, blockingFindings: [] })
+    expect(gate.run()).toContain('review pending')
+    expect(gate.output()).toBe('ready=false\ndemo_allowed=true\n')
   })
   it.each([
     { ready: true, blockingFindings: ['AUD-01'] },

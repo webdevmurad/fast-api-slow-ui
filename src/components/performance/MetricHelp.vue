@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { Info } from 'lucide-vue-next'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+
+const { t } = useLabI18n()
 defineProps<{ label: string; description: string }>()
 </script>
 
@@ -10,7 +13,7 @@ defineProps<{ label: string; description: string }>()
       <TooltipTrigger as-child>
         <button
           type="button"
-          :aria-label="`About ${label}`"
+          :aria-label="t('performance.about', { label })"
           :title="description"
           class="shrink-0 rounded-sm text-muted-foreground focus-ring"
         >

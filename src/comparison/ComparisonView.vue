@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { computed, nextTick, ref, shallowRef, useTemplateRef } from 'vue'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { Button } from '@/components/ui/button'
@@ -12,6 +13,8 @@ import { useBenchmark } from '@/composables/useBenchmark'
 import { strategies } from './metrics'
 import type { ExperimentHandle } from '@/types/benchmark'
 import type { ExperimentType } from '@/types/performance'
+
+const { t, num } = useLabI18n()
 
 const mode = ref('latest')
 const activeExperiment = shallowRef<ExperimentType | null>(null)
@@ -70,23 +73,27 @@ function clear() {
 </script>
 
 <template>
-  <section aria-label="Performance comparison" class="min-w-0 space-y-6">
+  <section :aria-label="t('comparison.title')" class="min-w-0 space-y-6">
     <header class="flex flex-wrap items-start justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-semibold tracking-tight">Performance comparison</h2>
+        <h2 class="text-2xl font-semibold tracking-tight">{{ t('comparison.title') }}</h2>
         <p class="mt-2 text-sm text-muted-foreground">
-          Same dataset. Different rendering strategies.
+          {{ t('comparison.subtitle') }}
         </p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <Button :disabled="running" @click="start">Run benchmark</Button
-        ><Button variant="outline" :disabled="running" @click="clear">Clear results</Button>
+        <Button :disabled="running" @click="start">{{ t('comparison.run') }}</Button><Button
+          variant="outline"
+          :disabled="running"
+          @click="clear"
+          >{{ t('comparison.clear') }}</Button
+        >
       </div>
     </header>
     <Tabs v-model="mode">
-      <TabsList aria-label="Comparison mode"
-        ><TabsTrigger value="latest" :disabled="running">Latest results</TabsTrigger
-        ><TabsTrigger value="benchmark">Benchmark</TabsTrigger></TabsList
+      <TabsList :aria-label="t('comparison.mode')"
+        ><TabsTrigger value="latest" :disabled="running">{{ t('comparison.latest') }}</TabsTrigger
+        ><TabsTrigger value="benchmark">{{ t('comparison.benchmark') }}</TabsTrigger></TabsList
       >
       <TabsContent value="latest" class="mt-5 space-y-6">
         <p
@@ -94,8 +101,7 @@ function clear() {
           role="alert"
           class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
         >
-          Limited comparability: known viewport, table dimensions, or other recorded conditions
-          differ. Rerun under matching conditions before interpreting relative values.
+          {{ t('comparison.conditionsWarning') }}
         </p>
         <ComparisonResults :runs="latestRuns" :benchmark="false" />
         <ExperimentConditions :items="latestConditions" :benchmark="false" />
@@ -108,32 +114,41 @@ function clear() {
           aria-live="polite"
         >
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="font-medium capitalize">{{ state }}</p>
-            <Button v-if="running" variant="outline" @click="cancel()">Cancel benchmark</Button>
+            <p class="font-medium capitalize">{{ t(`comparison.states.${state}`) }}</p>
+            <Button v-if="running" variant="outline" @click="cancel()">{{
+              t('comparison.cancel')
+            }}</Button>
           </div>
           <p v-if="running && current" class="mt-2 text-sm">
-            Running {{ strategies.find((s) => s.id === current!.experiment)!.label }} —
-            {{ current.warmup ? 'Warmup (1 of 1)' : `Round ${current.round} of 5` }}. Run
-            {{ completed + 1 }} of 18.
+            {{
+              t('comparison.currentRun', {
+                strategy: strategies.find((s) => s.id === current!.experiment)!.label,
+                phase: current.warmup
+                  ? t('comparison.warmup')
+                  : t('comparison.round', { round: num(current.round) }),
+                run: num(completed + 1),
+              })
+            }}
           </p>
-          <p class="mt-2 text-xs text-muted-foreground">Completed: {{ completed }} of 18 runs.</p>
+          <p class="mt-2 text-xs text-muted-foreground">
+            {{ t('comparison.completedCount', { count: num(completed) }) }}
+          </p>
           <progress
             :value="completed"
             max="18"
             class="mt-3 h-2 w-full accent-primary"
-            aria-label="Benchmark progress"
+            :aria-label="t('comparison.progress')"
           >
-            {{ completed }} of 18
+            {{ t('comparison.progressValue', { count: num(completed) }) }}
           </progress>
           <p v-if="message" class="mt-3 text-sm" :role="state === 'error' ? 'alert' : undefined">
-            {{ message }}
+            {{ t(message) }}
           </p>
           <p
             v-if="store.benchmark.value && state !== 'completed'"
             class="mt-3 text-xs text-muted-foreground"
           >
-            Showing the previous completed series below; current or partial work does not replace
-            it.
+            {{ t('comparison.previousSeries') }}
           </p>
         </div>
         <div v-if="activeExperiment" class="min-w-0">
@@ -148,7 +163,14 @@ function clear() {
         <ExperimentConditions
           :items="
             store.benchmark.value
-              ? [{ label: 'Completed benchmark', conditions: store.benchmark.value.conditions }]
+              ? [
+                  {
+                    get label() {
+                      return t('comparison.completedSeries')
+                    },
+                    conditions: store.benchmark.value.conditions,
+                  },
+                ]
               : []
           "
           benchmark
