@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, useTemplateRef, watch } from 'vue'
 import OrdersTable from './OrdersTable.vue'
 import type { Order } from '@/types/order'
 import { useVirtualScroll } from '@/composables/useVirtualScroll'
@@ -14,6 +14,13 @@ const { range } = useVirtualScroll(totalItems, viewport, header, 40, 5)
 const visibleOrders = computed(() =>
   props.orders.slice(range.value.startIndex, range.value.endIndex),
 )
+
+// The parent already awaited its first patch. Wait for the post-mount size
+// watcher and initial row-window patch too, without forcing any layout for timing.
+async function whenReady() {
+  await nextTick()
+}
+defineExpose({ whenReady })
 
 // Report data rows only, after Vue patches the new window; never count spacers.
 watch(

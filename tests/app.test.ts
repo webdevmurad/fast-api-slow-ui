@@ -46,12 +46,19 @@ describe('application shell and hash routes', () => {
       expect(wrapper.findAll('tbody tr')).toHaveLength(0)
       expect(
         wrapper.findAll('section[aria-label="Performance metrics"] h3').map((card) => card.text()),
-      ).toEqual(['Network', 'JSON parsing', 'DOM update', 'Rendered rows'])
+      ).toEqual([
+        'Network',
+        'JSON parsing',
+        'DOM update',
+        'Time to DOM Ready',
+        'Rendered rows',
+        'Long Tasks',
+      ])
       expect(
         wrapper
           .findAll('section[aria-label="Performance metrics"] p')
           .filter((p) => p.text() === 'Not measured'),
-      ).toHaveLength(path === '/baseline' ? 4 : 3)
+      ).toHaveLength(6)
       for (const control of wrapper.findAll('[aria-label="Experiment controls"] button')) {
         expect(control.attributes('disabled')).toBeUndefined()
       }

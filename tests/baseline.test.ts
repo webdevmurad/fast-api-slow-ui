@@ -3,12 +3,14 @@ import { readFileSync } from 'node:fs'
 import { mount, flushPromises, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import BaselineView from '@/experiments/baseline/BaselineView.vue'
-import { fetchOrders } from '@/api/orders'
+import { fetchMock } from './helpers/mock-orders'
 import type { Order } from '@/types/order'
 
-vi.mock('@/api/orders', () => ({ fetchOrders: vi.fn() }))
+vi.mock('@/api/orders', async () => {
+  const { timedFetchMock } = await import('./helpers/mock-orders')
+  return { fetchOrders: timedFetchMock }
+})
 
-const fetchMock = vi.mocked(fetchOrders)
 const mockOrders: Order[] = [
   { id: 1001, customer: 'Emma Smith', product: 'Monitor', amount: 1234.5, status: 'completed' },
   { id: 1002, customer: 'James Brown', product: 'Keyboard', amount: 45, status: 'pending' },
@@ -28,8 +30,7 @@ function deferredOrders() {
 let wrapper: VueWrapper
 const runButton = () => wrapper.get('[aria-label="Experiment controls"] button:first-child')
 const resetButton = () => wrapper.get('[aria-label="Experiment controls"] button:last-child')
-const renderedRowsMetric = () =>
-  wrapper.get('[aria-label="Performance metrics"]').findAll('[data-slot="card"]')[3]!
+const renderedRowsMetric = () => wrapper.get('output[aria-label="Current rendered rows"]')
 
 afterEach(() => {
   wrapper?.unmount()
@@ -44,7 +45,7 @@ describe('Baseline experiment', () => {
     expect(wrapper.findAll('tbody tr')).toHaveLength(0)
     expect(runButton().attributes('disabled')).toBeUndefined()
     expect(resetButton().attributes('disabled')).toBeUndefined()
-    expect(renderedRowsMetric().text()).toContain('Not measured')
+    expect(renderedRowsMetric().text()).toContain('0')
   })
 
   it('shows loading, prevents duplicate runs, and renders every returned order', async () => {
@@ -82,12 +83,12 @@ describe('Baseline experiment', () => {
     ])
     expect(wrapper.text()).toContain('3 orders loaded')
     expect(renderedRowsMetric().text()).toContain('3')
-    expect(renderedRowsMetric().text()).toContain('Measured')
+    expect(wrapper.get('output[aria-label="Initial rendered rows"]').text()).toBe('3')
     expect(
       wrapper
         .findAll('[aria-label="Performance metrics"] p')
         .filter((p) => p.text() === 'Not measured'),
-    ).toHaveLength(3)
+    ).toHaveLength(0)
     expect(runButton().attributes('disabled')).toBeUndefined()
   })
 
@@ -120,7 +121,7 @@ describe('Baseline experiment', () => {
     expect(wrapper.text()).toContain('No data loaded.')
     expect(wrapper.get('[role="region"]').element.scrollTop).toBe(0)
     expect(wrapper.get('[role="region"]').element.scrollLeft).toBe(0)
-    expect(renderedRowsMetric().text()).toContain('Not measured')
+    expect(renderedRowsMetric().text()).toContain('0')
     await runButton().trigger('click')
     await flushPromises()
     expect(wrapper.find('[role="alert"]').exists()).toBe(true)

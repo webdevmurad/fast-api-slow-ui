@@ -2,11 +2,13 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import VirtualizationView from '@/experiments/virtualization/VirtualizationView.vue'
 import VirtualizedOrdersTable from '@/components/orders/VirtualizedOrdersTable.vue'
-import { fetchOrders } from '@/api/orders'
+import { fetchMock } from './helpers/mock-orders'
 import type { Order } from '@/types/order'
 
-vi.mock('@/api/orders', () => ({ fetchOrders: vi.fn() }))
-const fetchMock = vi.mocked(fetchOrders)
+vi.mock('@/api/orders', async () => {
+  const { timedFetchMock } = await import('./helpers/mock-orders')
+  return { fetchOrders: timedFetchMock }
+})
 
 class ResizeObserverMock {
   static instances: ResizeObserverMock[] = []
@@ -51,8 +53,7 @@ const dataRows = () => wrapper.findAll('tbody tr:not([aria-hidden="true"])')
 const rowIds = () => dataRows().map((row) => Number(row.get('td').text()))
 const runButton = () => wrapper.get('[aria-label="Experiment controls"] button:first-child')
 const resetButton = () => wrapper.get('[aria-label="Experiment controls"] button:last-child')
-const rowsMetric = () =>
-  wrapper.findAll('[aria-label="Performance metrics"] [data-slot="card"]')[3]!
+const rowsMetric = () => wrapper.get('output[aria-label="Current rendered rows"]')
 
 async function load(count = 5000) {
   fetchMock.mockResolvedValueOnce(makeOrders(count))
@@ -98,7 +99,7 @@ describe('custom virtual scrolling', () => {
     expect(fetchMock).not.toHaveBeenCalled()
     expect(wrapper.text()).toContain('No data loaded.')
     expect(dataRows()).toHaveLength(0)
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
     expect(ResizeObserverMock.instances).toHaveLength(0)
   })
 
@@ -113,7 +114,7 @@ describe('custom virtual scrolling', () => {
     )
     expect(wrapper.get('table').attributes('aria-rowcount')).toBe('5001')
     expect(dataRows()[0]!.attributes('aria-rowindex')).toBe('2')
-    expect(rowsMetric().text()).toContain('13rows')
+    expect(rowsMetric().text()).toContain('13')
     expect(wrapper.text()).toContain('5,000 orders loaded')
     expect(ResizeObserverMock.instances[0]!.observe).toHaveBeenCalledTimes(2)
     expect(
@@ -132,7 +133,8 @@ describe('custom virtual scrolling', () => {
     expect(rowIds().at(-1)).toBe(3513)
     expect(wrapper.findAll('.virtual-spacer')[0]!.attributes('style')).toContain('99800px')
     expect(wrapper.findAll('.virtual-spacer')[1]!.attributes('style')).toContain('99480px')
-    expect(rowsMetric().text()).toContain('18rows')
+    expect(rowsMetric().text()).toContain('18')
+    expect(wrapper.get('output[aria-label="Initial rendered rows"]').text()).toBe('13')
     await scroll(999999)
     expect(rowIds().at(-1)).toBe(6000)
     expect(dataRows()).toHaveLength(13)
@@ -154,7 +156,7 @@ describe('custom virtual scrolling', () => {
     }
     await flushPromises()
     expect(rowIds()).toEqual(Array.from({ length: 19 }, (_, index) => 1006 + index))
-    expect(rowsMetric().text()).toContain('19rows')
+    expect(rowsMetric().text()).toContain('19')
   })
 
   it('reacts to container/header resizing, including a hidden container becoming visible', async () => {
@@ -183,7 +185,7 @@ describe('custom virtual scrolling', () => {
       await load(count)
       expect(dataRows()).toHaveLength(count)
       expect(wrapper.findAll('.virtual-spacer')).toHaveLength(2)
-      expect(rowsMetric().text()).toContain(`${count}rows`)
+      expect(rowsMetric().text()).toContain(`${count}`)
       if (count === 0) expect(wrapper.text()).toContain('No orders available.')
     },
   )
@@ -210,7 +212,7 @@ describe('custom virtual scrolling', () => {
     expect(removeListener).toHaveBeenCalledWith('scroll', expect.any(Function))
     expect(wrapper.findAll('tbody tr')).toHaveLength(0)
     expect(wrapper.get('.orders-viewport').element.scrollTop).toBe(0)
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
     expect(wrapper.text()).toContain('No data loaded.')
   })
 
@@ -276,7 +278,7 @@ describe('custom virtual scrolling', () => {
     request.reject(new Error('Late error'))
     await flushPromises()
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
   })
 
   it('cleans up on unmount and aborts unfinished requests', async () => {
