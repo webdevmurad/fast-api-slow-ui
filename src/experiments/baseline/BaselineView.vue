@@ -1,70 +1,32 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { AlertCircle, LoaderCircle } from 'lucide-vue-next'
-import { fetchOrders } from '@/api/orders'
 import type { Order } from '@/types/order'
 import ExperimentLayout from '@/components/experiments/ExperimentLayout.vue'
 import ExperimentControls from '@/components/experiments/ExperimentControls.vue'
 import MetricsOverview from '@/components/performance/MetricsOverview.vue'
+import PerformanceTimeline from '@/components/performance/PerformanceTimeline.vue'
 import OrdersTable from '@/components/orders/OrdersTable.vue'
+import { useExperimentPerformance } from '@/composables/useExperimentPerformance'
 
 const orders = ref<Order[]>([])
-const state = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
-const error = ref<string | null>(null)
-let activeController: AbortController | null = null
-
-const renderedRows = computed(() => (state.value === 'success' ? orders.value.length : null))
+const renderedRows = computed(() => orders.value.length)
+const { state, error, result, run, reset } = useExperimentPerformance('baseline', {
+  clear: () => {
+    orders.value = []
+  },
+  apply: (records) => {
+    orders.value = records
+  },
+  renderedRows: () => orders.value.length,
+})
 const ordersStatus = computed(() => {
   if (state.value === 'loading') return 'Loading orders…'
   if (state.value === 'error') return 'Load failed'
   if (state.value === 'success')
-    return `${orders.value.length.toLocaleString('en-US')} orders loaded`
+    return orders.value.length.toLocaleString('en-US') + ' orders loaded'
   return 'Awaiting experiment'
 })
-
-function cancelRequest() {
-  activeController?.abort()
-  activeController = null
-}
-
-function reset() {
-  cancelRequest()
-  orders.value = []
-  error.value = null
-  state.value = 'idle'
-}
-
-async function run() {
-  if (state.value === 'loading') return
-
-  const controller = new AbortController()
-  activeController = controller
-  orders.value = []
-  error.value = null
-  state.value = 'loading'
-
-  // Remove the previous results table before starting a fresh request.
-  await nextTick()
-  if (activeController !== controller || controller.signal.aborted) return
-
-  try {
-    const result = await fetchOrders(controller.signal)
-    if (activeController !== controller || controller.signal.aborted) return
-    orders.value = result
-    // This waits for Vue's DOM update, not for browser paint or a performance measurement.
-    await nextTick()
-    if (activeController !== controller || controller.signal.aborted) return
-    state.value = 'success'
-  } catch {
-    if (activeController !== controller || controller.signal.aborted) return
-    error.value = 'We could not load orders. Check your connection and run the experiment again.'
-    state.value = 'error'
-  } finally {
-    if (activeController === controller) activeController = null
-  }
-}
-
-onBeforeUnmount(cancelRequest)
 </script>
 
 <template>
@@ -83,7 +45,10 @@ onBeforeUnmount(cancelRequest)
         @reset="reset"
       />
     </template>
-    <template #metrics><MetricsOverview :rendered-rows="renderedRows" /></template>
+    <template #metrics
+      ><MetricsOverview :result="result" :current-rendered-rows="renderedRows"
+    /></template>
+    <template #timeline><PerformanceTimeline :result="result" /></template>
     <template #table>
       <OrdersTable v-if="orders.length > 0 || state === 'success'" key="results" :orders="orders" />
       <OrdersTable v-else key="placeholder" :orders="[]" :loading="state === 'loading'">

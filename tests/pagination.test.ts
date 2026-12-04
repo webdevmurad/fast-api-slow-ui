@@ -4,12 +4,14 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import PaginationView from '@/experiments/pagination/PaginationView.vue'
 import OrderPagination from '@/components/orders/OrderPagination.vue'
-import { fetchOrders } from '@/api/orders'
+import { fetchMock } from './helpers/mock-orders'
 import type { Order } from '@/types/order'
 
-vi.mock('@/api/orders', () => ({ fetchOrders: vi.fn() }))
+vi.mock('@/api/orders', async () => {
+  const { timedFetchMock } = await import('./helpers/mock-orders')
+  return { fetchOrders: timedFetchMock }
+})
 
-const fetchMock = vi.mocked(fetchOrders)
 function makeOrders(count: number): Order[] {
   return Array.from({ length: count }, (_, index) => ({
     id: 1001 + index,
@@ -35,8 +37,7 @@ const runButton = () => wrapper.get('[aria-label="Experiment controls"] button:f
 const resetButton = () => wrapper.get('[aria-label="Experiment controls"] button:last-child')
 const pageButton = (label: string) =>
   wrapper.get(`nav[aria-label="Order pagination"] button[aria-label="${label}"]`)
-const rowsMetric = () =>
-  wrapper.findAll('[aria-label="Performance metrics"] [data-slot="card"]')[3]!
+const rowsMetric = () => wrapper.get('output[aria-label="Current rendered rows"]')
 const rowIds = () => wrapper.findAll('tbody tr').map((row) => Number(row.get('td').text()))
 
 async function load(orders: Order[]) {
@@ -57,7 +58,7 @@ describe('client-side pagination experiment', () => {
     expect(fetchMock).not.toHaveBeenCalled()
     expect(wrapper.text()).toContain('No data loaded.')
     expect(rowIds()).toEqual([])
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
     expect(wrapper.find('[aria-label="Order pagination"]').exists()).toBe(false)
     expect(runButton().attributes('disabled')).toBeUndefined()
   })
@@ -72,7 +73,7 @@ describe('client-side pagination experiment', () => {
     expect(wrapper.findAll('tbody td')).toHaveLength(150)
     expect(wrapper.text()).toContain('Showing 1–30 of 5,000 orders')
     expect(wrapper.text()).toContain('Page 1 of 167')
-    expect(rowsMetric().text()).toContain('30rows')
+    expect(rowsMetric().text()).toContain('30')
     expect(pageButton('First page').attributes('disabled')).toBeDefined()
     expect(pageButton('Previous page').attributes('disabled')).toBeDefined()
     await pageButton('Previous page').trigger('click')
@@ -95,7 +96,9 @@ describe('client-side pagination experiment', () => {
     await flushPromises()
     expect(rowIds()).toEqual(orders.slice(4980).map((order) => order.id))
     expect(rowIds()).toHaveLength(20)
-    expect(rowsMetric().text()).toContain('20rows')
+    expect(rowsMetric().text()).toContain('20')
+    expect(wrapper.get('output[aria-label="Initial rendered rows"]').text()).toBe('30')
+    expect(wrapper.get('output[aria-label="Received records"]').text()).toBe('5000')
     expect(wrapper.text()).toContain('Showing 4981–5000 of 5,000 orders')
     expect(wrapper.text()).toContain('Page 167 of 167')
     expect(
@@ -113,7 +116,7 @@ describe('client-side pagination experiment', () => {
       wrapper
         .findAll('[aria-label="Performance metrics"] p')
         .filter((p) => p.text() === 'Not measured'),
-    ).toHaveLength(3)
+    ).toHaveLength(0)
   })
 
   it('can reach every one of the 167 pages without further requests or hidden DOM rows', async () => {
@@ -150,7 +153,7 @@ describe('client-side pagination experiment', () => {
     await load([])
     expect(wrapper.text()).toContain('No orders available.')
     expect(wrapper.text()).toContain('0 orders loaded')
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
     expect(rowIds()).toEqual([])
     expect(wrapper.find('[aria-label="Order pagination"]').exists()).toBe(false)
     expect(wrapper.text()).not.toContain('Page 1 of 0')
@@ -183,7 +186,7 @@ describe('client-side pagination experiment', () => {
     expect(wrapper.get('[role="status"]').text()).toBe('Loading orders…')
     expect(runButton().attributes('disabled')).toBeDefined()
     expect(resetButton().attributes('disabled')).toBeUndefined()
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
     await runButton().trigger('click')
     expect(fetchMock).toHaveBeenCalledTimes(1)
     request.resolve(makeOrders(45))
@@ -201,7 +204,7 @@ describe('client-side pagination experiment', () => {
     await flushPromises()
     expect(wrapper.get('[role="alert"]').text()).toContain('Unable to load orders')
     expect(runButton().attributes('disabled')).toBeUndefined()
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
     await runButton().trigger('click')
     await flushPromises()
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
@@ -237,7 +240,7 @@ describe('client-side pagination experiment', () => {
     wrapper.get('.orders-viewport').element.scrollLeft = 80
     await resetButton().trigger('click')
     expect(rowIds()).toEqual([])
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
     expect(wrapper.get('.orders-viewport').element.scrollTop).toBe(0)
     expect(wrapper.get('.orders-viewport').element.scrollLeft).toBe(0)
     expect(wrapper.find('[aria-label="Order pagination"]').exists()).toBe(false)
@@ -273,7 +276,7 @@ describe('client-side pagination experiment', () => {
     await flushPromises()
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
     expect(wrapper.text()).toContain('No data loaded.')
-    expect(rowsMetric().text()).toContain('0rows')
+    expect(rowsMetric().text()).toContain('0')
   })
 
   it('aborts on unmount and discards a late response after leaving the route', async () => {

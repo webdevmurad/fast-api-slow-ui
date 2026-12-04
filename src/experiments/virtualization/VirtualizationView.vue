@@ -1,70 +1,38 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { AlertCircle, LoaderCircle } from 'lucide-vue-next'
-import { fetchOrders } from '@/api/orders'
 import type { Order } from '@/types/order'
 import ExperimentLayout from '@/components/experiments/ExperimentLayout.vue'
 import ExperimentControls from '@/components/experiments/ExperimentControls.vue'
 import MetricsOverview from '@/components/performance/MetricsOverview.vue'
+import PerformanceTimeline from '@/components/performance/PerformanceTimeline.vue'
 import OrdersTable from '@/components/orders/OrdersTable.vue'
 import VirtualizedOrdersTable from '@/components/orders/VirtualizedOrdersTable.vue'
+import { useExperimentPerformance } from '@/composables/useExperimentPerformance'
 
 const orders = ref<Order[]>([])
-const state = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
-const error = ref<string | null>(null)
 const renderedRows = ref(0)
-let activeController: AbortController | null = null
-
+const table = useTemplateRef<InstanceType<typeof VirtualizedOrdersTable>>('virtualTable')
+const { state, error, result, run, reset } = useExperimentPerformance('virtualization', {
+  clear: () => {
+    orders.value = []
+    renderedRows.value = 0
+  },
+  apply: (records) => {
+    orders.value = records
+  },
+  renderedRows: () => renderedRows.value,
+  waitForDom: async () => {
+    await table.value?.whenReady()
+  },
+})
 const ordersStatus = computed(() => {
   if (state.value === 'loading') return 'Loading orders…'
   if (state.value === 'error') return 'Load failed'
   if (state.value === 'success')
-    return `${orders.value.length.toLocaleString('en-US')} orders loaded`
+    return orders.value.length.toLocaleString('en-US') + ' orders loaded'
   return 'Awaiting experiment'
 })
-
-function cancelRequest() {
-  activeController?.abort()
-  activeController = null
-}
-
-function reset() {
-  cancelRequest()
-  orders.value = []
-  renderedRows.value = 0
-  error.value = null
-  state.value = 'idle'
-}
-
-async function run() {
-  if (state.value === 'loading') return
-  const controller = new AbortController()
-  activeController = controller
-  orders.value = []
-  renderedRows.value = 0
-  error.value = null
-  state.value = 'loading'
-
-  // Match Baseline/Pagination: dispose the previous table before refetching.
-  await nextTick()
-  if (activeController !== controller || controller.signal.aborted) return
-  try {
-    const result = await fetchOrders(controller.signal)
-    if (activeController !== controller || controller.signal.aborted) return
-    orders.value = result
-    await nextTick()
-    if (activeController !== controller || controller.signal.aborted) return
-    state.value = 'success'
-  } catch {
-    if (activeController !== controller || controller.signal.aborted) return
-    error.value = 'We could not load orders. Check your connection and run the experiment again.'
-    state.value = 'error'
-  } finally {
-    if (activeController === controller) activeController = null
-  }
-}
-
-onBeforeUnmount(cancelRequest)
 </script>
 
 <template>
@@ -84,12 +52,14 @@ onBeforeUnmount(cancelRequest)
       />
     </template>
     <template #metrics
-      ><MetricsOverview :rendered-rows="state === 'success' ? renderedRows : 0"
+      ><MetricsOverview :result="result" :current-rendered-rows="renderedRows"
     /></template>
+    <template #timeline><PerformanceTimeline :result="result" /></template>
     <template #table>
       <VirtualizedOrdersTable
         v-if="orders.length > 0 || state === 'success'"
         key="results"
+        ref="virtualTable"
         :orders="orders"
         @rendered-rows="renderedRows = $event"
       />
