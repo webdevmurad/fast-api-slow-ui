@@ -36,6 +36,79 @@ afterEach(() => {
 })
 
 describe('Comparison display and route persistence', () => {
+  it('refuses relative Long Task values from legacy results without methodology metadata', () => {
+    const baseline = fixtureResult({ totalLongTaskDuration: 100 })
+    const legacy = fixtureResult({ totalLongTaskDuration: 25 })
+    delete (legacy as Partial<typeof legacy>).longTaskMethodology
+    wrapper = mount(ComparisonResults, {
+      props: { runs: { baseline: [baseline], pagination: [legacy] }, benchmark: false },
+      global: { plugins: [router] },
+    })
+    const text = wrapper.get('[data-result-cell="totalLongTaskDuration:pagination"]').text()
+    expect(text).toContain('25.00 ms')
+    expect(text).toContain('incompatible')
+    expect(text).not.toContain('% reduction')
+  })
+  it.each(['version', 'start', 'end', 'inclusion', 'duration', 'delivery'] as const)(
+    'blocks relative Long Tasks for incompatible %s while preserving raw numbers',
+    (key) => {
+      const baseline = fixtureResult({ totalLongTaskDuration: 100, longestTaskDuration: 100 })
+      const optimized = fixtureResult({
+        totalLongTaskDuration: 50,
+        longestTaskDuration: 50,
+        longTaskMethodology: { ...baseline.longTaskMethodology, [key]: 'legacy' },
+      })
+      wrapper = mount(ComparisonResults, {
+        props: { runs: { baseline: [baseline], pagination: [optimized] }, benchmark: false },
+        global: { plugins: [router] },
+      })
+      for (const metric of ['totalLongTaskDuration', 'longestTaskDuration']) {
+        const text = wrapper.get(`[data-result-cell="${metric}:pagination"]`).text()
+        expect(text).toContain('50.00 ms')
+        expect(text).toContain('incompatible')
+        expect(text).not.toContain('% reduction')
+      }
+    },
+  )
+  it('compares matching Long Task rules, handles zero Baseline, and blocks incomplete collection', async () => {
+    const baseline = fixtureResult({ totalLongTaskDuration: 100 })
+    const optimized = fixtureResult({ totalLongTaskDuration: 50 })
+    wrapper = mount(ComparisonResults, {
+      props: { runs: { baseline: [baseline], pagination: [optimized] }, benchmark: false },
+      global: { plugins: [router] },
+    })
+    const cell = () => wrapper.get('[data-result-cell="totalLongTaskDuration:pagination"]').text()
+    expect(cell()).toContain('50.0% reduction; 2.00× speedup')
+    await wrapper.setProps({
+      runs: { baseline: [{ ...baseline, totalLongTaskDuration: 0 }], pagination: [optimized] },
+    })
+    expect(cell()).toContain('Relative comparison N/A')
+    await wrapper.setProps({
+      runs: { baseline: [baseline], pagination: [{ ...optimized, longTaskStatus: 'incomplete' }] },
+    })
+    expect(cell()).toContain('incompatible')
+    expect(cell()).not.toContain('% reduction')
+  })
+  it('labels partial rAF availability and refuses relative estimates even when the other series is complete', () => {
+    const baseline = [1, 2, 3, 4, 5].map((n) =>
+      fixtureResult({ estimatedRenderOpportunity: n <= 3 ? n * 10 : null }),
+    )
+    const pagination = [1, 2, 3, 4, 5].map(() => fixtureResult({ estimatedRenderOpportunity: 5 }))
+    wrapper = mount(ComparisonResults, {
+      props: { runs: { baseline, pagination }, benchmark: true },
+      global: { plugins: [router] },
+    })
+    const partial = wrapper.get('[data-result-cell="estimatedRenderOpportunity:baseline"]').text()
+    expect(partial).toContain('20.00 ms')
+    expect(partial).toContain('3/5 available')
+    expect(partial).toContain('Partial availability')
+    const comparison = wrapper
+      .get('[data-result-cell="estimatedRenderOpportunity:pagination"]')
+      .text()
+    expect(comparison).toContain('Relative comparison N/A')
+    expect(comparison).not.toContain('% reduction')
+    expect(baseline[4]!.estimatedRenderOpportunity).toBeNull()
+  })
   it('distinguishes never measured, unavailable, and zero metrics', () => {
     wrapper = mount(ComparisonResults, {
       props: { runs: { baseline: [fixtureResult()] }, benchmark: false },

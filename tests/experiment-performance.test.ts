@@ -6,6 +6,7 @@ import { fetchOrders } from '@/api/orders'
 import type { Order } from '@/types/order'
 import type { ExperimentType } from '@/types/performance'
 import * as utilities from '@/utils/performance'
+import { useExperimentResults } from '@/composables/useExperimentResults'
 
 vi.mock('@/api/orders', () => ({ fetchOrders: vi.fn() }))
 const fetchMock = vi.mocked(fetchOrders)
@@ -18,7 +19,11 @@ let orders: Ref<Order[]>
 let now = 100
 let receivedSignal: AbortSignal | undefined
 
-function host(experiment: ExperimentType = 'baseline', waitForDom?: () => Promise<void>) {
+function host(
+  experiment: ExperimentType = 'baseline',
+  waitForDom?: () => Promise<void>,
+  getContainer?: () => HTMLElement,
+) {
   wrapper = mount(
     defineComponent({
       setup() {
@@ -36,6 +41,7 @@ function host(experiment: ExperimentType = 'baseline', waitForDom?: () => Promis
             return orders.value.length
           },
           waitForDom,
+          getContainer,
         })
         return () =>
           h(
@@ -76,6 +82,130 @@ afterEach(() => {
 })
 
 describe('shared experiment measurement lifecycle', () => {
+  it('rejects a manual measurement rather than claiming comparable results without container monitoring', async () => {
+    vi.stubGlobal('ResizeObserver', undefined)
+    host('virtualization', undefined, () => document.createElement('div'))
+    await session.run()
+    expect(session.state.value).toBe('error')
+    expect(session.error.value).toContain('size monitoring is unavailable')
+    expect(session.result.value).toBeNull()
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+  it.each(['baseline', 'pagination', 'virtualization'] as const)(
+    'fixes %s Long Tasks to fetchStart/domReady whether rAF is available or not',
+    async (experiment) => {
+      host(experiment)
+      const finish = vi
+        .fn()
+        .mockResolvedValue({ longTaskCount: 0, totalLongTaskDuration: 0, longestTaskDuration: 0 })
+      vi.spyOn(utilities, 'observeLongTasks').mockImplementation(() => ({
+        finish,
+        cancel: vi.fn(),
+        status: 'collected',
+      }))
+      const estimate = vi
+        .spyOn(utilities, 'estimateRenderOpportunity')
+        .mockResolvedValueOnce(900)
+        .mockResolvedValueOnce(null)
+      for (let i = 0; i < 2; i++) {
+        await session.run()
+        const result = session.result.value!
+        expect(finish).toHaveBeenLastCalledWith(
+          result.timing.fetchStart,
+          result.timing.domReady,
+          expect.any(AbortSignal),
+        )
+        expect(result.longTaskMethodology).toMatchObject({
+          version: '2',
+          start: 'fetchStart',
+          end: 'domReady',
+          inclusion: 'start-inclusive-end-exclusive',
+        })
+      }
+      expect(estimate).toHaveBeenCalledTimes(2)
+    },
+  )
+
+  it.each(['viewport', 'container'] as const)(
+    'rejects a manual virtual run when %s changes before DOM Ready, then allows a retry',
+    async (kind) => {
+      let width = 800
+      let resized!: () => void
+      const disconnected = vi.fn()
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          constructor(callback: () => void) {
+            resized = callback
+          }
+          observe() {}
+          disconnect = disconnected
+        },
+      )
+      const container = document.createElement('div')
+      vi.spyOn(container, 'getBoundingClientRect').mockImplementation(
+        () => ({ width, height: 360 }) as DOMRect,
+      )
+      let release!: () => void
+      host(
+        'virtualization',
+        () =>
+          new Promise<void>((done) => {
+            release = done
+          }),
+        () => container,
+      )
+      const pending = session.run()
+      await flushPromises()
+      if (kind === 'container') {
+        width = 900
+        resized()
+      } else {
+        vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(700)
+        window.dispatchEvent(new Event('resize'))
+      }
+      expect(session.error.value).toContain('dimensions changed before DOM Ready')
+      expect(receivedSignal!.aborted).toBe(true)
+      release()
+      await pending
+      expect(session.result.value).toBeNull()
+      expect(orders.value).toHaveLength(0)
+      expect(disconnected).toHaveBeenCalled()
+      const retry = session.run()
+      await flushPromises()
+      release()
+      await retry
+      expect(session.state.value).toBe('success')
+    },
+  )
+
+  it('does not cancel or mutate a DOM-complete manual result when dimensions change during observer finalization or later', async () => {
+    host()
+    let release!: () => void
+    vi.spyOn(utilities, 'observeLongTasks').mockReturnValue({
+      status: 'collected',
+      cancel: vi.fn(),
+      finish: () =>
+        new Promise((done) => {
+          release = () =>
+            done({ longTaskCount: 0, totalLongTaskDuration: 0, longestTaskDuration: 0 })
+        }),
+    })
+    const pending = session.run()
+    await flushPromises()
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(700)
+    window.dispatchEvent(new Event('resize'))
+    release()
+    await pending
+    expect(session.state.value).toBe('success')
+    const saved = JSON.stringify(session.result.value)
+    const stored = JSON.stringify(useExperimentResults().latest.value.baseline)
+    window.dispatchEvent(new Event('resize'))
+    await nextTick()
+    expect(JSON.stringify(session.result.value)).toBe(saved)
+    expect(JSON.stringify(useExperimentResults().latest.value.baseline)).toBe(stored)
+  })
+
   it.each(['baseline', 'pagination', 'virtualization'] as const)(
     'uses the same DOM boundaries for %s and publishes only a completed snapshot',
     async (experiment) => {
@@ -156,7 +286,11 @@ describe('shared experiment measurement lifecycle', () => {
   it('cancels frame callbacks and observers on Reset without publishing stale values', async () => {
     host()
     const cancel = vi.fn()
-    vi.spyOn(utilities, 'observeLongTasks').mockReturnValue({ cancel, finish: vi.fn() })
+    vi.spyOn(utilities, 'observeLongTasks').mockReturnValue({
+      cancel,
+      finish: vi.fn(),
+      status: 'incomplete',
+    })
     const raf = vi.fn(() => 42),
       caf = vi.fn()
     vi.stubGlobal('requestAnimationFrame', raf)

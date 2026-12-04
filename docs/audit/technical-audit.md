@@ -1,5 +1,11 @@
 # Технический аудит Fast API, Slow UI
 
+> **Обновление Task 10.2:** AUD-01 исправлен и проверен в ветке
+> `fix/aud-01-long-task-comparability` от `eb6dc49`. Подтверждение и текущие
+> ограничения — в [отчёте валидации](aud-01-validation.md). Основной текст ниже
+> сохраняет исторические находки и измерения ревизии Task 10.1; прежние числовые
+> результаты нельзя использовать как актуальные данные для итоговой статьи.
+
 Дата: 4 декабря 2026 года. Задача: Task 10.1 — Technical audit and benchmark validation.
 
 - Проверенная ревизия: `0d252d28f4febf9b3ef0962a938ee06e6e308d55` (`dev` после Task 09).
@@ -23,7 +29,7 @@
 ### AUD-01 — Long Tasks сравниваются до разных семантических границ
 
 - **Priority:** P1.
-- **Status:** Confirmed.
+- **Status:** Resolved in Task 10.2 working branch; originally Confirmed.
 - **Category:** Benchmark methodology / experiment fairness.
 - **File and line:** [useExperimentPerformance.ts:106](../../src/composables/useExperimentPerformance.ts#L106), [performance.ts:132](../../src/utils/performance.ts#L132), [ComparisonResults.vue:43](../../src/components/comparison/ComparisonResults.vue#L43), [ComparisonResults.vue:205](../../src/components/comparison/ComparisonResults.vue#L205).
 - **Description:** Конец фильтра Long Tasks выбирается как `renderOpportunity ?? domReady`. Если rAF-ориентир недоступен у Baseline, но доступен у Pagination/Virtualization, сравниваются окна «до DOM Ready» и «до второго rAF». Последнее может включать другую фазу браузерной работы. UI всё равно рассчитывает относительные показатели для Total Long Task Duration и Longest Task Duration как для сопоставимых временных метрик.
@@ -235,6 +241,11 @@ Dataset: **693 640 байт**, SHA-256 `d300dc76912c2cc48aa48e9704e16fcc5ef89fbd
 
 ## Release Readiness
 
-**Requires fixes.** Закрыть AUD-01 либо явно ограничить соответствующие сравнения и публикационные выводы; затем завершить независимую проверку timing evidence. Остальные замечания не обосновывают запрет всех экспериментов: ядро DOM-измерений, dataset, алгоритмы отображения и статистическая арифметика прошли доступные проверки.
+**Task 10.2: AUD-01 resolved locally; review and release approval pending.**
+Единые границы и правила v2, metadata, запрет несовместимых сравнений, частичные
+rAF-серии и manual resize guards подтверждены регрессионными тестами и production
+smoke-проверкой. См. [подтверждение](aud-01-validation.md). Публичный деплой не
+включён; перед числовой публикацией остаётся независимая проверка timing evidence
+(AUD-04) и фиксация условий. Остальные методологические ограничения сохраняются.
 
 До этого отчёт и предварительную таблицу можно использовать для планирования исправлений и дальнейшей проверки, но не как доказательство общей скорости интерфейса, точного Paint или процентного сокращения всех Long Tasks на одинаковом участке pipeline.

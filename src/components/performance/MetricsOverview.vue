@@ -4,6 +4,7 @@ import { Braces, Globe2, LayoutList, Rows3, Timer, Activity } from 'lucide-vue-n
 import MetricCard from './MetricCard.vue'
 import MetricHelp from './MetricHelp.vue'
 import type { ExperimentResult } from '@/types/performance'
+import { measurementText } from '@/utils/measurement-policy'
 
 const props = withDefaults(
   defineProps<{ result?: ExperimentResult | null; currentRenderedRows?: number | null }>(),
@@ -54,8 +55,7 @@ const cards = computed(() => [
     icon: Activity,
     value: props.result?.longTaskCount ?? null,
     unit: 'tasks',
-    description:
-      'Tasks of at least 50 ms overlapping fetch start through the estimated render opportunity (or DOM ready). Whole task durations are counted, not Total Blocking Time.',
+    description: measurementText.longTasks,
   },
 ])
 const details = computed(() => [
@@ -78,15 +78,13 @@ const details = computed(() => [
     label: 'Total Long Task duration',
     value: props.result?.totalLongTaskDuration ?? null,
     unit: 'ms',
-    description:
-      'Sum of full durations of overlapping long tasks. Tasks can include unrelated work; this is not Total Blocking Time.',
+    description: measurementText.longTasks,
   },
   {
     label: 'Longest task',
     value: props.result?.longestTaskDuration ?? null,
     unit: 'ms',
-    description:
-      'Longest overlapping long task; 0 only when observation was supported and finalized without tasks.',
+    description: measurementText.longTasks,
   },
   {
     label: 'Transfer size',
@@ -197,7 +195,7 @@ function display(value: number | null, unit: string) {
         recording.
       </p>
       <p v-if="result" class="mt-2 break-all font-mono text-[10px] text-muted-foreground">
-        Run {{ result.runId }}
+        {{ measurementText.collection }} {{ result.longTaskStatus }}. Run {{ result.runId }}
       </p>
     </details>
   </div>

@@ -229,7 +229,58 @@ describe('double requestAnimationFrame estimate', () => {
 })
 
 describe('Long Tasks collection', () => {
-  it('includes full durations of partially overlapping tasks, excludes unrelated/short entries, and deduplicates', () => {
+  it('includes the start boundary and excludes pre-start, end-boundary and later tasks without clipping a crossing task', () => {
+    expect(
+      summarizeLongTasks(
+        [
+          { startTime: 9, duration: 200 },
+          { startTime: 10, duration: 70 },
+          { startTime: 49, duration: 100 },
+          { startTime: 50, duration: 90 },
+          { startTime: 51, duration: 80 },
+        ],
+        10,
+        50,
+      ),
+    ).toEqual({ longTaskCount: 2, totalLongTaskDuration: 170, longestTaskDuration: 100 })
+  })
+  it('does not reuse records or accept stale callbacks from a cancelled run', async () => {
+    vi.stubGlobal('PerformanceObserver', ObserverMock)
+    const old = observeLongTasks()
+    const stale = ObserverMock.current
+    old.cancel()
+    const current = observeLongTasks()
+    stale.deliver([{ startTime: 20, duration: 90 }])
+    const pending = current.finish(10, 100, new AbortController().signal)
+    await vi.advanceTimersByTimeAsync(100)
+    expect((await pending).longTaskCount).toBe(0)
+    expect(current.status).toBe('collected')
+    expect(old.status).toBe('incomplete')
+  })
+  it('returns N/A when collection was interrupted before finalization, even after visibility returns', async () => {
+    vi.stubGlobal('PerformanceObserver', ObserverMock)
+    const collector = observeLongTasks()
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+    document.dispatchEvent(new Event('visibilitychange'))
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
+    expect((await collector.finish(10, 100, new AbortController().signal)).longTaskCount).toBeNull()
+    expect(collector.status).toBe('incomplete')
+  })
+  it('does not claim zero when takeRecords fails or the collector alone is cancelled during delivery', async () => {
+    vi.stubGlobal('PerformanceObserver', ObserverMock)
+    const failed = observeLongTasks()
+    ObserverMock.current.takeRecords.mockImplementation(() => {
+      throw new Error('restricted')
+    })
+    expect((await failed.finish(10, 100, new AbortController().signal)).longTaskCount).toBeNull()
+    expect(failed.status).toBe('incomplete')
+    const cancelled = observeLongTasks()
+    const pending = cancelled.finish(10, 100, new AbortController().signal)
+    cancelled.cancel()
+    expect((await pending).longTaskCount).toBeNull()
+    expect(cancelled.status).toBe('incomplete')
+  })
+  it('includes full durations only for starts in [start, end), excludes unrelated/short entries, and deduplicates', () => {
     expect(
       summarizeLongTasks(
         [
@@ -243,7 +294,7 @@ describe('Long Tasks collection', () => {
         10,
         50,
       ),
-    ).toEqual({ longTaskCount: 2, totalLongTaskDuration: 130, longestTaskDuration: 70 })
+    ).toEqual({ longTaskCount: 1, totalLongTaskDuration: 70, longestTaskDuration: 70 })
   })
   it('reports N/A when unsupported or observation fails', async () => {
     vi.stubGlobal('PerformanceObserver', undefined)

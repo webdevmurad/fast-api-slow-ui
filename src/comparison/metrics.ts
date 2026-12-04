@@ -1,4 +1,5 @@
 import type { ExperimentResult, ExperimentType } from '@/types/performance'
+import { measurementText } from '@/utils/measurement-policy'
 export const strategies: {
   id: ExperimentType
   label: string
@@ -90,22 +91,25 @@ export const metrics: { key: MetricKey; label: string; unit: string; description
     key: 'longTaskCount',
     label: 'Long Task count',
     unit: 'tasks',
-    description: 'Observed tasks ≥50 ms overlapping the run interval.',
+    description: measurementText.longTasks,
   },
   {
     key: 'totalLongTaskDuration',
     label: 'Total Long Task duration',
     unit: 'ms',
-    description: 'Full durations of overlapping tasks, not Total Blocking Time or Vue-only work.',
+    description: measurementText.longTasks,
   },
   {
     key: 'longestTaskDuration',
     label: 'Longest task',
     unit: 'ms',
-    description: 'Longest overlapping task, or zero when supported collection found none.',
+    description: measurementText.longTasks,
   },
 ]
-export type ComparisonRun = Pick<ExperimentResult, MetricKey>
+export type ComparisonRun = Pick<
+  ExperimentResult,
+  MetricKey | 'longTaskMethodology' | 'longTaskStatus'
+>
 export function displayMetric(value: number | null, unit: string) {
   return value === null
     ? 'N/A'

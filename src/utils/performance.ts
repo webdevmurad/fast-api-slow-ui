@@ -6,6 +6,7 @@ import type {
   ExperimentResult,
   ExperimentType,
 } from '@/types/performance'
+import { longTaskMethodology } from './measurement-policy'
 
 export function matchResourceTiming(
   entries: PerformanceResourceTiming[],
@@ -50,7 +51,9 @@ export function summarizeLongTasks(
     if (
       entry.duration < 50 ||
       entry.startTime >= end ||
-      entry.startTime + entry.duration <= start ||
+      entry.startTime < start ||
+      !Number.isFinite(entry.startTime) ||
+      !Number.isFinite(entry.duration) ||
       seen.has(key)
     )
       continue
@@ -95,34 +98,62 @@ export function waitForDelivery(signal: AbortSignal, duration: number): Promise<
 export function observeLongTasks() {
   const entries: PerformanceEntry[] = []
   let observer: PerformanceObserver | null = null
+  let status: ExperimentResult['longTaskStatus'] = 'unsupported'
+  const delivery = new AbortController()
+  const hidden = () => {
+    if (document.visibilityState !== 'visible') delivery.abort()
+  }
+  globalThis.document?.addEventListener('visibilitychange', hidden)
+  const disconnect = () => {
+    observer?.disconnect()
+    observer = null
+    globalThis.document?.removeEventListener('visibilitychange', hidden)
+  }
   try {
     if (
       typeof PerformanceObserver !== 'undefined' &&
       PerformanceObserver.supportedEntryTypes?.includes('longtask')
     ) {
-      observer = new PerformanceObserver((list) => entries.push(...list.getEntries()))
+      observer = new PerformanceObserver((list) => {
+        if (observer && !delivery.signal.aborted) entries.push(...list.getEntries())
+      })
       observer.observe({ type: 'longtask', buffered: false })
+      status = 'incomplete'
+      hidden()
     }
   } catch {
     observer?.disconnect()
     observer = null
   }
   return {
+    get status() {
+      return status
+    },
     cancel() {
-      observer?.disconnect()
-      observer = null
+      delivery.abort()
+      disconnect()
     },
     async finish(start: number, end: number, signal: AbortSignal): Promise<LongTaskMetrics> {
       const current = observer
-      if (!current) return { ...unavailableLongTasks }
-      entries.push(...current.takeRecords())
-      const complete = await waitForDelivery(signal, 100)
-      entries.push(...current.takeRecords())
-      current.disconnect()
-      observer = null
-      return complete && !signal.aborted
-        ? summarizeLongTasks(entries, start, end)
-        : { ...unavailableLongTasks }
+      const aborted = () => delivery.abort()
+      signal.addEventListener('abort', aborted, { once: true })
+      if (signal.aborted) delivery.abort()
+      try {
+        if (!current) return { ...unavailableLongTasks }
+        entries.push(...current.takeRecords())
+        const complete = await waitForDelivery(delivery.signal, 100)
+        entries.push(...current.takeRecords())
+        if (!complete || delivery.signal.aborted || current !== observer)
+          return { ...unavailableLongTasks }
+        status = 'collected'
+        return summarizeLongTasks(entries, start, end)
+      } catch {
+        status = 'incomplete'
+        return { ...unavailableLongTasks }
+      } finally {
+        signal.removeEventListener('abort', aborted)
+        disconnect()
+      }
     },
   }
 }
@@ -221,8 +252,13 @@ export function buildExperimentResult(
   renderedRows: number,
   resource: ResourceTimingDetails | null,
   longTasks: LongTaskMetrics,
+  longTaskStatus: ExperimentResult['longTaskStatus'] = longTasks.longTaskCount === null
+    ? 'unsupported'
+    : 'collected',
 ): ExperimentResult {
   return {
+    longTaskMethodology: { ...longTaskMethodology },
+    longTaskStatus,
     experiment,
     runId,
     timestamp,

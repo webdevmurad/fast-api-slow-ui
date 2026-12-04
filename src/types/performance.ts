@@ -33,6 +33,15 @@ export interface LongTaskMetrics {
 }
 
 export interface ExperimentResult extends LongTaskMetrics {
+  longTaskMethodology: {
+    version: string
+    start: string
+    end: string
+    inclusion: string
+    duration: string
+    delivery: string
+  }
+  longTaskStatus: 'collected' | 'unsupported' | 'incomplete'
   runId: string
   experiment: ExperimentType
   timestamp: number

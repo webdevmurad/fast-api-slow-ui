@@ -10,6 +10,7 @@ import StrategyComparison from '@/components/education/StrategyComparison.vue'
 import MetricExplanation from '@/components/education/MetricExplanation.vue'
 import CodeExample from '@/components/education/CodeExample.vue'
 import ReferenceLinks from '@/components/education/ReferenceLinks.vue'
+import { measurementText } from '@/utils/measurement-policy'
 
 const article = useTemplateRef<HTMLElement>('article')
 const sections = [
@@ -139,10 +140,7 @@ function navigateToSection(id: string) {
           </p>
           <MetricExplanation />
           <p>
-            Long Tasks are filtered from fetch start to the estimated frame opportunity, or DOM
-            ready if that estimate is unavailable. An observer starts before timing and uses
-            <code>takeRecords()</code> around a 100 ms delivery grace period outside the measured
-            durations. This bounded collection can still miss later notifications.
+            {{ measurementText.guide }}
           </p>
           <p>
             <a href="https://vuejs.org/api/general.html#nexttick" class="rounded-sm focus-ring"
