@@ -51,8 +51,118 @@ add forced layout reads.
 
 The light dashboard includes accessible navigation, keyboard focus, responsive
 metric cards, definition tooltips, compact measurement details, and a CSS timeline.
-Comparison and How it works remain disabled. No global store, result history,
-automatic comparison runs, export, backend, or deployment automation is included.
+Comparison is available at `/comparison`; How it works remains disabled. No Pinia,
+persistent history, export, backend, or deployment automation is included.
+
+## Comparison: latest results and benchmark
+
+**Latest results** compares the last successful manual run of each strategy.
+Snapshots and their recorded conditions survive route navigation in module-level
+reactive memory (`useExperimentResults`). Reset clears an experiment's local UI,
+not its saved comparison result. Failed and cancelled attempts do not replace a
+successful snapshot. **Clear results** removes both latest results and the last
+completed benchmark. Reloading loses all saved results; no browser storage or
+order arrays are kept in the results store.
+
+Missing experiments show **Not measured**, unavailable fields show **N/A**, and
+measured zero stays **0**. Known differences in viewport, container dimensions,
+record count, row height, app version or browser produce a limited-comparability
+warning. A single manual run is not a statistically robust result. Links in the
+strategy cards open the real experiment routes.
+
+**Run benchmark** switches to the Benchmark tab and executes 18 runs sequentially:
+
+| Phase             | Order                                  |
+| ----------------- | -------------------------------------- |
+| Warmup (excluded) | Baseline → Pagination → Virtualization |
+| Round 1           | Baseline → Pagination → Virtualization |
+| Round 2           | Pagination → Virtualization → Baseline |
+| Round 3           | Virtualization → Baseline → Pagination |
+| Round 4           | Baseline → Pagination → Virtualization |
+| Round 5           | Pagination → Virtualization → Baseline |
+
+Each strategy gets one warmup and five measured runs. No runs execute in parallel.
+`useBenchmark` mounts one existing experiment view at a time through its exposed
+run/reset/container interface. These are the same BaselineView, PaginationView,
+VirtualizationView, OrdersTable and VirtualizedOrdersTable components used manually,
+with the same measurement lifecycle, data, formatting, row styles, 360 px container
+height and responsive table-column width. Benchmark mode suppresses local controls,
+metric cards and timeline; it does not replace the rendering implementation.
+
+The runner reveals the active table with scrollIntoView before measurement. It
+settles through a bounded frame opportunity outside timing intervals, then starts
+the existing run lifecycle. Progress changes between runs. On completion of each
+run, its metric collection has finalized; the runner disconnects its size observer,
+resets/unmounts the view, awaits the DOM removal, and provides another bounded
+frame opportunity before continuing. No forced garbage collection or demonstration
+delays are used. Cancellation aborts active transport and frame work, resets the
+experiment, disconnects observers, and releases resize/visibility listeners.
+Navigation cancels the series. Synchronous JavaScript already executing cannot be
+interrupted.
+
+Only a completely successful series replaces the saved benchmark. Errors, a
+dataset size other than 5,000, cancellation, hidden tabs, or changed viewport/table
+dimensions stop the series. A previous complete series remains available and is
+explicitly labelled when a new attempt is running or incomplete. Clear results is
+disabled while running. The UI distinguishes idle, running, completed, cancelled,
+and error states and reports the active strategy, round, and completed count.
+
+### Statistics and relative comparisons
+
+For every displayed metric, `statistics` filters unavailable/non-finite values,
+sorts a copy, and computes median, minimum, maximum and available count. An odd
+sample uses its middle value; an even sample averages the two middle values. Raw
+precision is preserved until display. Null is never replaced with zero; warmups
+are excluded and no outliers are discarded. Availability is shown as e.g. **4/5**.
+All-null metrics remain N/A. Time to DOM Ready uses its own directly measured
+samples, never a sum of per-stage medians.
+
+The median reduces sensitivity to a single unusually high/low observation, but
+five runs do **not** establish statistical significance. Min–Max exposes the
+observed spread rather than claiming confidence bounds.
+
+For each timing metric, Baseline is the reference:
+
+```text
+Reduction (%) = (baseline − optimized) / baseline × 100
+Speedup ratio = baseline / optimized
+```
+
+Benchmark comparisons use the corresponding medians. Missing values or a zero
+baseline produce unavailable comparisons; a zero optimized value permits a
+100% reduction but no speedup division. Negative reductions and ratios below 1
+remain visible when another strategy is slower. These statements concern the
+named operation only, not overall application speed. Rendered data-row counts
+have a separate graph and are not treated as elapsed time or as all DOM elements.
+
+CSS horizontal bar charts show DOM update, Time to DOM Ready, and rendered rows.
+Each chart has a shared linear scale from zero and visible numerical labels,
+including for zero/very short bars. The detailed table shows all eleven requested
+metrics with definitions; benchmark cells include median, Min–Max and availability.
+Text labels accompany strategy colors; the table scrolls horizontally on mobile.
+
+### Measurement conditions and limits
+
+Before a series starts, the first mounted table records date/time, viewport,
+actual table container width/height, 5,000 records, no-store policy, 40 px rows,
+one warmup and five measured runs per strategy. Browser user agent is recorded;
+optional `VITE_APP_VERSION` supplies the application version, otherwise it is
+shown as unavailable. Container geometry is read before measurement and checked
+afterward; a [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver)
+monitors its stable viewport-sized wrapper during each run. Window resizing and
+[visibility changes](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event)
+also cancel the series. ResizeObserver support is required for Benchmark.
+Manual conditions are captured outside the measured interval as well.
+
+Use the **production build** for final investigation and keep dimensions and
+foreground visibility fixed. Alternating strategy order reduces systematic order
+bias but does not make samples independent. JIT, garbage collection, browser and
+hardware differences, network/server state, connection reuse, system background
+load and DevTools/automation overhead can affect every result. The application
+cannot detect all profiling settings, throttling or environmental differences.
+No-store is not a cold-network guarantee. Benchmark reuses the metric definitions
+and limitations below; DOM completion still does not establish paint completion.
+No benchmark results are hardcoded or claimed from jsdom tests.
 
 ## Measurement architecture and sequence
 
@@ -265,7 +375,9 @@ measurement or charting dependencies are required.
 The tests cover data generation, Fetch errors/JSON/abort/timestamps, all rendering
 lifecycles, stale work, virtual-range arithmetic, resource matching, interval
 arithmetic, observer support/delivery/filtering, frame deadlines/cleanup, metric
-states, and timeline geometry. Mock clocks test correctness without asserting
+states, timeline geometry, result snapshots across routes, comparison states,
+median/range/relative calculations, sequential benchmark ordering, warmup
+exclusion, cancellation, condition changes, and cleanup. Mock clocks test correctness without asserting
 real-time performance thresholds. Browser checks validate actual populated metrics,
 row counts, snapshot stability after page/scroll changes, and Reset.
 
@@ -275,8 +387,14 @@ Key implementation locations:
 src/api/orders.ts                         HTTP body read and parse timing
 src/types/order.ts                        Dataset model
 src/types/performance.ts                  Shared measurement contracts
+src/types/benchmark.ts                    Conditions, snapshots and runner contract
 src/utils/performance.ts                  Timing math and browser API helpers
+src/utils/statistics.ts                   Pure statistics and relative arithmetic
 src/composables/useExperimentPerformance.ts Shared run lifecycle
+src/composables/useExperimentResults.ts    In-memory independent result snapshots
+src/composables/useBenchmark.ts            Sequential series and condition guards
+src/comparison/                           Comparison route and metric definitions
+src/components/comparison/                Charts, result table and conditions
 src/composables/useVirtualScroll.ts        Existing virtual scrolling lifecycle
 src/utils/virtual-range.ts                Fixed-height range arithmetic
 src/components/performance/               Cards, tooltips, details and CSS timeline

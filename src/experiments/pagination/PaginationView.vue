@@ -11,6 +11,9 @@ import OrderPagination from '@/components/orders/OrderPagination.vue'
 import { useExperimentPerformance } from '@/composables/useExperimentPerformance'
 
 const PAGE_SIZE = 30
+const props = withDefaults(defineProps<{ benchmark?: boolean }>(), { benchmark: false })
+const layout = useTemplateRef<InstanceType<typeof ExperimentLayout>>('layout')
+const getContainer = () => layout.value?.getContainer() ?? null
 const orders = ref<Order[]>([])
 const currentPage = ref(1)
 const table = useTemplateRef<InstanceType<typeof OrdersTable>>('table')
@@ -21,16 +24,21 @@ const startIndex = computed(() =>
 const endIndex = computed(() => Math.min(startIndex.value + PAGE_SIZE, orders.value.length))
 const visibleOrders = computed(() => orders.value.slice(startIndex.value, endIndex.value))
 const renderedRows = computed(() => visibleOrders.value.length)
-const { state, error, result, run, reset } = useExperimentPerformance('pagination', {
-  clear: () => {
-    orders.value = []
-    currentPage.value = 1
+const { state, error, result, run, reset } = useExperimentPerformance(
+  'pagination',
+  {
+    getContainer,
+    clear: () => {
+      orders.value = []
+      currentPage.value = 1
+    },
+    apply: (records) => {
+      orders.value = records
+    },
+    renderedRows: () => visibleOrders.value.length,
   },
-  apply: (records) => {
-    orders.value = records
-  },
-  renderedRows: () => visibleOrders.value.length,
-})
+  { benchmark: props.benchmark },
+)
 async function goToPage(page: number) {
   if (
     state.value !== 'success' ||
@@ -51,10 +59,20 @@ const ordersStatus = computed(() => {
     return orders.value.length.toLocaleString('en-US') + ' orders loaded'
   return 'Awaiting experiment'
 })
+defineExpose({
+  run: async () => {
+    await run()
+    return result.value
+  },
+  reset,
+  getContainer,
+})
 </script>
 
 <template>
   <ExperimentLayout
+    ref="layout"
+    :benchmark="benchmark"
     title="Pagination"
     number="02"
     description="Display the shared dataset in pages of 30 orders. Explore how limiting the number of rendered rows affects the interface."
@@ -73,38 +91,43 @@ const ordersStatus = computed(() => {
       ><MetricsOverview :result="result" :current-rendered-rows="renderedRows"
     /></template>
     <template #timeline><PerformanceTimeline :result="result" /></template>
-    <template #table>
-      <OrdersTable
-        v-if="orders.length > 0 || state === 'success'"
-        key="results"
-        ref="table"
-        :orders="visibleOrders"
-      >
-        <template v-if="orders.length === 0" #empty>
-          <p class="text-sm font-medium">No orders available.</p>
-          <p class="mt-2 text-xs leading-5 text-muted-foreground">
-            The dataset contains no orders.
-          </p>
-        </template>
-      </OrdersTable>
-      <OrdersTable v-else key="placeholder" :orders="[]" :loading="state === 'loading'">
-        <template v-if="state === 'loading'" #empty>
-          <div role="status" class="flex flex-col items-center gap-3 text-sm text-muted-foreground">
-            <LoaderCircle
-              class="size-5 animate-spin motion-reduce:animate-none"
-              aria-hidden="true"
-            />
-            <p>Loading orders…</p>
-          </div>
-        </template>
-        <template v-else-if="state === 'error'" #empty>
-          <div role="alert" class="max-w-sm text-sm">
-            <AlertCircle class="mx-auto mb-3 size-5 text-destructive" aria-hidden="true" />
-            <p class="font-medium">Unable to load orders</p>
-            <p class="mt-2 text-xs leading-5 text-muted-foreground">{{ error }}</p>
-          </div>
-        </template>
-      </OrdersTable>
+    <template #table
+      ><div class="measurement-container h-[360px] min-w-0">
+        <OrdersTable
+          v-if="orders.length > 0 || state === 'success'"
+          key="results"
+          ref="table"
+          :orders="visibleOrders"
+        >
+          <template v-if="orders.length === 0" #empty>
+            <p class="text-sm font-medium">No orders available.</p>
+            <p class="mt-2 text-xs leading-5 text-muted-foreground">
+              The dataset contains no orders.
+            </p>
+          </template>
+        </OrdersTable>
+        <OrdersTable v-else key="placeholder" :orders="[]" :loading="state === 'loading'">
+          <template v-if="state === 'loading'" #empty>
+            <div
+              role="status"
+              class="flex flex-col items-center gap-3 text-sm text-muted-foreground"
+            >
+              <LoaderCircle
+                class="size-5 animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+              <p>Loading orders…</p>
+            </div>
+          </template>
+          <template v-else-if="state === 'error'" #empty>
+            <div role="alert" class="max-w-sm text-sm">
+              <AlertCircle class="mx-auto mb-3 size-5 text-destructive" aria-hidden="true" />
+              <p class="font-medium">Unable to load orders</p>
+              <p class="mt-2 text-xs leading-5 text-muted-foreground">{{ error }}</p>
+            </div>
+          </template>
+        </OrdersTable>
+      </div>
       <OrderPagination
         v-if="state === 'success' && totalPages > 0"
         :current-page="currentPage"

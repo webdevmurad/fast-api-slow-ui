@@ -1,5 +1,6 @@
 import { nextTick, onBeforeUnmount, ref } from 'vue'
 import { fetchOrders } from '@/api/orders'
+import { captureConditions, useExperimentResults } from './useExperimentResults'
 import type { Order } from '@/types/order'
 import type {
   ExperimentType,
@@ -22,9 +23,14 @@ interface ExperimentBindings {
   apply: (orders: Order[]) => void
   renderedRows: () => number
   waitForDom?: () => Promise<void>
+  getContainer?: () => HTMLElement | null
 }
 
-export function useExperimentPerformance(experiment: ExperimentType, bindings: ExperimentBindings) {
+export function useExperimentPerformance(
+  experiment: ExperimentType,
+  bindings: ExperimentBindings,
+  options: { benchmark?: boolean } = {},
+) {
   const state = ref<ExperimentState>('idle')
   const error = ref<string | null>(null)
   const result = ref<ExperimentResult | null>(null)
@@ -60,6 +66,7 @@ export function useExperimentPerformance(experiment: ExperimentType, bindings: E
     await nextTick()
     if (!isActive()) return
 
+    const conditions = options.benchmark ? null : captureConditions(bindings.getContainer?.())
     context.collector = observeLongTasks()
     const runId = newRunId()
     const timestamp = Date.now()
@@ -124,6 +131,8 @@ export function useExperimentPerformance(experiment: ExperimentType, bindings: E
         longTasks,
       )
       state.value = 'success'
+      if (conditions)
+        useExperimentResults().saveManual(result.value, { ...conditions, records: orders.length })
     } catch {
       if (!isActive()) return
       error.value = 'We could not load orders. Check your connection and run the experiment again.'
