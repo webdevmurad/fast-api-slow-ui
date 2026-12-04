@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { computed, nextTick, useTemplateRef, watch } from 'vue'
 import OrdersTable from './OrdersTable.vue'
 import type { Order } from '@/types/order'
 import { useVirtualScroll } from '@/composables/useVirtualScroll'
+
+const { t } = useLabI18n()
 
 const props = defineProps<{ orders: Order[] }>()
 const emit = defineEmits<{ renderedRows: [count: number] }>()
@@ -33,8 +36,10 @@ watch(
 <template>
   <OrdersTable ref="table" :orders="visibleOrders" :virtual-window="range">
     <template v-if="orders.length === 0" #empty>
-      <p class="text-sm font-medium">No orders available.</p>
-      <p class="mt-2 text-xs leading-5 text-muted-foreground">The dataset contains no orders.</p>
+      <p class="text-sm font-medium">{{ t('experiments.empty.noOrders') }}</p>
+      <p class="mt-2 text-xs leading-5 text-muted-foreground">
+        {{ t('experiments.empty.dataset') }}
+      </p>
     </template>
   </OrdersTable>
 </template>

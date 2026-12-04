@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
@@ -12,6 +13,8 @@ import type { ExperimentType } from '@/types/performance'
 import { statistics, relativeComparison } from '@/utils/statistics'
 import MetricHelp from '@/components/performance/MetricHelp.vue'
 import { compatibleLongTasks, measurementText } from '@/utils/measurement-policy'
+
+const { t, num } = useLabI18n()
 
 const props = defineProps<{
   runs: Partial<Record<ExperimentType, readonly ComparisonRun[]>>
@@ -34,11 +37,9 @@ function value(id: ExperimentType, key: MetricKey) {
   return summaries.value[key]![id]!.median
 }
 function label(id: ExperimentType, key: MetricKey, unit: string) {
-  return !props.runs[id]?.length ? 'Not measured' : displayMetric(value(id, key), unit)
-}
-function range(id: ExperimentType, key: MetricKey, unit: string) {
-  const s = summaries.value[key]![id]!
-  return s.count ? `${displayMetric(s.min, unit)} – ${displayMetric(s.max, unit)}` : 'N/A'
+  return !props.runs[id]?.length
+    ? t('common.states.unmeasured')
+    : displayMetric(value(id, key), unit)
 }
 function relative(id: ExperimentType, key: MetricKey) {
   const baseline = props.runs.baseline ?? []
@@ -61,8 +62,11 @@ function relative(id: ExperimentType, key: MetricKey) {
   )
     return measurementText.incompleteFrames
   const comparison = relativeComparison(value('baseline', key), value(id, key))
-  if (comparison.reduction === null) return 'Relative comparison N/A'
-  return `${comparison.reduction.toFixed(1)}% reduction${comparison.speedup === null ? '; speedup N/A' : `; ${comparison.speedup.toFixed(2)}× speedup`}`
+  if (comparison.reduction === null) return t('comparison.relativeUnavailable')
+  const reduction = t('comparison.reduction', { value: num(comparison.reduction / 100, 'percent') })
+  return comparison.speedup === null
+    ? t('comparison.noSpeedup', { reduction })
+    : t('comparison.speedup', { reduction, ratio: num(comparison.speedup, 'ratio') })
 }
 function partialEstimate(id: ExperimentType, key: MetricKey) {
   const count = summaries.value[key]![id]!.count
@@ -83,11 +87,7 @@ function width(id: ExperimentType, key: MetricKey) {
       v-if="!strategies.some((strategy) => runs[strategy.id]?.length)"
       class="rounded-xl border border-dashed bg-surface p-6 text-sm text-muted-foreground"
     >
-      {{
-        benchmark
-          ? 'No completed benchmark. Run a series to compare medians.'
-          : 'No successful manual runs yet. Open an experiment and select Run experiment.'
-      }}
+      {{ benchmark ? t('comparison.emptyBenchmark') : t('comparison.emptyManual') }}
     </p>
     <div class="grid gap-4 md:grid-cols-3">
       <article
@@ -129,7 +129,7 @@ function width(id: ExperimentType, key: MetricKey) {
         <RouterLink
           :to="`/${strategy.id}`"
           class="mt-5 inline-block rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-ring"
-          >Open {{ strategy.label }}</RouterLink
+          >{{ t('comparison.open', { strategy: strategy.label }) }}</RouterLink
         >
       </article>
     </div>
@@ -138,11 +138,13 @@ function width(id: ExperimentType, key: MetricKey) {
         v-for="chart in charts"
         :key="chart.key"
         class="min-w-0 rounded-xl border bg-surface p-5"
-        :aria-label="`${chart.label} comparison`"
+        :aria-label="t('comparison.chartLabel', { metric: chart.label })"
       >
         <figcaption class="mb-5 text-sm font-semibold">
           {{ chart.label }}
-          <span v-if="benchmark" class="font-normal text-muted-foreground">· median</span>
+          <span v-if="benchmark" class="font-normal text-muted-foreground">{{
+            t('comparison.medianSuffix')
+          }}</span>
         </figcaption>
         <div v-for="strategy in strategies" :key="strategy.id" class="mt-4">
           <div class="mb-2 flex flex-wrap justify-between gap-2 text-xs">
@@ -159,43 +161,38 @@ function width(id: ExperimentType, key: MetricKey) {
           </div>
         </div>
         <p class="mt-4 text-[11px] text-muted-foreground">
-          Linear scale from zero.
+          {{ t('comparison.linearScale') }}
           {{
             chart.key === 'renderedRows'
-              ? 'Data-row count, not rendering time.'
-              : 'Duration of this operation only.'
+              ? t('comparison.rowChartNote')
+              : t('comparison.durationChartNote')
           }}
         </p>
       </figure>
     </div>
-    <section class="min-w-0 rounded-xl border bg-surface" aria-label="Detailed results">
+    <section class="min-w-0 rounded-xl border bg-surface" :aria-label="t('comparison.details')">
       <div class="border-b p-5">
-        <h3 class="font-semibold">Detailed results</h3>
+        <h3 class="font-semibold">{{ t('comparison.details') }}</h3>
         <p class="mt-2 text-xs leading-5 text-muted-foreground">
-          {{
-            benchmark
-              ? 'Median · Min–Max · available measurements / 5. Warmups excluded.'
-              : 'Latest successful manual run per strategy. Single samples are not statistically robust.'
-          }}
-          Relative durations use Baseline; negative reduction means slower. Row counts are separate
-          from timing.
+          {{ benchmark ? t('comparison.benchmarkSummary') : t('comparison.manualSummary') }}
+          {{ t('comparison.relativeNote') }}
         </p>
       </div>
       <div
         class="overflow-x-auto rounded-b-xl focus-ring"
         tabindex="0"
         role="region"
-        aria-label="Scrollable detailed comparison"
+        :aria-label="t('comparison.scrollRegion')"
       >
         <table class="w-full min-w-[700px] text-left text-xs">
           <caption class="sr-only">
             {{
-              benchmark ? 'Benchmark medians and ranges' : 'Latest manual results'
+              benchmark ? t('comparison.benchmarkCaption') : t('comparison.manualCaption')
             }}
           </caption>
           <thead class="bg-background">
             <tr>
-              <th scope="col" class="p-4">Metric</th>
+              <th scope="col" class="p-4">{{ t('comparison.metricColumn') }}</th>
               <th v-for="strategy in strategies" :key="strategy.id" scope="col" class="p-4">
                 {{ strategy.label }}
               </th>
@@ -224,10 +221,19 @@ function width(id: ExperimentType, key: MetricKey) {
                 </p>
                 <template v-if="benchmark && runs[strategy.id]?.length"
                   ><p class="mt-1 text-[11px] text-muted-foreground">
-                    Min–Max: {{ range(strategy.id, metric.key, metric.unit) }}
+                    {{
+                      t('comparison.range', {
+                        min: displayMetric(summaries[metric.key]![strategy.id]!.min, metric.unit),
+                        max: displayMetric(summaries[metric.key]![strategy.id]!.max, metric.unit),
+                      })
+                    }}
                   </p>
                   <p class="mt-1 text-muted-foreground">
-                    {{ summaries[metric.key]![strategy.id]!.count }}/5 available
+                    {{
+                      t('comparison.availability', {
+                        count: num(summaries[metric.key]![strategy.id]!.count),
+                      })
+                    }}
                   </p></template
                 >
                 <p

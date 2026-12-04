@@ -87,7 +87,7 @@ describe('shared experiment measurement lifecycle', () => {
     host('virtualization', undefined, () => document.createElement('div'))
     await session.run()
     expect(session.state.value).toBe('error')
-    expect(session.error.value).toContain('size monitoring is unavailable')
+    expect(session.error.value).toBe('experiments.errors.sizeUnavailable')
     expect(session.result.value).toBeNull()
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -164,7 +164,7 @@ describe('shared experiment measurement lifecycle', () => {
         vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(700)
         window.dispatchEvent(new Event('resize'))
       }
-      expect(session.error.value).toContain('dimensions changed before DOM Ready')
+      expect(session.error.value).toBe('experiments.errors.resized')
       expect(receivedSignal!.aborted).toBe(true)
       release()
       await pending
@@ -254,7 +254,8 @@ describe('shared experiment measurement lifecycle', () => {
       await session.run()
       expect(session.state.value).toBe('error')
       expect(session.result.value).toBeNull()
-      expect(session.error.value).toContain('could not load')
+      expect(session.error.value).toBe('experiments.errors.load')
+      expect(session.diagnostic.value).toBe(error)
       session.reset()
       expect(session.error.value).toBeNull()
       expect(session.state.value).toBe('idle')

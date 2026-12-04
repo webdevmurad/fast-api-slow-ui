@@ -1,8 +1,13 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { Inbox } from 'lucide-vue-next'
-import { useTemplateRef } from 'vue'
-import type { Order, OrderStatus } from '@/types/order'
-import { usdFormatter } from '@/utils/currency'
+import { computed, useTemplateRef } from 'vue'
+import type { Order } from '@/types/order'
+import { getLocale } from '@/i18n'
+import { orderStatusLabels } from '@/i18n/order-presentation'
+import { getUsdFormatter } from '@/utils/currency'
+
+const { t } = useLabI18n()
 
 withDefaults(
   defineProps<{
@@ -27,11 +32,8 @@ function scrollToTop() {
 
 defineExpose({ scrollToTop, viewport, header })
 
-const statusLabels: Record<OrderStatus, string> = {
-  completed: 'Completed',
-  pending: 'Pending',
-  cancelled: 'Cancelled',
-}
+const statusLabels = computed(() => orderStatusLabels[getLocale()])
+const usdFormatter = computed(() => getUsdFormatter(getLocale()))
 </script>
 
 <template>
@@ -39,7 +41,7 @@ const statusLabels: Record<OrderStatus, string> = {
     ref="viewport"
     class="orders-viewport focus-ring"
     role="region"
-    aria-label="Orders table, scroll to view more rows or columns"
+    :aria-label="t('experiments.table.region')"
     :aria-busy="loading"
     tabindex="0"
   >
@@ -48,7 +50,9 @@ const statusLabels: Record<OrderStatus, string> = {
       :aria-rowcount="virtualWindow ? virtualWindow.totalItems + 1 : undefined"
     >
       <caption class="sr-only">
-        Orders
+        {{
+          t('experiments.table.title')
+        }}
       </caption>
       <colgroup>
         <col style="width: 80px" />
@@ -60,10 +64,10 @@ const statusLabels: Record<OrderStatus, string> = {
       <thead ref="header">
         <tr>
           <th scope="col">ID</th>
-          <th scope="col">Customer</th>
-          <th scope="col">Product</th>
-          <th scope="col" class="amount">Amount</th>
-          <th scope="col">Status</th>
+          <th scope="col">{{ t('experiments.table.customer') }}</th>
+          <th scope="col">{{ t('experiments.table.product') }}</th>
+          <th scope="col" class="amount">{{ t('experiments.table.amount') }}</th>
+          <th scope="col">{{ t('experiments.table.status') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -106,9 +110,9 @@ const statusLabels: Record<OrderStatus, string> = {
           class="mb-4 flex size-12 items-center justify-center rounded-xl border bg-background text-muted-foreground"
           ><Inbox class="size-5" aria-hidden="true"
         /></span>
-        <p class="text-sm font-medium">No data loaded.</p>
+        <p class="text-sm font-medium">{{ t('experiments.empty.title') }}</p>
         <p class="mt-2 text-xs leading-5 text-muted-foreground">
-          Run the experiment to display orders.
+          {{ t('experiments.empty.hint') }}
         </p>
       </slot>
     </div>

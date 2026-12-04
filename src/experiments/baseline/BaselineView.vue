@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { computed, ref, useTemplateRef } from 'vue'
 import { AlertCircle, LoaderCircle } from 'lucide-vue-next'
 import type { Order } from '@/types/order'
@@ -8,6 +9,8 @@ import MetricsOverview from '@/components/performance/MetricsOverview.vue'
 import PerformanceTimeline from '@/components/performance/PerformanceTimeline.vue'
 import OrdersTable from '@/components/orders/OrdersTable.vue'
 import { useExperimentPerformance } from '@/composables/useExperimentPerformance'
+
+const { t, num } = useLabI18n()
 
 const props = withDefaults(defineProps<{ benchmark?: boolean }>(), { benchmark: false })
 const layout = useTemplateRef<InstanceType<typeof ExperimentLayout>>('layout')
@@ -29,11 +32,15 @@ const { state, error, result, run, reset } = useExperimentPerformance(
   { benchmark: props.benchmark },
 )
 const ordersStatus = computed(() => {
-  if (state.value === 'loading') return 'Loading orders…'
-  if (state.value === 'error') return 'Load failed'
+  if (state.value === 'loading') return t('experiments.loading')
+  if (state.value === 'error') return t('experiments.failed')
   if (state.value === 'success')
-    return orders.value.length.toLocaleString('en-US') + ' orders loaded'
-  return 'Awaiting experiment'
+    return t(
+      'experiments.loaded',
+      { count: num(orders.value.length) },
+      { plural: orders.value.length },
+    )
+  return t('experiments.awaiting')
 })
 defineExpose({
   run: async () => {
@@ -49,10 +56,10 @@ defineExpose({
   <ExperimentLayout
     ref="layout"
     :benchmark="benchmark"
-    title="Baseline"
+    :title="t('experiments.names.baseline')"
     number="01"
-    description="Render all 5,000 orders with a standard Vue v-for loop. The starting point for exploring the cost of a full DOM update."
-    notice="Each run recreates all rows in the table."
+    :description="t('experiments.intro.baseline')"
+    :notice="t('experiments.notice.baseline')"
     :orders-status="ordersStatus"
   >
     <template #controls>
@@ -84,14 +91,16 @@ defineExpose({
                 class="size-5 animate-spin motion-reduce:animate-none"
                 aria-hidden="true"
               />
-              <p>Loading orders…</p>
+              <p>{{ t('experiments.loading') }}</p>
             </div>
           </template>
           <template v-else-if="state === 'error'" #empty>
             <div role="alert" class="max-w-sm text-sm">
               <AlertCircle class="mx-auto mb-3 size-5 text-destructive" aria-hidden="true" />
-              <p class="font-medium">Unable to load orders</p>
-              <p class="mt-2 text-xs leading-5 text-muted-foreground">{{ error }}</p>
+              <p class="font-medium">{{ t('experiments.errorTitle') }}</p>
+              <p class="mt-2 text-xs leading-5 text-muted-foreground">
+                {{ error ? t(error) : '' }}
+              </p>
             </div>
           </template>
         </OrdersTable>

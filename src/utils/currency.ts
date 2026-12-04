@@ -1,4 +1,3 @@
-export const usdFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-})
+import { formatters } from '@/i18n/format'
+import type { SupportedLocale } from '@/i18n/types'
+export const getUsdFormatter = (locale: SupportedLocale) => formatters[locale].numbers.currency

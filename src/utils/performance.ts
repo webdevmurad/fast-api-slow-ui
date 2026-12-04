@@ -255,8 +255,10 @@ export function buildExperimentResult(
   longTaskStatus: ExperimentResult['longTaskStatus'] = longTasks.longTaskCount === null
     ? 'unsupported'
     : 'collected',
+  locale: ExperimentResult['locale'] = 'en',
 ): ExperimentResult {
   return {
+    locale,
     longTaskMethodology: { ...longTaskMethodology },
     longTaskStatus,
     experiment,

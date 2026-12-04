@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { List } from 'lucide-vue-next'
+
+const { t } = useLabI18n()
 defineProps<{ sections: readonly { id: string; title: string }[] }>()
 defineEmits<{ select: [id: string] }>()
 </script>
 <template>
-  <nav aria-label="On this page" class="rounded-xl border bg-surface p-4 lg:sticky lg:top-6">
+  <nav :aria-label="t('education.toc')" class="rounded-xl border bg-surface p-4 lg:sticky lg:top-6">
     <p class="mb-3 flex items-center gap-2 text-xs font-semibold">
-      <List class="size-4 text-primary" aria-hidden="true" />On this page
+      <List class="size-4 text-primary" aria-hidden="true" />{{ t('education.toc') }}
     </p>
     <ol class="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
       <li v-for="(section, index) in sections" :key="section.id">

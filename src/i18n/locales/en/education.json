@@ -1,0 +1,202 @@
+{
+  "metrics": {
+    "network": {
+      "name": "Network Duration",
+      "how": "The current request’s matched PerformanceResourceTiming.duration.",
+      "meaning": "Inspect resource loading, not backend processing alone. Missing or ambiguous entries are N/A; browser buffering, restrictions and reused connections affect interpretation."
+    },
+    "body": {
+      "name": "Fetch & Body Read Duration",
+      "how": "performance.now() from fetch start until response.text() completes.",
+      "meaning": "Includes fetching, body reading and scheduling overhead. Excludes explicit JSON.parse; it overlaps Network and must not be added after it."
+    },
+    "parse": {
+      "name": "JSON Parsing Duration",
+      "how": "performance.now() immediately before and after synchronous JSON.parse(text).",
+      "meaning": "The parsing cost of this implementation. It excludes transport and subsequent Vue work; timer precision and runtime conditions affect small values."
+    },
+    "dom": {
+      "name": "DOM Update Duration",
+      "how": "From reactive-state assignment through nextTick and initial virtual-window readiness.",
+      "meaning": "Includes scheduling and the relevant DOM patch. It is not exact Vue renderer CPU time and does not guarantee paint completion."
+    },
+    "ready": {
+      "how": "Fetch start to initial DOM ready, including gaps between measured stages.",
+      "meaning": "A directly measured end-to-DOM interval, not exact time to visible pixels. Removal of the previous table happens before timing."
+    },
+    "frame": {
+      "name": "Estimated Render Opportunity ≈",
+      "how": "Fetch start to the second requestAnimationFrame callback after DOM ready.",
+      "meaning": "An approximate frame opportunity, not guaranteed display of particular pixels. Hidden documents, unavailable callbacks or a 250 ms waiting deadline make it N/A."
+    },
+    "records": {
+      "name": "Received Records",
+      "how": "The complete parsed array’s length.",
+      "meaning": "Normally 5,000 for every strategy. A record is not a DOM node; downloading less is not what these experiments compare."
+    },
+    "rows": {
+      "name": "Rendered Rows",
+      "how": "Count of initial data rows after the DOM patch, excluding headers and spacers.",
+      "meaning": "A saved structural count, not all DOM nodes. Current rendered rows is separate and may change with pagination or scrolling without rewriting the initial result."
+    },
+    "longCount": {
+      "name": "Long Task Count",
+      "meaning": "A supported collection with no qualifying tasks reports zero; unsupported or incomplete collection is N/A. Zero does not prove ideal responsiveness."
+    },
+    "longTotal": {
+      "name": "Total Long Task Duration",
+      "meaning": "Not Total Blocking Time. Tasks starting inside the interval count in full even if they end later, so totals can exceed the interval; other application or browser work may contribute."
+    },
+    "longest": {
+      "name": "Longest Task Duration",
+      "how": "Maximum full duration among those same observed tasks.",
+      "meaning": "Highlights the longest observed stall, not necessarily Vue work. Zero means no qualifying task in a supported, finalized collection."
+    },
+    "region": "Metric definitions",
+    "measuredPrefix": "Measured:",
+    "meaningPrefix": "Interpretation & limits:",
+    "intro": "Every strategy uses the same measurement lifecycle. Old rows are removed before timing; a completed result is published after collection. {unmeasured} means no completed run, {na} means unavailable, and {zero} is a real measured zero.",
+    "patchBoundary": "{reference} waits for the relevant Vue DOM patch, not Paint. The dashboard timeline preserves real gaps between fetch/body, parse and DOM stages; it does not infer Style, Layout or Paint durations."
+  },
+  "references": {
+    "reactivity": "Vue — Reactivity in Depth",
+    "rendering": "Vue — Rendering Mechanism",
+    "performance": "Vue — Performance",
+    "nextTick": "Vue — nextTick",
+    "performanceApi": "MDN — Performance API",
+    "resourceTiming": "MDN — PerformanceResourceTiming",
+    "observer": "MDN — PerformanceObserver",
+    "longTiming": "MDN — PerformanceLongTaskTiming",
+    "raf": "MDN — requestAnimationFrame",
+    "renderingPerformance": "web.dev — Rendering performance",
+    "longTasks": "web.dev — Optimize long tasks",
+    "devtools": "Chrome DevTools — Performance reference",
+    "region": "Official documentation",
+    "intro": "Official sources for the concepts above. Follow implementation-specific definitions in this lab when interpreting its results."
+  },
+  "pipeline": {
+    "response": "HTTP response",
+    "body": "Body reading",
+    "state": "Reactive state update",
+    "scheduler": "Vue scheduler",
+    "patch": "Render and DOM patching",
+    "browser": "Browser rendering",
+    "style": "Style",
+    "styleDetail": "Resolve matching CSS and computed styles.",
+    "layout": "Layout",
+    "layoutDetail": "Determine element sizes and positions.",
+    "paint": "Paint",
+    "paintDetail": "Record drawing instructions for visual content.",
+    "raster": "Rasterization",
+    "rasterDetail": "Turn drawing instructions into pixels in tiles.",
+    "composite": "Composite",
+    "compositeDetail": "Combine layers to produce a frame.",
+    "region": "Simplified response-to-pixels pipeline",
+    "caption": "Response → application work → browser rendering",
+    "note": "Simplified dependency model, not a measured timeline. Work may overlap or be scheduled across frames.",
+    "browserRegion": "Simplified browser rendering stages",
+    "browserCaption": "Inside browser rendering",
+    "browserNote": "Not every DOM change requires every stage. Compositor and raster work can run away from the main thread; details depend on the browser and the change."
+  },
+  "strategies": {
+    "baseline": "Keep all 5,000 orders in a normal reactive array. OrdersTable creates every data row with v-for, so the browser manages a large DOM even though most rows are outside the scrollport.",
+    "pagination": "Keep the same complete array, but render only the current page. Page size is 30: the last of 167 pages has 20 rows. Page controls change the slice and reset vertical scroll; they do not request more data.",
+    "virtualization": "Keep all 5,000 orders. Derive a range from scrollTop, the usable viewport height, 40 px rows and five overscan rows on either side. Clamp the range to the dataset. ResizeObserver tracks the container and sticky header.",
+    "requests": "Requests per run",
+    "rows": "Rendered data rows",
+    "pageLimit": "Up to 30",
+    "dynamic": "Dynamic",
+    "continuous": "Continuous scrolling through all records",
+    "pageControls": "No (page controls)",
+    "additionalRequests": "Additional requests during navigation",
+    "diagramRegion": "Virtual scrolling viewport, buffers and spacers",
+    "diagramTitle": "A small window inside a large logical table",
+    "topSpacer": "Top spacer · skipped rows × 40 px",
+    "overscanAbove": "Overscan above · up to 5 rows",
+    "viewport": "Viewport · visible data rows",
+    "overscanBelow": "Overscan below · up to 5 rows",
+    "bottomSpacer": "Bottom spacer · remaining rows × 40 px",
+    "diagramNote": "Schematic, not a screenshot or row-count measurement. Two aria-hidden spacer rows preserve the data region's virtual height of 5,000 × 40 px. The 360 px scroll container also contains a sticky header; its height and any horizontal scrollbar reduce usable row space.",
+    "scrollRegion": "Scrollable strategy characteristics",
+    "caption": "Implementation characteristics for the shared dataset",
+    "characteristic": "Characteristic",
+    "extract": "{strategy} source extract · surrounding code omitted",
+    "try": "Try {strategy} →",
+    "scope": "Virtualization reduces rendered rows, {scope}. It is not always faster than pagination: range calculations and continuous scrolling introduce different costs. Fewer data rows do not imply a proportional reduction in total time to display the interface.",
+    "scopeEmphasis": "not the initial download or stored array"
+  },
+  "toc": "On this page",
+  "sections": {
+    "problem": "The problem",
+    "response": "From response to pixels",
+    "strategies": "Rendering strategies",
+    "metrics": "Understanding metrics",
+    "methodology": "Benchmark methodology",
+    "profiling": "Profiling with Chrome DevTools",
+    "limitations": "Limitations",
+    "references": "Further reading"
+  },
+  "badge": "Field guide",
+  "intro": "Follow the journey from an HTTP response to a rendered table. Learn what this lab measures, what it leaves out, and how to investigate the difference yourself.",
+  "readingTime": "About 7 minutes · No performance claims without measurements",
+  "openExperiments": "Open Experiments",
+  "openComparison": "Open Comparison",
+  "region": "How it works guide",
+  "problem": {
+    "claim": "A fast API response does not guarantee a fast user interface.",
+    "body": "Receiving a response still leaves body reading, JSON parsing, state updates, component work and DOM changes. The browser then has to do the necessary work to produce a frame. Network time is only part of the wait.",
+    "diagramRegion": "Hypothetical response and visible interface timeline",
+    "diagramCaption": "Hypothetical example · not Benchmark results · not drawn to scale",
+    "responseMilestone": "HTTP response at 100 ms",
+    "interfaceMilestone": "Application and browser work → visible interface at 1,500 ms",
+    "flow": "These illustrative milestones are not separate durations to add together. In this lab, {fetch} is followed by {body} and explicit {parse}; the parsed orders are then assigned to Vue state."
+  },
+  "reactivity": {
+    "heading": "Reactivity schedules work; it does not draw pixels",
+    "link": "Reactivity in Depth",
+    "explanation": "When an effect reads reactive state, Vue tracks the dependency. A relevant write notifies dependent effects and schedules component work. Vue batches queued updates rather than patching the DOM for every individual assignment. {reference} explains this connection."
+  },
+  "vdom": {
+    "heading": "Virtual DOM and stable identity",
+    "link": "Rendering Mechanism",
+    "body": "A component render produces virtual nodes describing its output. Vue compares the new representation with the previous one and patches the required DOM changes, using compiler information to skip unnecessary work. Stable {key} identifies rows during reconciliation; it does not track reactive dependencies. Our initial runs recreate the table, so keys do not eliminate initial row creation. See {reference}."
+  },
+  "mainThread": {
+    "heading": "Main thread and long tasks",
+    "link": "Optimize long tasks",
+    "body": "A JavaScript task runs to completion: another input task cannot interrupt it. Large parsing or DOM workloads can therefore delay event handling. A Long Task occupies the UI thread for at least 50 ms; it need not originate in Vue. Smaller tasks and rendering delays can still hurt responsiveness. See {reference}."
+  },
+  "methodology": {
+    "schedule": "Benchmark reuses the visible experiment components sequentially: one warmup per strategy, then five measured runs each. Warmups reduce first-use effects but cannot eliminate JIT or other variability. The three warmups are excluded from statistics; the complete series contains 18 runs.",
+    "rotationLabel": "Rotating order:",
+    "rotation": "Baseline → Pagination → Virtualization in round 1; Pagination → Virtualization → Baseline in round 2; Virtualization → Baseline → Pagination in round 3. Rounds 4 and 5 repeat rounds 1 and 2.",
+    "statistics": "Median is the middle sorted value, or the average of the middle two. It is less sensitive to an extreme sample; Min–Max exposes the observed spread. Nulls are skipped with availability shown, such as 4/5. No outliers are discarded. Time to DOM Ready uses its own samples, not a sum of stage medians.",
+    "formulaCaption": "Relative timing formulas · Benchmark uses medians",
+    "relativeLimits": "Missing or zero denominators make comparisons unavailable. A negative reduction means slower for that metric; a smaller row count does not establish an overall application speedup. Five samples do not establish statistical significance.",
+    "conditions": "All runs use the same JSON and {cache}; DNS, connections and server/CDN caches can remain warm. The runner records viewport and container dimensions and stops on hiding or resizing. CPU, browser version, JIT, garbage collection, network, background processes, extensions and thermal throttling still influence results.",
+    "formulas": "Reduction (%) = (baseline - optimized) / baseline × 100\nSpeedup ratio = baseline / optimized"
+  },
+  "profiling": {
+    "serve": "Serve the production build",
+    "reference": "official Performance reference",
+    "overhead": "DevTools recording, screenshots and throttling can change performance. Record those conditions; do not silently combine separate profiling sessions with Benchmark samples. Profile Style, Layout, Paint and Composite manually—the lab does not measure them independently.",
+    "network": "Open the production preview and Chrome DevTools. In {network}, run one experiment and select {file}; inspect Timing and response sizes.",
+    "record": "Open {performance}, start recording and run the chosen experiment again. Wait for the table and measurement finalization, then stop recording.",
+    "main": "Inspect the {main} thread track for task ordering and duration. Locate Scripting, Recalculate Style, Layout and Paint, and check for long tasks. Raster/compositor work may appear on other tracks.",
+    "marks": "Find User Timing marks/measures named {start}, {body}, {ready} and interval measures. Measurement details contains the run ID; only the last 20 runs of owned entries are retained.",
+    "tools": "Use {bottom} to aggregate costly work, {tree} to follow caller hierarchy, and optional {screenshots} to relate events to sampled frames. Screenshots are not an exact pixel-visibility timer.",
+    "repeat": "Repeat for other strategies with matching settings. The {reference} covers these tools."
+  },
+  "limitations": {
+    "backend": "Static JSON isolates client work; this is not backend performance or general load testing.",
+    "scope": "The focus is initial dataset rendering, not complex business operations. Every strategy downloads and stores all records.",
+    "pixels": "JavaScript timings do not establish exact display of specific pixels. No complete scrolling-performance or memory-consumption comparison is performed.",
+    "support": "Virtualization assumes fixed-height rows. Browser APIs, timer precision and observer delivery can limit available measurements.",
+    "generalization": "Results depend on browser, hardware and run conditions; they do not automatically generalize to production applications."
+  },
+  "tryExperiments": "Try the experiments →",
+  "compareResults": "Compare your measurements →",
+  "policy": "Long Tasks methodology v2 uses [fetchStart, domReady), independently of rAF. Tasks starting before fetchStart or at/after DOM Ready are excluded; qualifying tasks count in full even if they end later. A visible 100 ms delivery grace and takeRecords collect asynchronous entries without extending the interval. Interrupted or failed collection is N/A; a bounded grace cannot guarantee every future browser delivery. Only matching methodologies and collected values allow relative Long Task comparisons. Partial rAF series show availability and the median of available estimates only, with no relative improvement. Manual runs are cancelled if viewport or table dimensions change before DOM Ready; later resizing does not rewrite saved results. Earlier audit numbers use a superseded methodology and are unsuitable for the final article.",
+  "sectionNumber": "SECTION {number}",
+  "localeNote": "Use the same measurement locale when comparing strategies. Switching display language after completion only reformats saved values; it does not change the original measurement locale. Text length and number formatting can affect layout. Earlier results belong to the previous app version."
+}

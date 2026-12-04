@@ -1,5 +1,40 @@
 # Fast API, Slow UI — Frontend Performance Lab
 
+[English](README.md) · [Русский](README.ru.md)
+
+## Languages
+
+The entire interface and educational guide are available in English and Russian.
+Use **EN / RU** beside GitHub in the header. English is the default and fallback;
+browser-language detection and locale route prefixes are intentionally absent.
+The validated preference is saved as `fast-api-slow-ui:locale` in localStorage.
+Blocked storage falls back safely; results are never stored there. The document's
+`lang` follows the selected locale without reloading or navigating.
+
+Localization uses **vue-i18n 11.4.25**, one Composition API instance (`legacy: false`),
+typed `en`/`ru` resources and five domains under `src/i18n/locales/<locale>`:
+`common`, `experiments`, `performance`, `comparison`, `education`. Both languages
+are eagerly bundled. Message compilation and reusable en-US/ru-RU Intl formatters
+are prepared at startup, outside measured intervals. The shared OrdersTable uses
+an eager status-label map and cached USD formatters; it does not call `t()` for
+each row's status. Customer/product names, raw statuses, amounts and dataset bytes
+are unchanged. USD is formatted without conversion; data rows remain 40 px high.
+
+Language switching is blocked during an experiment and the whole benchmark series,
+including preparation, frame estimates and observer collection. Each run and saved
+condition records its measurement locale. Changing language after completion only
+reformats the presentation; it never reruns a request, rounds stored values or
+rewrites the recorded locale. Comparing latest results from different measurement
+locales shows a limited-comparability warning. Keep the **same measurement locale**
+when comparing strategies: translated text and numeric formatting can affect layout
+and rendering cost. Earlier measurements belong to the previous application version.
+
+Errors/cancellation use typed message codes, translated at presentation time;
+unexpected runtime errors remain available through diagnostic refs. Routes and
+the AUD-01 v2 boundaries are unchanged. See [localization validation](docs/audit/localization-validation.md).
+Release approval still requires a repeat technical audit after localization and
+independent profiling for final article numbers; automatic deployment remains disabled.
+
 ## Overview
 
 **A fast API response does not guarantee a fast user interface.** This educational
@@ -19,10 +54,10 @@ Browser frame opportunities and Long Tasks provide additional, limited context.
 
 [Open the existing published demo](https://webdevmurad.github.io/fast-api-slow-ui/).
 The address was confirmed by the repository's Pages configuration and an HTTP 200
-response on December 4, 2026. It is an existing published snapshot, currently served
-from `gh-pages`; it is not a deployment of this release-preparation checkout and
-may differ from current `dev`. It should not be treated as a validated benchmark
-build. No new public deployment has been performed for this change.
+response on December 4, 2026. The published snapshot may differ from current `dev`;
+check the latest successful Pages deployment and its commit in Actions. The demo
+is not a validated final-article benchmark build. An explicitly requested demo
+deployment does not replace the repeat audit and independent profiling.
 
 ## Features
 
@@ -32,7 +67,7 @@ build. No new public deployment has been performed for this change.
 - Named User Timing marks/measures and a timestamp-based performance timeline.
 - In-memory latest-result comparison and a sequential automated benchmark.
 - Median/Min–Max/availability, operation-specific relative values and CSS bar charts.
-- An English educational guide with diagrams, definitions and a DevTools workflow.
+- An English/Russian educational guide with diagrams, definitions and a DevTools workflow.
 
 ## Getting started
 
@@ -95,7 +130,7 @@ automation is prepared below, with publication blocked until audit clearance.
 
 ## How it works guide
 
-The English guide at `/how-it-works` explains the response-to-pixels path, Vue
+The bilingual guide at `/how-it-works` explains the response-to-pixels path, Vue
 reactivity and DOM patching, the three actual rendering strategies, all eleven
 comparison metrics, benchmark methodology, a practical Chrome DevTools workflow,
 limitations, and official further reading. CSS diagrams, source extracts, and a
@@ -481,7 +516,7 @@ AUD-01 is resolved in Task 10.2; its blocker entry is cleared after local valida
 while release review/approval remains pending.
 `scripts/check-release-readiness.mjs` exposes that status to the workflow; malformed
 or inconsistent records fail closed. While blocked, CI still verifies the project,
-but no Pages artifact is uploaded and the deployment job is skipped. Passing CI
+and ordinary push/PR runs upload no Pages artifact and skip deployment. Passing CI
 does **not** alone establish measurement validity. The gate is a reviewed release
 record, not an automatic proof that measurement methodology is valid.
 
@@ -495,7 +530,14 @@ configure-pages/deploy-pages with `pages: write`, `id-token: write` and the
 `github-pages` environment. CI otherwise has only `contents: read`. Concurrency
 keeps dev workflows ordered and serializes Pages deployment jobs.
 
-### First Actions deployment (not performed yet)
+An owner-requested demo update can be dispatched manually on **dev** with
+`publish_demo: true`, without changing `ready: false`. It still requires successful
+checks and an empty blocker list. This single dispatch publishes the demonstration,
+not an assertion that final article validation or the repeat audit is complete.
+The input defaults to false and cannot authorize publication from a feature branch
+or pull request. Ordinary future pushes remain gated while release review is pending.
+
+### Actions deployment setup
 
 1. Review the Task 10.2 validation report, finish the independent timing checks,
    and obtain owner approval for release.
@@ -504,8 +546,8 @@ keeps dev workflows ordered and serializes Pages deployment jobs.
 2. With separate authorization, push the preparation/fix changes through the normal
    PR process to dev. This task itself does not create commits, push or deploy.
 3. In repository **Settings → Pages → Build and deployment → Source**, select
-   **GitHub Actions**. The setting was inspected as legacy `gh-pages`/root on
-   December 4, 2026 and has not been changed by this task.
+   **GitHub Actions**. The previous publication mechanism was legacy
+   `gh-pages`/root; Actions deployment uses the checked build artifact instead.
 4. Ensure Actions is enabled, vendor actions are allowed, and the `github-pages`
    environment permits dev. Review any existing environment protection rules;
    satisfy required approvals rather than removing them. No personal token is
@@ -519,8 +561,8 @@ keeps dev workflows ordered and serializes Pages deployment jobs.
 
 Production configuration stays at Vite base `/fast-api-slow-ui/` and Router hash
 history. JSON loads via BASE_URL; HTML favicon uses the same base. No guessed
-canonical or Open Graph URL is configured. The current legacy demo's availability
-is not evidence that these new workflows have executed successfully.
+canonical or Open Graph URL is configured. A reachable demo alone does not identify
+its source revision; verify the successful deployment run and commit in Actions.
 
 See [Vite's Pages guide](https://vite.dev/guide/static-deploy.html#github-pages) and
 [GitHub's custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

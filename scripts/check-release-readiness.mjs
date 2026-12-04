@@ -14,10 +14,11 @@ if (
 ) {
   throw new Error('Invalid release readiness: ready=true requires an empty blockingFindings array')
 }
-const output = `ready=${readiness.ready}\n`
+const demoAllowed = readiness.blockingFindings.length === 0
+const output = `ready=${readiness.ready}\ndemo_allowed=${demoAllowed}\n`
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, output)
 log(
   readiness.ready
     ? 'Release readiness: ready (no recorded blocking findings)'
-    : `Release readiness: blocked (${readiness.blockingFindings.join(', ') || 'review pending'}). CI checks still run; Pages publication is skipped.`,
+    : `Release readiness: blocked (${readiness.blockingFindings.join(', ') || 'review pending'}). Automatic publication is skipped; an explicitly requested manual demo requires no open blockers.`,
 )

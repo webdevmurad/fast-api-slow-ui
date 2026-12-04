@@ -1,0 +1,57 @@
+{
+  "labels": {
+    "domReady": "Time to DOM Ready",
+    "parse": "JSON parsing",
+    "records": "Received records",
+    "network": "Network",
+    "dom": "DOM update",
+    "rows": "Rendered rows",
+    "longTasks": "Long Tasks",
+    "body": "Fetch & Body Read",
+    "frame": "Estimated render opportunity",
+    "longTotal": "Total Long Task duration",
+    "longest": "Longest task",
+    "transfer": "Transfer size",
+    "encoded": "Encoded body size",
+    "decoded": "Decoded body size",
+    "initialRows": "Initial rendered rows",
+    "currentRows": "Current rendered rows"
+  },
+  "descriptions": {
+    "network": "Resource Timing duration for this exact fetch. May reflect caching; not backend processing time. N/A if missing or ambiguous.",
+    "parse": "Synchronous JSON.parse of the text body, measured with performance.now().",
+    "dom": "From assigning records through the initial Vue DOM patch, including virtual-window initialization. Not exact Vue renderer or paint time.",
+    "ready": "From fetch start through the initial DOM update. Previous-run removal and final observer collection are excluded.",
+    "rows": "Order rows at completion of the initial DOM update, excluding headers/spacers. This saved count does not change on pagination or scrolling.",
+    "body": "Fetch start until response.text() finishes. Includes scheduling and body reading, not only network transfer.",
+    "frame": "Approximate interval from fetch start to a second requestAnimationFrame callback. Does not guarantee pixel visibility or paint completion; N/A when hidden, cancelled, or timed out.",
+    "transfer": "Resource Timing transferSize, including response headers. A recorded zero can indicate cached transfer or timing restrictions.",
+    "encoded": "Resource Timing body size before decoding content encoding. N/A without a matched entry.",
+    "decoded": "Resource Timing body size after decoding content encoding. N/A without a matched entry.",
+    "records": "Complete parsed dataset length from this run's one request.",
+    "initialRows": "Saved order-row count at initial DOM ready; excludes spacers and stays unchanged after navigation.",
+    "currentRows": "Live count of current order rows, excluding header and spacer rows. Changes on pagination or virtual scrolling."
+  },
+  "region": "Performance metrics",
+  "recordCounts": "Record counts",
+  "details": "Measurement details",
+  "frameNote": "The render opportunity is approximate. Browser layout and paint require a separate DevTools recording.",
+  "timeline": {
+    "title": "Performance Timeline",
+    "axis": "One time axis from experiment start.",
+    "stages": "Measurement stages",
+    "gaps": "Gaps are preserved. Network overlaps Fetch & Body Read; it is not an additional sequential stage.",
+    "empty": "Run an experiment to collect performance measurements."
+  },
+  "policy": {
+    "longTasks": "Tasks ≥50 ms starting in [fetchStart, domReady). Full durations may extend past DOM Ready. Bounded observer collection; not Total Blocking Time or all work before paint.",
+    "collection": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status:"
+  },
+  "about": "About {label}",
+  "runId": "Run {id}",
+  "collectionStatus": {
+    "collected": "collected",
+    "unsupported": "unsupported",
+    "incomplete": "incomplete"
+  }
+}

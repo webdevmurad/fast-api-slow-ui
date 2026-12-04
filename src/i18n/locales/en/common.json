@@ -1,0 +1,42 @@
+{
+  "states": {
+    "unmeasured": "Not measured",
+    "na": "N/A",
+    "unavailable": "Unavailable",
+    "noMeasurement": "No measurement",
+    "measured": "Measured"
+  },
+  "newTab": "(opens in a new tab)",
+  "yes": "Yes",
+  "no": "No",
+  "navigation": {
+    "experiments": "Experiments",
+    "label": "Primary navigation",
+    "comparison": "Comparison",
+    "education": "How it works"
+  },
+  "subtitle": "Frontend Performance Lab",
+  "builtWith": "Built with Vue 3, TypeScript & Tailwind CSS",
+  "openSource": "Open source. Built for learning.",
+  "githubLabel": "View Fast API, Slow UI on GitHub (opens in a new tab)",
+  "skip": "Skip to content",
+  "lab": "The rendering lab",
+  "heroTitle": "Same data. Different rendering.",
+  "heroDescription": "A fast API is only half the story. Explore how rendering strategies shape the experience on the other side of the request.",
+  "preview": "Interface preview",
+  "choose": "CHOOSE AN EXPERIMENT",
+  "approaches": "One dataset, three approaches",
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "ru": "Russian",
+    "locked": "Language switching is disabled while an experiment or benchmark is running."
+  },
+  "units": {
+    "ms": "ms",
+    "rows": "rows | row | rows",
+    "records": "records | record | records",
+    "tasks": "tasks | task | tasks",
+    "bytes": "bytes | byte | bytes"
+  }
+}

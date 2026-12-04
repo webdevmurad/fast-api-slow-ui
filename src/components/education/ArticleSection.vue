@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
+
+const { t } = useLabI18n()
 defineProps<{ id: string; number: string; title: string }>()
 </script>
 <template>
   <section :aria-labelledby="`${id}-heading`" class="min-w-0 border-t pt-8">
-    <p class="mb-2 text-xs font-semibold tracking-widest text-primary">SECTION {{ number }}</p>
+    <p class="mb-2 text-xs font-semibold tracking-widest text-primary">
+      {{ t('education.sectionNumber', { number }) }}
+    </p>
     <h3
       :id="`${id}-heading`"
       tabindex="-1"

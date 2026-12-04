@@ -167,7 +167,7 @@ describe('Comparison display and route persistence', () => {
     expect(store.latest.value.baseline).toBe(saved)
     await router.push('/comparison')
     await flushPromises()
-    expect(wrapper.get('[data-result-cell="renderedRows:baseline"]').text()).toBe('1 rows')
+    expect(wrapper.get('[data-result-cell="renderedRows:baseline"]').text()).toBe('1 row')
     await router.push('/baseline')
     await flushPromises()
     fetchMock.mockRejectedValueOnce(new Error('offline'))

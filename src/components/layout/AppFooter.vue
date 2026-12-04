@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { useLabI18n } from '@/i18n'
 import { Code2 } from 'lucide-vue-next'
+
+const { t } = useLabI18n()
 </script>
 
 <template>
@@ -9,11 +12,11 @@ import { Code2 } from 'lucide-vue-next'
     >
       <p>
         <span class="font-semibold text-foreground">Fast API, Slow UI</span>
-        <span class="mx-2" aria-hidden="true">/</span> Frontend Performance Lab
+        <span class="mx-2" aria-hidden="true">/</span> {{ t('common.subtitle') }}
       </p>
-      <p>Built with Vue 3, TypeScript &amp; Tailwind CSS</p>
+      <p>{{ t('common.builtWith') }}</p>
       <p class="flex items-center gap-1.5">
-        <Code2 class="size-3.5" aria-hidden="true" /> Open source. Built for learning.
+        <Code2 class="size-3.5" aria-hidden="true" /> {{ t('common.openSource') }}
       </p>
     </div>
   </footer>

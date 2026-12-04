@@ -207,6 +207,6 @@ describe('Baseline experiment', () => {
     expect(rows[0]!.findAll('td')[0]!.text()).toBe('1001')
     expect(rows[4999]!.findAll('td')[0]!.text()).toBe('6000')
     expect(wrapper.text()).toContain('5,000 orders loaded')
-    expect(renderedRowsMetric().text()).toContain('5000')
+    expect(renderedRowsMetric().text()).toContain('5,000')
   }, 30000)
 })

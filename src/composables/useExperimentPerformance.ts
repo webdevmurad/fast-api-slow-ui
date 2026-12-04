@@ -1,4 +1,4 @@
-import { nextTick, onBeforeUnmount, ref } from 'vue'
+import { nextTick, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { fetchOrders } from '@/api/orders'
 import {
   captureConditions,
@@ -6,6 +6,8 @@ import {
   useExperimentResults,
 } from './useExperimentResults'
 import { measurementText } from '@/utils/measurement-policy'
+import { getLocale } from '@/i18n'
+import { acquireMeasurementLock } from '@/i18n/measurement-lock'
 import type { Order } from '@/types/order'
 import type {
   ExperimentType,
@@ -30,6 +32,8 @@ interface ExperimentBindings {
   waitForDom?: () => Promise<void>
   getContainer?: () => HTMLElement | null
 }
+export type ExperimentIssue =
+  'experiments.errors.load' | 'experiments.errors.resized' | 'experiments.errors.sizeUnavailable'
 
 export function useExperimentPerformance(
   experiment: ExperimentType,
@@ -37,15 +41,18 @@ export function useExperimentPerformance(
   options: { benchmark?: boolean } = {},
 ) {
   const state = ref<ExperimentState>('idle')
-  const error = ref<string | null>(null)
+  const error = ref<ExperimentIssue | null>(null)
+  const diagnostic = shallowRef<unknown>(null)
   const result = ref<ExperimentResult | null>(null)
   let active: {
     controller: AbortController
     collector: ReturnType<typeof observeLongTasks> | null
     releaseSizeGuard: () => void
+    releaseLocaleLock: () => void
   } | null = null
 
   function cancel() {
+    active?.releaseLocaleLock()
     active?.releaseSizeGuard()
     active?.controller.abort()
     active?.collector?.cancel()
@@ -57,6 +64,7 @@ export function useExperimentPerformance(
     bindings.clear()
     result.value = null
     error.value = null
+    diagnostic.value = null
     state.value = 'idle'
   }
 
@@ -67,6 +75,7 @@ export function useExperimentPerformance(
       controller: new AbortController(),
       collector: null as ReturnType<typeof observeLongTasks> | null,
       releaseSizeGuard: () => {},
+      releaseLocaleLock: acquireMeasurementLock(),
     }
     active = context
     const isActive = () => active === context && !context.controller.signal.aborted
@@ -75,6 +84,7 @@ export function useExperimentPerformance(
     if (!isActive()) return
 
     const conditions = options.benchmark ? null : captureConditions(bindings.getContainer?.())
+    const runLocale = getLocale()
     // Guard only the measured interval, not frame estimation / observer delivery.
     let sizeObserver: ResizeObserver | null = null
     let guardingSize = true
@@ -175,15 +185,18 @@ export function useExperimentPerformance(
         resource,
         longTasks,
         context.collector.status,
+        runLocale,
       )
       state.value = 'success'
       if (conditions)
         useExperimentResults().saveManual(result.value, { ...conditions, records: orders.length })
-    } catch {
+    } catch (cause) {
       if (!isActive()) return
-      error.value = 'We could not load orders. Check your connection and run the experiment again.'
+      diagnostic.value = cause
+      error.value = 'experiments.errors.load'
       state.value = 'error'
     } finally {
+      context.releaseLocaleLock()
       context.releaseSizeGuard()
       context.collector.cancel()
       if (active === context) active = null
@@ -191,5 +204,5 @@ export function useExperimentPerformance(
   }
 
   onBeforeUnmount(cancel)
-  return { state, error, result, run, reset }
+  return { state, error, diagnostic, result, run, reset }
 }
