@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ArrowUpRight, FlaskConical, Github } from 'lucide-vue-next'
 import { RouterLink, useRoute } from 'vue-router'
-import { Button } from '@/components/ui/button'
 const route = useRoute()
+const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes(String(route.name))
 </script>
 
 <template>
@@ -30,9 +30,9 @@ const route = useRoute()
       >
         <RouterLink
           to="/baseline"
-          :aria-current="route.name !== 'comparison' ? 'page' : undefined"
+          :aria-current="isExperiment() ? 'page' : undefined"
           class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
-          :class="route.name !== 'comparison' ? 'bg-accent text-primary' : 'text-muted-foreground'"
+          :class="isExperiment() ? 'bg-accent text-primary' : 'text-muted-foreground'"
         >
           Experiments
         </RouterLink>
@@ -44,15 +44,16 @@ const route = useRoute()
         >
           Comparison
         </RouterLink>
-        <Button
-          type="button"
-          variant="ghost"
-          disabled
-          class="gap-2 px-3 disabled:opacity-100 disabled:text-muted-foreground"
+        <RouterLink
+          to="/how-it-works"
+          :aria-current="route.name === 'how-it-works' ? 'page' : undefined"
+          class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
+          :class="
+            route.name === 'how-it-works' ? 'bg-accent text-primary' : 'text-muted-foreground'
+          "
         >
           How it works
-          <span class="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] font-medium">Soon</span>
-        </Button>
+        </RouterLink>
       </nav>
 
       <a
