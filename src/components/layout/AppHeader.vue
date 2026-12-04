@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ArrowUpRight, FlaskConical, Github } from 'lucide-vue-next'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { Button } from '@/components/ui/button'
+const route = useRoute()
 </script>
 
 <template>
@@ -29,20 +30,20 @@ import { Button } from '@/components/ui/button'
       >
         <RouterLink
           to="/baseline"
-          aria-current="true"
-          class="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-primary focus-ring"
+          :aria-current="route.name !== 'comparison' ? 'page' : undefined"
+          class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
+          :class="route.name !== 'comparison' ? 'bg-accent text-primary' : 'text-muted-foreground'"
         >
           Experiments
         </RouterLink>
-        <Button
-          type="button"
-          variant="ghost"
-          disabled
-          class="gap-2 px-3 disabled:opacity-100 disabled:text-muted-foreground"
+        <RouterLink
+          to="/comparison"
+          :aria-current="route.name === 'comparison' ? 'page' : undefined"
+          class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
+          :class="route.name === 'comparison' ? 'bg-accent text-primary' : 'text-muted-foreground'"
         >
           Comparison
-          <span class="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] font-medium">Soon</span>
-        </Button>
+        </RouterLink>
         <Button
           type="button"
           variant="ghost"
