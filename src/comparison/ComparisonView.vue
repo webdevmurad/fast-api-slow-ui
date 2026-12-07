@@ -106,20 +106,28 @@ function clear() {
         <ComparisonResults :runs="latestRuns" :benchmark="false" />
         <ExperimentConditions :items="latestConditions" :benchmark="false" />
       </TabsContent>
-      <TabsContent value="benchmark" class="mt-5 space-y-6">
+      <TabsContent value="benchmark" class="benchmark-panel relative mt-5 space-y-6">
+        <!-- Give the runner the panel width without adding page height or painting its table. -->
         <div
-          class="rounded-xl border bg-surface p-5"
-          :class="{ 'sticky top-3 z-20 shadow-sm': running }"
-          role="status"
-          aria-live="polite"
+          v-if="activeExperiment"
+          class="invisible absolute inset-x-0 top-0 h-0 overflow-clip"
+          inert
         >
+          <component
+            :is="components[activeExperiment]"
+            ref="runner"
+            :key="`${activeExperiment}:${completed}`"
+            benchmark
+          />
+        </div>
+        <div class="rounded-xl border bg-surface p-5" role="status" aria-live="polite">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <p class="font-medium capitalize">{{ t(`comparison.states.${state}`) }}</p>
             <Button v-if="running" variant="outline" @click="cancel()">{{
               t('comparison.cancel')
             }}</Button>
           </div>
-          <p v-if="running && current" class="mt-2 text-sm">
+          <p v-if="running && current && completed < 18" class="mt-2 text-sm">
             {{
               t('comparison.currentRun', {
                 strategy: strategies.find((s) => s.id === current!.experiment)!.label,
@@ -151,14 +159,6 @@ function clear() {
             {{ t('comparison.previousSeries') }}
           </p>
         </div>
-        <div v-if="activeExperiment" class="min-w-0">
-          <component
-            :is="components[activeExperiment]"
-            ref="runner"
-            :key="`${activeExperiment}:${completed}`"
-            benchmark
-          />
-        </div>
         <ComparisonResults :runs="store.benchmark.value?.results ?? {}" benchmark />
         <ExperimentConditions
           :items="
@@ -179,3 +179,10 @@ function clear() {
     </Tabs>
   </section>
 </template>
+
+<style scoped>
+/* Keep the page position when progress gives way to the completed results. */
+:global(html:has(.benchmark-panel[data-state='active'])) {
+  overflow-anchor: none;
+}
+</style>

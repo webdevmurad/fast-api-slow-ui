@@ -133,6 +133,7 @@ describe('sequential benchmark lifecycle', () => {
     }
     expect(useExperimentResults().latest.value).toEqual({})
     expect(ResizeMock.instances).toHaveLength(36)
+    expect(handle.getContainer()!.scrollIntoView).not.toHaveBeenCalled()
     expect(handle.getContainer()!.getBoundingClientRect).toHaveBeenCalledTimes(18)
     expect(
       ResizeMock.instances.every((observer) => observer.disconnect.mock.calls.length > 0),

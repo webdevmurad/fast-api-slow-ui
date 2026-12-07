@@ -180,9 +180,12 @@ with the same measurement lifecycle, data, formatting, row styles, 360 px contai
 height and responsive table-column width. Benchmark mode suppresses local controls,
 metric cards and timeline; it does not replace the rendering implementation.
 
-The runner reveals the active table with scrollIntoView before measurement. It
-settles through a bounded frame opportunity outside timing intervals, then starts
-the existing run lifecycle. Progress changes between runs. On completion of each
+The Comparison page shows progress without scrolling to the measurement table.
+The table is laid out at the panel width in a hidden area outside the page flow.
+The browser can skip painting that area, so benchmark results reflect this setup.
+Use a manual experiment to profile a visible table. Before each measurement the
+runner settles through a bounded frame opportunity outside timing intervals, then
+starts the existing run lifecycle. On completion of each
 run, its metric collection has finalized; the runner disconnects its size observer,
 resets/unmounts the view, awaits the DOM removal, and provides another bounded
 frame opportunity before continuing. No forced garbage collection or demonstration

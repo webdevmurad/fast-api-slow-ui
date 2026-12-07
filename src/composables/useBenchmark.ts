@@ -98,8 +98,6 @@ export function useBenchmark(
         if (signal.aborted) return
         const container = context.handle.getContainer()
         if (!container) throw new BenchmarkFailure('comparison.messages.containerMissing')
-        // Preparation only: reveal the real table and settle the browser before timing.
-        container.scrollIntoView({ block: 'center', behavior: 'instant' })
         await estimateRenderOpportunity(signal)
         if (signal.aborted) return
         const conditions = captureConditions(container)
