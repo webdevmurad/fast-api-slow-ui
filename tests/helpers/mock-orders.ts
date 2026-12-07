@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, vi } from 'vitest'
 import type { Order } from '@/types/order'
 import type { FetchTiming } from '@/types/performance'
+import { deliverFixtureSize } from './resize-entry'
 
 // Rendering/lifecycle suites replace only transport data. Instrumentation has its
 // own deterministic clock/observer/frame tests; these times are never benchmarks.
@@ -27,7 +28,13 @@ beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',
     class {
-      observe() {}
+      private callback: ResizeObserverCallback
+      constructor(callback: ResizeObserverCallback) {
+        this.callback = callback
+      }
+      observe(target: Element, options?: ResizeObserverOptions) {
+        if (options?.box === 'border-box') deliverFixtureSize(this.callback, target)
+      }
       disconnect() {}
     },
   )

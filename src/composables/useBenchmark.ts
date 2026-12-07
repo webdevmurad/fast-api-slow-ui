@@ -8,6 +8,7 @@ import {
   useExperimentResults,
 } from './useExperimentResults'
 import { estimateRenderOpportunity } from '@/utils/performance'
+import { watchMeasurementSize } from './measurement-size-guard'
 
 export type BenchmarkMessage =
   `comparison.messages.${keyof typeof import('@/i18n/locales/en/comparison.json').messages}`
@@ -69,25 +70,21 @@ export function useBenchmark(
     state.value = 'running'
     message.value = ''
     completed.value = 0
-    let observer: ResizeObserver | null = null
+    let sizeGuard: ReturnType<typeof watchMeasurementSize> | undefined
     let series: BenchmarkResult | null = null
     const check = () => {
       if (signal.aborted) return
       if (document.visibilityState !== 'visible') {
         cancel('comparison.messages.hidden')
-      } else if (
-        series &&
-        !comparableConditions(series.conditions, captureConditions(context.handle?.getContainer()))
-      ) {
-        cancel('comparison.messages.conditionsChanged')
       }
     }
+    const onResize = () => cancel('comparison.messages.conditionsChanged')
     document.addEventListener('visibilitychange', check)
-    window.addEventListener('resize', check)
+    window.addEventListener('resize', onResize)
     releaseEnvironment = () => {
-      observer?.disconnect()
+      sizeGuard?.stop()
       document.removeEventListener('visibilitychange', check)
-      window.removeEventListener('resize', check)
+      window.removeEventListener('resize', onResize)
     }
     try {
       if (document.visibilityState !== 'visible')
@@ -116,9 +113,15 @@ export function useBenchmark(
             results: { baseline: [], pagination: [], virtualization: [] },
           }
         check()
+        if (!comparableConditions(series.conditions, conditions)) onResize()
         if (signal.aborted) return
-        observer = new ResizeObserver(check)
-        observer.observe(container)
+        sizeGuard = watchMeasurementSize(container, conditions.container, (issue) =>
+          cancel(
+            issue === 'changed'
+              ? 'comparison.messages.conditionsChanged'
+              : 'comparison.messages.resizeRequired',
+          ),
+        )
         const result = await context.handle.run()
         check()
         if (signal.aborted) return
@@ -127,9 +130,11 @@ export function useBenchmark(
           throw new BenchmarkFailure('comparison.messages.datasetMismatch')
         if (result.locale !== series.conditions.locale)
           throw new BenchmarkFailure('comparison.messages.localeMismatch')
+        await sizeGuard.confirm()
+        check()
+        if (signal.aborted) return
         if (!step.warmup) series.results[step.experiment].push(result)
-        observer.disconnect()
-        observer = null
+        sizeGuard = undefined
         context.handle.reset()
         context.handle = null
         await unmount()

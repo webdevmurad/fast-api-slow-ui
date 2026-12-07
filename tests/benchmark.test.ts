@@ -6,6 +6,7 @@ import { useExperimentResults } from '@/composables/useExperimentResults'
 import type { ExperimentHandle } from '@/types/benchmark'
 import type { ExperimentType } from '@/types/performance'
 import { fixtureConditions, fixtureResult } from './helpers/performance-result'
+import { resizeEntry } from './helpers/resize-entry'
 
 vi.mock('@/utils/performance', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/utils/performance')>()),
@@ -13,7 +14,12 @@ vi.mock('@/utils/performance', async (importOriginal) => ({
 }))
 class ResizeMock {
   static instances: ResizeMock[] = []
-  observe = vi.fn()
+  static autoDeliver = true
+  target!: Element
+  observe = vi.fn((target: Element) => {
+    this.target = target
+    if (ResizeMock.autoDeliver) queueMicrotask(() => this.fire())
+  })
   disconnect = vi.fn()
   callback: ResizeObserverCallback
   constructor(callback: ResizeObserverCallback) {
@@ -21,7 +27,7 @@ class ResizeMock {
     ResizeMock.instances.push(this)
   }
   fire() {
-    this.callback([], this as unknown as ResizeObserver)
+    this.callback([resizeEntry(this.target, width, 360)], this as unknown as ResizeObserver)
   }
 }
 let wrapper: VueWrapper
@@ -60,6 +66,7 @@ beforeEach(() => {
   mounted = false
   width = 800
   ResizeMock.instances = []
+  ResizeMock.autoDeliver = true
   vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
   vi.stubGlobal('ResizeObserver', ResizeMock)
   const container = document.createElement('div')
@@ -74,6 +81,22 @@ afterEach(() => {
 })
 
 describe('sequential benchmark lifecycle', () => {
+  it('discards a changed size first delivered at the post-run checkpoint', async () => {
+    ResizeMock.autoDeliver = false
+    host()
+    const pending = session.run()
+    await flushPromises()
+    expect(ResizeMock.instances).toHaveLength(2)
+    expect(session.completed.value).toBe(0)
+    width = 900
+    ResizeMock.instances[1]!.fire()
+    await pending
+    expect(session.state.value).toBe('cancelled')
+    expect(session.message.value).toBe('comparison.messages.conditionsChanged')
+    expect(useExperimentResults().benchmark.value).toBeNull()
+    expect(handle.getContainer()!.getBoundingClientRect).toHaveBeenCalledTimes(1)
+  })
+
   it('uses the exact alternating order for 18 sequential runs and excludes three warmups', async () => {
     host()
     await session.run()
@@ -109,7 +132,8 @@ describe('sequential benchmark lifecycle', () => {
       expect(values.every((value) => !['run-1', 'run-2', 'run-3'].includes(value.runId))).toBe(true)
     }
     expect(useExperimentResults().latest.value).toEqual({})
-    expect(ResizeMock.instances).toHaveLength(18)
+    expect(ResizeMock.instances).toHaveLength(36)
+    expect(handle.getContainer()!.getBoundingClientRect).toHaveBeenCalledTimes(18)
     expect(
       ResizeMock.instances.every((observer) => observer.disconnect.mock.calls.length > 0),
     ).toBe(true)

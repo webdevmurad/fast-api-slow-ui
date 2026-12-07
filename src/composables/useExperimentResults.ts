@@ -10,6 +10,7 @@ function snapshot<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
 }
 export function captureConditions(container?: HTMLElement | null): MeasurementConditions {
+  // Capture before the run. Post-update guards use delivered ResizeObserver sizes.
   const size = container?.getBoundingClientRect()
   return {
     locale: getLocale(),

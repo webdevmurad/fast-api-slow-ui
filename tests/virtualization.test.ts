@@ -4,6 +4,7 @@ import VirtualizationView from '@/experiments/virtualization/VirtualizationView.
 import VirtualizedOrdersTable from '@/components/orders/VirtualizedOrdersTable.vue'
 import { fetchMock } from './helpers/mock-orders'
 import type { Order } from '@/types/order'
+import { deliverFixtureSize } from './helpers/resize-entry'
 
 vi.mock('@/api/orders', async () => {
   const { timedFetchMock } = await import('./helpers/mock-orders')
@@ -12,7 +13,9 @@ vi.mock('@/api/orders', async () => {
 
 class ResizeObserverMock {
   static instances: ResizeObserverMock[] = []
-  observe = vi.fn()
+  observe = vi.fn((target: Element, options?: ResizeObserverOptions) => {
+    if (options?.box === 'border-box') deliverFixtureSize(this.callback, target)
+  })
   disconnect = vi.fn()
   private callback: ResizeObserverCallback
   constructor(callback: ResizeObserverCallback) {
