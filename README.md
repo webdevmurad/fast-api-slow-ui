@@ -1,6 +1,14 @@
 # Fast API, Slow UI — Frontend Performance Lab
 
-[English](README.md) · [Русский](README.ru.md)
+[Русский](README.ru.md) · [Live demo](https://webdevmurad.github.io/fast-api-slow-ui/) · [Performance research](docs/research/README.md)
+
+[![CI](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml/badge.svg?branch=dev)](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml)
+[![Package version](https://img.shields.io/github/package-json/v/webdevmurad/fast-api-slow-ui/dev)](package.json)
+[![Vue 3 and TypeScript](https://img.shields.io/badge/Vue%203-TypeScript-35495e)](#technology-stack-and-verification)
+
+**A fast API response does not guarantee a fast user interface.** This lab
+compares Baseline, client-side Pagination and Virtualization on the same 5,000
+orders. It measures the work between fetching the data and preparing the initial DOM.
 
 ## Languages
 
@@ -32,32 +40,27 @@ and rendering cost. Earlier measurements belong to the previous application vers
 Errors/cancellation use typed message codes, translated at presentation time;
 unexpected runtime errors remain available through diagnostic refs. Routes and
 the AUD-01 v2 boundaries are unchanged. See [localization validation](docs/audit/localization-validation.md).
-Release approval still requires a repeat technical audit after localization and
-independent profiling for final article numbers; automatic deployment remains disabled.
 
 ## Overview
 
-**A fast API response does not guarantee a fast user interface.** This educational
-frontend lab explores the client work that follows a response: body reading, JSON
-parsing, Vue updates, and DOM creation. Frontend developers can inspect three
-rendering strategies with the same 5,000 orders and shared measurement lifecycle.
-Browser frame opportunities and Long Tasks provide additional, limited context.
+The lab separates response body reading, JSON parsing and initial DOM updates.
+Frame callbacks and Long Tasks show how browser scheduling relates to that work.
 
-> **Release status: awaiting review and release approval.** Task 10.2 replaces the
-> AUD-01 mixed Long Task windows with methodology v2: `[fetchStart, domReady)`.
-> See the [validation report](docs/audit/aud-01-validation.md) and
-> [measurement policy](docs/measurement-methodology.md). Publication remains gated
-> off pending review, independent publication profiling and the owner's separate
-> release approval. Local automated and production-browser validation passed.
+The [final technical audit](docs/audit/final-release-audit.md), its
+[follow-up validation](docs/audit/final-findings-validation.md) and the
+[performance research](docs/research/README.md) are complete. Publishing v1.0.0
+requires the owner's approval.
 
 ## Live demo
 
 [Open the existing published demo](https://webdevmurad.github.io/fast-api-slow-ui/).
-The address was confirmed by the repository's Pages configuration and an HTTP 200
-response on December 4, 2026. The published snapshot may differ from current `dev`;
-check the latest successful Pages deployment and its commit in Actions. The demo
-is not a validated final-article benchmark build. An explicitly requested demo
-deployment does not replace the repeat audit and independent profiling.
+The public demo may differ from current `dev`. Check the latest successful
+Pages deployment in Actions for its source revision.
+
+![Comparison page with manual smoke-test results for Baseline, Pagination and Virtualization](docs/release/screenshots/comparison.jpg)
+
+The screenshot shows three manual smoke-test runs. The research series is
+summarized under [Benchmark results](#benchmark-results).
 
 ## Features
 
@@ -68,6 +71,30 @@ deployment does not replace the repeat audit and independent profiling.
 - In-memory latest-result comparison and a sequential automated benchmark.
 - Median/Min–Max/availability, operation-specific relative values and CSS bar charts.
 - An English/Russian educational guide with diagrams, definitions and a DevTools workflow.
+
+## Benchmark results
+
+The study used revision `336fb1b7776aa427c1b5be45e63ee85bfbd4e0df` in Chromium.
+Three series completed 54 runs, including 45 measured runs. Timing ranges below
+span the three **series medians**.
+
+| Metric            |       Baseline |   Pagination | Virtualization |
+| ----------------- | -------------: | -----------: | -------------: |
+| Received records  |          5,000 |        5,000 |          5,000 |
+| Initial DOM rows  |          5,000 |           30 |             13 |
+| Network Duration  |   28.3–28.8 ms | 26.0–38.0 ms |   27.8–40.8 ms |
+| DOM Update        | 336.9–379.8 ms |   2.9–4.7 ms |     5.6–8.6 ms |
+| Time to DOM Ready | 375.2–411.9 ms | 34.8–54.3 ms |   38.9–62.3 ms |
+
+Pagination and Virtualization reduced initial DOM work on the same dataset.
+Pagination had a lower median DOM Update than Virtualization in all three series.
+A separate profiling study found synchronous geometry reads in Virtualization's
+initial update. DOM Ready can precede Layout and Paint. See the [research index](docs/research/README.md)
+for the benchmark data, profiling evidence and environment limits.
+
+The v1.0.0 automated benchmark lays out the measurement tables offscreen.
+The browser can skip painting them, so use the research revision to reproduce the
+published setup and the manual experiments to profile visible tables.
 
 ## Getting started
 
@@ -472,17 +499,6 @@ Static JSON keeps the input identical and avoids a separate backend implementati
 It supports research into **client performance**, not backend performance or
 throughput, and does not simulate production API behavior.
 
-## Benchmark results
-
-No publication-grade performance results are claimed in this README. The audit
-contains preliminary browser observations for investigation, not a final benchmark
-report: hardware and all profiling conditions were not recorded. Do not copy those
-numbers into a release as validated comparative evidence. Those numbers use the
-superseded Long Task methodology. Finish the raw timing/background-tab checks
-listed in the audit before collecting final
-results. A future result report must identify hardware, OS, browser version,
-production build/SHA, viewport, warmup/measured counts and measurement date.
-
 ## Limitations
 
 This lab primarily studies initial dataset rendering. Static JSON is not a backend
@@ -502,8 +518,8 @@ runs on pushes and pull requests to dev, with manual dispatch available. The ver
 job checks out code, installs pnpm from `packageManager` (9.7.1), sets up Node.js
 22.22.3 and a pnpm store cache keyed by `pnpm-lock.yaml`, then runs exactly one
 frozen-lockfile installation followed by typecheck, ESLint, Prettier, tests and a
-production build. Build also runs its existing typecheck. `VITE_APP_VERSION` is set
-to the checked-out GitHub SHA for measurement metadata.
+production build. Build also runs its existing typecheck. The workflow supplies
+`VITE_APP_VERSION` as the package version followed by `+sha.<GitHub SHA>`.
 
 Actions are pinned to full commit SHAs of stable vendor releases verified on
 December 4, 2026: checkout 7.0.1, setup-node 7.2.0, pnpm/action-setup 6.1.1,
@@ -515,17 +531,16 @@ package or repository-write permission is used.
 ### Release gate
 
 `.github/release-readiness.json` keeps publication disabled (`ready: false`).
-AUD-01 is resolved in Task 10.2; its blocker entry is cleared after local validation,
-while release review/approval remains pending.
+The audit and follow-up validation are linked in the [release report](docs/release/v1.0.0-release-report.md).
+Release approval is pending.
 `scripts/check-release-readiness.mjs` exposes that status to the workflow; malformed
 or inconsistent records fail closed. While blocked, CI still verifies the project,
 and ordinary push/PR runs upload no Pages artifact and skip deployment. Passing CI
 does **not** alone establish measurement validity. The gate is a reviewed release
 record, not an automatic proof that measurement methodology is valid.
 
-After the finding is resolved and validated in a separate reviewed change, update
-the readiness record to `ready: true` with an empty blocker list. That change and
-the first publication require the owner's separate authorization. PRs and manual
+After the owner approves publication, update the readiness record to `ready: true`
+with an empty blocker list. PRs and manual
 dispatches from feature branches cannot publish. Only a successful push/manual
 run on `refs/heads/dev`, with a clear gate, uploads **dist only** using the official
 Pages artifact action. The deploy job depends on verification and uses official
@@ -535,19 +550,15 @@ keeps dev workflows ordered and serializes Pages deployment jobs.
 
 An owner-requested demo update can use `workflow_dispatch` (**Run workflow**) on
 **dev** with `publish_demo: true`, without changing `ready: false`. It still requires successful
-checks and an empty blocker list. This single dispatch publishes the demonstration,
-not an assertion that final article validation or the repeat audit is complete.
+checks and an empty blocker list. This single dispatch publishes the demonstration.
 The input defaults to false and cannot authorize publication from a feature branch
 or pull request. Ordinary future pushes remain gated while release review is pending.
 
 ### Actions deployment setup
 
-1. Review the Task 10.2 validation report, finish the independent timing checks,
-   and obtain owner approval for release.
-   Update the release gate in that reviewed change; do not flip it merely to make
-   deployment run.
-2. With separate authorization, push the preparation/fix changes through the normal
-   PR process to dev. This task itself does not create commits, push or deploy.
+1. Review the [release report](docs/release/v1.0.0-release-report.md) and obtain
+   owner approval before changing the release gate.
+2. Push the approved preparation changes through the normal PR process to dev.
 3. In repository **Settings → Pages → Build and deployment → Source**, select
    **GitHub Actions**. The previous publication mechanism was legacy
    `gh-pages`/root; Actions deployment uses the checked build artifact instead.
@@ -639,6 +650,9 @@ docs/audit/                              Technical audit and preliminary verific
 
 ## License
 
-No license file is currently included. A public repository is not itself a license
-grant. MIT is a proposed option for the owner to approve; no license or copyright
-holder has been assigned by this preparation task.
+Project licensing awaits the owner's decision. MIT would allow use, modification
+and redistribution with the license and copyright notices preserved. It also
+disclaims warranty and liability. [MIT license terms](https://choosealicense.com/licenses/mit/)
+
+The production build includes bundled dependency notices in
+`third-party-licenses.txt` and CSS and UI component notices under `notices/`.

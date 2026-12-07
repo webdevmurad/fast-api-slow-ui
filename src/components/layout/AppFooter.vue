@@ -16,7 +16,7 @@ const { t } = useLabI18n()
       </p>
       <p>{{ t('common.builtWith') }}</p>
       <p class="flex items-center gap-1.5">
-        <Code2 class="size-3.5" aria-hidden="true" /> {{ t('common.openSource') }}
+        <Code2 class="size-3.5" aria-hidden="true" /> {{ t('common.learningProject') }}
       </p>
     </div>
   </footer>

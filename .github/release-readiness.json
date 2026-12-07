@@ -1,6 +1,6 @@
 {
   "ready": false,
   "blockingFindings": [],
-  "audit": "docs/audit/technical-audit.md",
-  "note": "AUD-01 is resolved and locally validated in Task 10.2. Publication remains disabled pending review of the fix, independent publication profiling and the owner's separate release approval. See docs/audit/aud-01-validation.md."
+  "audit": "docs/audit/final-release-audit.md",
+  "note": "The final audit, findings validation, and performance research are documented. Publication remains disabled pending owner approval of v1.0.0. See docs/release/v1.0.0-release-report.md."
 }

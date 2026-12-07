@@ -17,7 +17,7 @@
   },
   "subtitle": "Лаборатория производительности Frontend",
   "builtWith": "Создано на Vue 3, TypeScript и Tailwind CSS",
-  "openSource": "Открытый код. Создано для обучения.",
+  "learningProject": "Создано для обучения.",
   "githubLabel": "Fast API, Slow UI на GitHub (откроется в новой вкладке)",
   "skip": "Перейти к содержимому",
   "lab": "Лаборатория рендеринга",
