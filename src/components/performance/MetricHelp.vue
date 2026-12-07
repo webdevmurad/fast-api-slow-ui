@@ -15,7 +15,7 @@ defineProps<{ label: string; description: string }>()
           type="button"
           :aria-label="t('performance.about', { label })"
           :title="description"
-          class="shrink-0 rounded-sm text-muted-foreground focus-ring"
+          class="shrink-0 cursor-pointer rounded-sm text-muted-foreground transition-colors hover:text-primary motion-reduce:transition-none focus-ring"
         >
           <Info class="size-3.5" aria-hidden="true" />
         </button>

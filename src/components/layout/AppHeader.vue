@@ -35,7 +35,7 @@ const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes
         <RouterLink
           to="/baseline"
           :aria-current="isExperiment() ? 'page' : undefined"
-          class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
+          class="rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-primary motion-reduce:transition-none focus-ring"
           :class="isExperiment() ? 'bg-accent text-primary' : 'text-muted-foreground'"
         >
           {{ t('common.navigation.experiments') }}
@@ -43,7 +43,7 @@ const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes
         <RouterLink
           to="/comparison"
           :aria-current="route.name === 'comparison' ? 'page' : undefined"
-          class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
+          class="rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-primary motion-reduce:transition-none focus-ring"
           :class="route.name === 'comparison' ? 'bg-accent text-primary' : 'text-muted-foreground'"
         >
           {{ t('common.navigation.comparison') }}
@@ -51,7 +51,7 @@ const isExperiment = () => ['baseline', 'pagination', 'virtualization'].includes
         <RouterLink
           to="/how-it-works"
           :aria-current="route.name === 'how-it-works' ? 'page' : undefined"
-          class="rounded-lg px-3 py-2 text-sm font-medium focus-ring"
+          class="rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-primary motion-reduce:transition-none focus-ring"
           :class="
             route.name === 'how-it-works' ? 'bg-accent text-primary' : 'text-muted-foreground'
           "

@@ -212,7 +212,9 @@ function display(value: number | null, unit: string) {
       </p>
     </div>
     <details class="rounded-xl border bg-surface px-5 py-4 text-xs">
-      <summary class="cursor-pointer rounded-sm font-medium focus-ring">
+      <summary
+        class="cursor-pointer rounded-sm font-medium transition-colors hover:text-primary motion-reduce:transition-none focus-ring"
+      >
         {{ t('performance.details') }}
       </summary>
       <dl class="mt-4 grid gap-3 sm:grid-cols-2">
