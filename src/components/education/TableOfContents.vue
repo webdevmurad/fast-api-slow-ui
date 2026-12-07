@@ -15,7 +15,7 @@ defineEmits<{ select: [id: string] }>()
       <li v-for="(section, index) in sections" :key="section.id">
         <button
           type="button"
-          class="flex min-h-10 w-full items-start gap-2 rounded-lg px-2 py-2 text-left text-xs leading-5 text-muted-foreground hover:bg-accent hover:text-primary focus-ring"
+          class="flex min-h-10 w-full cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-left text-xs leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-primary motion-reduce:transition-none focus-ring"
           :aria-controls="`${section.id}-heading`"
           @click="$emit('select', section.id)"
         >
