@@ -96,7 +96,9 @@ const metrics = [
     get name() {
       return t('education.metrics.longCount.name')
     },
-    how: measurementText.longTasks,
+    get how() {
+      return measurementText.longTasks
+    },
     get meaning() {
       return t('education.metrics.longCount.meaning')
     },
@@ -105,7 +107,9 @@ const metrics = [
     get name() {
       return t('education.metrics.longTotal.name')
     },
-    how: measurementText.longTasks,
+    get how() {
+      return measurementText.longTasks
+    },
     get meaning() {
       return t('education.metrics.longTotal.meaning')
     },

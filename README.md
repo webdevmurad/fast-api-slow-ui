@@ -530,8 +530,8 @@ configure-pages/deploy-pages with `pages: write`, `id-token: write` and the
 `github-pages` environment. CI otherwise has only `contents: read`. Concurrency
 keeps dev workflows ordered and serializes Pages deployment jobs.
 
-An owner-requested demo update can be dispatched manually on **dev** with
-`publish_demo: true`, without changing `ready: false`. It still requires successful
+An owner-requested demo update can use `workflow_dispatch` (**Run workflow**) on
+**dev** with `publish_demo: true`, without changing `ready: false`. It still requires successful
 checks and an empty blocker list. This single dispatch publishes the demonstration,
 not an assertion that final article validation or the repeat audit is complete.
 The input defaults to false and cannot authorize publication from a feature branch

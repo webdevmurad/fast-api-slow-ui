@@ -1,10 +1,11 @@
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '@/App.vue'
 import router from '@/router'
 import OrdersTable from '@/components/orders/OrdersTable.vue'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher.vue'
+import MetricExplanation from '@/components/education/MetricExplanation.vue'
 import {
   getLocale,
   i18n,
@@ -181,6 +182,35 @@ describe('locale resources, persistence and formatting', () => {
 })
 
 describe('localized app and measurement integrity', () => {
+  it('updates both Long Tasks definitions through EN → RU → EN without remounting', async () => {
+    wrapper = mount(MetricExplanation)
+    const instance = wrapper.vm
+    const element = wrapper.element
+
+    for (const locale of ['en', 'ru', 'en'] as const) {
+      expect(setLocale(locale)).toBe(true)
+      await nextTick()
+      const messages = locale === 'en' ? en : ru
+      const otherMessages = locale === 'en' ? ru : en
+      const names = [
+        messages.education.metrics.longCount.name,
+        messages.education.metrics.longTotal.name,
+      ]
+      const definitions = wrapper
+        .findAll('dl > div')
+        .filter((item) => names.includes(item.get('dt').text()))
+
+      expect(definitions).toHaveLength(2)
+      for (const definition of definitions) {
+        const explanation = definition.findAll('dd')[0]!.text()
+        expect(explanation).toContain(messages.performance.policy.longTasks)
+        expect(explanation).not.toContain(otherMessages.performance.policy.longTasks)
+      }
+      expect(wrapper.vm).toBe(instance)
+      expect(wrapper.element).toBe(element)
+    }
+  })
+
   it.each(['/baseline', '/pagination', '/virtualization'])(
     'captures Russian locale and preserves order data for %s',
     async (route) => {
