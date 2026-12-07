@@ -87,7 +87,7 @@
     "visibleRequired": "Keep this tab visible before running a benchmark.",
     "resizeRequired": "Benchmark requires table size confirmation via ResizeObserver. Keep the tab visible and retry in a supported browser.",
     "containerMissing": "The measured table container is unavailable.",
-    "containerEmpty": "The benchmark requires a visible, non-empty table container.",
+    "containerEmpty": "The benchmark requires a table container with non-zero dimensions.",
     "experimentFailed": "An experiment failed. Check the connection and retry; no partial series was saved.",
     "datasetMismatch": "Expected the shared dataset of 5,000 records. No series was saved.",
     "localeMismatch": "The experiment locale differs from the benchmark locale. No series was saved.",
