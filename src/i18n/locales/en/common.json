@@ -17,7 +17,7 @@
   },
   "subtitle": "Frontend Performance Lab",
   "builtWith": "Built with Vue 3, TypeScript & Tailwind CSS",
-  "openSource": "Open source. Built for learning.",
+  "learningProject": "Built for learning.",
   "githubLabel": "View Fast API, Slow UI on GitHub (opens in a new tab)",
   "skip": "Skip to content",
   "lab": "The rendering lab",

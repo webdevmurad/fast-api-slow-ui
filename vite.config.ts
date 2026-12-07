@@ -7,6 +7,9 @@ const base = '/fast-api-slow-ui/'
 
 export default defineConfig({
   base,
+  build: {
+    license: { fileName: 'third-party-licenses.txt' },
+  },
   plugins: [vue(), tailwindcss()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
