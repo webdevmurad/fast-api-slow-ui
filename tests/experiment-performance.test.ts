@@ -7,6 +7,7 @@ import type { Order } from '@/types/order'
 import type { ExperimentType } from '@/types/performance'
 import * as utilities from '@/utils/performance'
 import { useExperimentResults } from '@/composables/useExperimentResults'
+import { resizeEntry } from './helpers/resize-entry'
 
 vi.mock('@/api/orders', () => ({ fetchOrders: vi.fn() }))
 const fetchMock = vi.mocked(fetchOrders)
@@ -131,18 +132,21 @@ describe('shared experiment measurement lifecycle', () => {
     async (kind) => {
       let width = 800
       let resized!: () => void
+      const container = document.createElement('div')
       const disconnected = vi.fn()
       vi.stubGlobal(
         'ResizeObserver',
         class {
-          constructor(callback: () => void) {
-            resized = callback
+          constructor(callback: ResizeObserverCallback) {
+            resized = () =>
+              callback([resizeEntry(container, width, 360)], this as unknown as ResizeObserver)
           }
-          observe() {}
+          observe() {
+            queueMicrotask(resized)
+          }
           disconnect = disconnected
         },
       )
-      const container = document.createElement('div')
       vi.spyOn(container, 'getBoundingClientRect').mockImplementation(
         () => ({ width, height: 360 }) as DOMRect,
       )
@@ -204,6 +208,90 @@ describe('shared experiment measurement lifecycle', () => {
     await nextTick()
     expect(JSON.stringify(session.result.value)).toBe(saved)
     expect(JSON.stringify(useExperimentResults().latest.value.baseline)).toBe(stored)
+  })
+
+  it.each(['baseline', 'pagination', 'virtualization'] as const)(
+    'validates %s with a fresh observer entry without reading layout after the patch',
+    async (experiment) => {
+      const container = document.createElement('div')
+      const rect = vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({
+        width: 800,
+        height: 360,
+      } as DOMRect)
+      const callbacks: ResizeObserverCallback[] = []
+      const disconnect = vi.fn()
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          constructor(callback: ResizeObserverCallback) {
+            callbacks.push(callback)
+          }
+          observe() {}
+          disconnect = disconnect
+        },
+      )
+      const deliver = (index: number, width: number) =>
+        callbacks[index]!([resizeEntry(container, width, 360)], {} as ResizeObserver)
+      host(experiment, undefined, () => container)
+      const rejected = session.run()
+      await flushPromises()
+      expect(callbacks).toHaveLength(2)
+      expect(session.state.value).toBe('loading')
+      // The DOM patch finished before the browser reported the changed size.
+      deliver(1, 900)
+      await rejected
+      expect(session.error.value).toBe('experiments.errors.resized')
+      expect(session.result.value).toBeNull()
+      expect(rect).toHaveBeenCalledTimes(1)
+
+      const retry = session.run()
+      await flushPromises()
+      deliver(0, 900)
+      deliver(1, 900)
+      const domReady = now
+      now += 20
+      deliver(3, 800)
+      await retry
+      expect(session.state.value).toBe('success')
+      expect(session.result.value?.timing.domReady).toBe(domReady)
+      expect(rect).toHaveBeenCalledTimes(2)
+      const saved = useExperimentResults().latest.value[experiment]
+      deliver(2, 900)
+      window.dispatchEvent(new Event('resize'))
+      expect(useExperimentResults().latest.value[experiment]).toBe(saved)
+      expect(session.state.value).toBe('success')
+
+      const cancelled = session.run()
+      await flushPromises()
+      session.reset()
+      await cancelled
+      deliver(5, 800)
+      expect(session.state.value).toBe('idle')
+      expect(useExperimentResults().latest.value[experiment]).toBe(saved)
+      expect(disconnect).toHaveBeenCalledTimes(6)
+    },
+  )
+
+  it('rejects a run when the fresh size sample never arrives', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe() {}
+          disconnect() {}
+        },
+      )
+      host('baseline', undefined, () => document.createElement('div'))
+      const pending = session.run()
+      await flushPromises()
+      await vi.advanceTimersByTimeAsync(1000)
+      await pending
+      expect(session.error.value).toBe('experiments.errors.sizeUnavailable')
+      expect(session.result.value).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it.each(['baseline', 'pagination', 'virtualization'] as const)(

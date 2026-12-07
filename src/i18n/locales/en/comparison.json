@@ -85,7 +85,7 @@
     "hidden": "Benchmark cancelled because the tab became hidden. Keep it foregrounded and retry.",
     "conditionsChanged": "Benchmark cancelled because viewport or table container dimensions changed. Retry with fixed dimensions.",
     "visibleRequired": "Keep this tab visible before running a benchmark.",
-    "resizeRequired": "ResizeObserver is required to monitor benchmark conditions in this browser.",
+    "resizeRequired": "Benchmark requires table size confirmation via ResizeObserver. Keep the tab visible and retry in a supported browser.",
     "containerMissing": "The measured table container is unavailable.",
     "containerEmpty": "The benchmark requires a visible, non-empty table container.",
     "experimentFailed": "An experiment failed. Check the connection and retry; no partial series was saved.",

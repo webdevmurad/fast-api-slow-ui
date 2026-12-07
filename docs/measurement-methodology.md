@@ -50,15 +50,21 @@ series is N/A. Warmups remain excluded.
 
 ## Dimensions and saved results
 
-Manual runs capture conditions before fetch. Window resize and ResizeObserver
-callbacks compare viewport and container dimensions through DOM Ready; a final
-synchronous check catches a changed final size before saving. Detected changes
-cancel the run with an explanation, clear its rows and preserve previous saved
-successes. Guard listeners disconnect at DOM Ready: subsequent changes during
-frame/observer finalization or after success cannot rewrite completed snapshots.
-If container monitoring is unsupported or fails, a manual run is rejected with
-an explanation rather than saved as an ordinary comparable measurement.
-The automated benchmark retains its stricter whole-series guards and cancellation.
+Manual runs capture dimensions before fetch. The guard listens for window resize
+and compares delivered container border-box sizes with the initial dimensions.
+At DOM Ready it requests a fresh ResizeObserver sample while keeping the guard
+active. ResizeObserver does not timestamp the underlying change, so a change
+delivered before confirmation cancels the run even if it may have occurred just
+after DOM Ready. The guard also rejects missing confirmation after a one-second
+timeout. Both cases preserve earlier saved results. After confirmation, later
+resizes do not affect that run's snapshot.
+
+The size check leaves DOM Ready, the rAF estimate and the Long Tasks interval
+at their existing boundaries. It uses sizes delivered by the browser's regular
+layout and performs no synchronous geometry read after the patch. Benchmark
+checks the same observer sizes through each run and confirms them before accepting
+the result. It also checks visibility and viewport resize across the series.
+See [AUD-05 validation](audit/aud-05-validation.md).
 
 Task 12 adds EN/RU localization with eagerly loaded dictionaries and reusable
 formatters. A shared lock blocks switching throughout active experiments and the

@@ -244,9 +244,10 @@ Before a series starts, the first mounted table records date/time, viewport,
 actual table container width/height, 5,000 records, no-store policy, 40 px rows,
 one warmup and five measured runs per strategy. Browser user agent is recorded;
 optional `VITE_APP_VERSION` supplies the application version, otherwise it is
-shown as unavailable. Container geometry is read before measurement and checked
-afterward; a [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver)
-monitors its stable viewport-sized wrapper during each run. Window resizing and
+shown as unavailable. Container geometry is read before measurement. A
+[ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver)
+monitors its wrapper during each run and supplies a fresh size before its result
+is accepted. Window resizing and
 [visibility changes](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event)
 also cancel the series. ResizeObserver support is required for Benchmark.
 Manual conditions are captured outside the measured interval as well.
@@ -388,12 +389,11 @@ collected, finite measurements throughout both compared samples. Legacy/mixed or
 unavailable measurements show N/A without altering raw values. See the
 [measurement policy](docs/measurement-methodology.md) for precise rules.
 
-Manual runs monitor viewport and table-container dimensions until DOM Ready using
-resize events, ResizeObserver, and a final size check. Unavailable/failed container
-monitoring rejects the manual run rather than publishing an unguarded result. A detected
-change cancels the request/measurement and shows a retry explanation without
-replacing a saved successful result. Resizing during later observer delivery or
-after completion does not retroactively alter the saved result.
+Manual runs monitor dimensions using resize events and ResizeObserver. At DOM Ready
+the run requests a fresh size sample without reading layout synchronously. A resize
+reported before confirmation cancels the run, including changes delivered just
+after DOM Ready. Unavailable or failed monitoring also rejects the run. A resize
+after confirmation leaves saved results intact.
 
 Long Tasks can include unrelated page/browser work and are not exclusively Vue
 work. Their full durations are not Total Blocking Time. See the official

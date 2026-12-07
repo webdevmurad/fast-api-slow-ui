@@ -59,8 +59,8 @@
   },
   "errorTitle": "Unable to load orders",
   "errors": {
-    "sizeUnavailable": "Measurement cancelled because table size monitoring is unavailable. Use a browser with ResizeObserver support and retry.",
-    "resized": "Measurement cancelled because viewport or table container dimensions changed before DOM Ready. Retry with fixed dimensions.",
+    "sizeUnavailable": "Measurement cancelled because table size could not be confirmed. Keep the tab visible and retry in a browser with ResizeObserver support.",
+    "resized": "Measurement cancelled because viewport or table container dimensions changed before size confirmation. Retry with fixed dimensions.",
     "load": "We could not load orders. Check your connection and run the experiment again."
   },
   "region": "{title} experiment",

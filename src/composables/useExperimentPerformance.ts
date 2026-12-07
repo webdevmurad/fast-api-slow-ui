@@ -1,10 +1,7 @@
 import { nextTick, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { fetchOrders } from '@/api/orders'
-import {
-  captureConditions,
-  comparableConditions,
-  useExperimentResults,
-} from './useExperimentResults'
+import { captureConditions, useExperimentResults } from './useExperimentResults'
+import { watchMeasurementSize } from './measurement-size-guard'
 import { measurementText } from '@/utils/measurement-policy'
 import { getLocale } from '@/i18n'
 import { acquireMeasurementLock } from '@/i18n/measurement-lock'
@@ -83,38 +80,29 @@ export function useExperimentPerformance(
     await nextTick()
     if (!isActive()) return
 
-    const conditions = options.benchmark ? null : captureConditions(bindings.getContainer?.())
+    const container = options.benchmark ? null : bindings.getContainer?.()
+    const conditions = options.benchmark ? null : captureConditions(container)
     const runLocale = getLocale()
-    // Guard only the measured interval, not frame estimation / observer delivery.
-    let sizeObserver: ResizeObserver | null = null
-    let guardingSize = true
-    const checkSize = () => {
-      if (!guardingSize || !isActive() || !conditions) return
-      if (!comparableConditions(conditions, captureConditions(bindings.getContainer?.()))) {
-        cancel()
-        bindings.clear()
-        error.value = measurementText.resized
-        state.value = 'error'
-      }
+    let sizeGuard: ReturnType<typeof watchMeasurementSize> | undefined
+    const rejectSize = (issue: 'changed' | 'unavailable') => {
+      if (!isActive()) return
+      cancel()
+      bindings.clear()
+      error.value = issue === 'changed' ? measurementText.resized : measurementText.sizeUnavailable
+      state.value = 'error'
     }
+    const onResize = () => rejectSize('changed')
     if (conditions) {
-      window.addEventListener('resize', checkSize)
+      window.addEventListener('resize', onResize)
       context.releaseSizeGuard = () => {
-        if (!guardingSize) return
-        guardingSize = false
-        sizeObserver?.disconnect()
-        window.removeEventListener('resize', checkSize)
+        sizeGuard?.stop()
+        window.removeEventListener('resize', onResize)
       }
-      const container = bindings.getContainer?.()
       if (container) {
         try {
-          if (typeof ResizeObserver === 'undefined') throw new Error('ResizeObserver unavailable')
-          sizeObserver = new ResizeObserver(checkSize)
-          sizeObserver.observe(container)
+          sizeGuard = watchMeasurementSize(container, conditions.container, rejectSize)
         } catch {
-          cancel()
-          error.value = measurementText.sizeUnavailable
-          state.value = 'error'
+          rejectSize('unavailable')
           return
         }
       }
@@ -142,8 +130,8 @@ export function useExperimentPerformance(
       await bindings.waitForDom?.()
       if (!isActive()) return
       const domReady = performance.now()
-      checkSize()
-      context.releaseSizeGuard()
+      const sizeConfirmed = sizeGuard?.confirm().then(context.releaseSizeGuard)
+      if (!sizeGuard) context.releaseSizeGuard()
       if (!isActive()) return
       const initialRows = bindings.renderedRows()
       marks.mark('dom-update-start', domUpdateStart)
@@ -163,6 +151,7 @@ export function useExperimentPerformance(
         domReady,
         context.controller.signal,
       )
+      if (sizeConfirmed) await sizeConfirmed
       if (!isActive()) return
       const entries =
         typeof performance.getEntriesByName === 'function'
