@@ -29,6 +29,7 @@ interface ExperimentBindings {
   waitForDom?: () => Promise<void>
   getContainer?: () => HTMLElement | null
 }
+
 export type ExperimentIssue =
   'experiments.errors.load' | 'experiments.errors.resized' | 'experiments.errors.sizeUnavailable'
 
@@ -41,6 +42,7 @@ export function useExperimentPerformance(
   const error = ref<ExperimentIssue | null>(null)
   const diagnostic = shallowRef<unknown>(null)
   const result = ref<ExperimentResult | null>(null)
+
   let active: {
     controller: AbortController
     collector: ReturnType<typeof observeLongTasks> | null
@@ -67,6 +69,7 @@ export function useExperimentPerformance(
 
   async function run() {
     if (state.value === 'loading') return
+
     reset()
     const context = {
       controller: new AbortController(),
@@ -74,6 +77,7 @@ export function useExperimentPerformance(
       releaseSizeGuard: () => {},
       releaseLocaleLock: acquireMeasurementLock(),
     }
+
     active = context
     const isActive = () => active === context && !context.controller.signal.aborted
     state.value = 'loading'
@@ -83,6 +87,7 @@ export function useExperimentPerformance(
     const container = options.benchmark ? null : bindings.getContainer?.()
     const conditions = options.benchmark ? null : captureConditions(container)
     const runLocale = getLocale()
+
     let sizeGuard: ReturnType<typeof watchMeasurementSize> | undefined
     const rejectSize = (issue: 'changed' | 'unavailable') => {
       if (!isActive()) return
@@ -92,6 +97,7 @@ export function useExperimentPerformance(
       state.value = 'error'
     }
     const onResize = () => rejectSize('changed')
+
     if (conditions) {
       window.addEventListener('resize', onResize)
       context.releaseSizeGuard = () => {
@@ -107,12 +113,14 @@ export function useExperimentPerformance(
         }
       }
     }
+
     context.collector = observeLongTasks()
     const runId = newRunId()
     const timestamp = Date.now()
     const marks = userTiming(experiment, runId)
     const experimentStart = performance.now()
     marks.mark('experiment-start', experimentStart)
+
     try {
       let fetchTiming: FetchTiming | undefined
       const orders = await fetchOrders(context.controller.signal, (timing) => {
@@ -120,15 +128,18 @@ export function useExperimentPerformance(
       })
       if (!isActive()) return
       if (!fetchTiming) throw new Error('Request timing is unavailable')
+
       const request: FetchTiming = fetchTiming
       marks.mark('fetch-start', request.fetchStart)
       marks.mark('body-ready', request.bodyReady)
       marks.mark('json-parsed', request.jsonParsed)
+
       const domUpdateStart = performance.now()
       bindings.apply(orders)
       await nextTick()
       await bindings.waitForDom?.()
       if (!isActive()) return
+
       const domReady = performance.now()
       const sizeConfirmed = sizeGuard?.confirm().then(context.releaseSizeGuard)
       if (!sizeGuard) context.releaseSizeGuard()
@@ -136,9 +147,11 @@ export function useExperimentPerformance(
       const initialRows = bindings.renderedRows()
       marks.mark('dom-update-start', domUpdateStart)
       marks.mark('dom-ready', domReady)
+
       const renderOpportunity = await estimateRenderOpportunity(context.controller.signal)
       if (!isActive()) return
       if (renderOpportunity !== null) marks.mark('estimated-render-opportunity', renderOpportunity)
+
       const timing: RunTiming = {
         ...request,
         experimentStart,
@@ -146,6 +159,7 @@ export function useExperimentPerformance(
         domReady,
         renderOpportunity,
       }
+
       const longTasks = await context.collector.finish(
         request.fetchStart,
         domReady,
@@ -153,17 +167,20 @@ export function useExperimentPerformance(
       )
       if (sizeConfirmed) await sizeConfirmed
       if (!isActive()) return
+
       const entries =
         typeof performance.getEntriesByName === 'function'
           ? (performance.getEntriesByName(request.url, 'resource') as PerformanceResourceTiming[])
           : []
       const resource = matchResourceTiming(entries, request)
+
       marks.measure('fetch-and-read', request.fetchStart, request.bodyReady)
       marks.measure('json-parsing', request.jsonParsingStart, request.jsonParsed)
       marks.measure('dom-update', domUpdateStart, domReady)
       marks.measure('time-to-dom-ready', request.fetchStart, domReady)
       if (renderOpportunity !== null)
         marks.measure('estimated-render-opportunity', request.fetchStart, renderOpportunity)
+
       result.value = buildExperimentResult(
         experiment,
         runId,
@@ -193,5 +210,6 @@ export function useExperimentPerformance(
   }
 
   onBeforeUnmount(cancel)
+
   return { state, error, diagnostic, result, run, reset }
 }

@@ -10,13 +10,12 @@ import PerformanceTimeline from '@/components/performance/PerformanceTimeline.vu
 import OrdersTable from '@/components/orders/OrdersTable.vue'
 import { useExperimentPerformance } from '@/composables/useExperimentPerformance'
 
-const { t, num } = useLabI18n()
-
 const props = withDefaults(defineProps<{ benchmark?: boolean }>(), { benchmark: false })
+
 const layout = useTemplateRef<InstanceType<typeof ExperimentLayout>>('layout')
-const getContainer = () => layout.value?.getContainer() ?? null
 const orders = ref<Order[]>([])
-const renderedRows = computed(() => orders.value.length)
+
+const { t, num } = useLabI18n()
 const { state, error, result, run, reset } = useExperimentPerformance(
   'baseline',
   {
@@ -31,6 +30,8 @@ const { state, error, result, run, reset } = useExperimentPerformance(
   },
   { benchmark: props.benchmark },
 )
+
+const renderedRows = computed(() => orders.value.length)
 const ordersStatus = computed(() => {
   if (state.value === 'loading') return t('experiments.loading')
   if (state.value === 'error') return t('experiments.failed')
@@ -42,11 +43,18 @@ const ordersStatus = computed(() => {
     )
   return t('experiments.awaiting')
 })
+
+function getContainer() {
+  return layout.value?.getContainer() ?? null
+}
+
+async function runForBenchmark() {
+  await run()
+  return result.value
+}
+
 defineExpose({
-  run: async () => {
-    await run()
-    return result.value
-  },
+  run: runForBenchmark,
   reset,
   getContainer,
 })
@@ -70,12 +78,15 @@ defineExpose({
         @reset="reset"
       />
     </template>
-    <template #metrics
-      ><MetricsOverview :result="result" :current-rendered-rows="renderedRows"
-    /></template>
+
+    <template #metrics>
+      <MetricsOverview :result="result" :current-rendered-rows="renderedRows" />
+    </template>
+
     <template #timeline><PerformanceTimeline :result="result" /></template>
-    <template #table
-      ><div class="measurement-container h-[360px] min-w-0">
+
+    <template #table>
+      <div class="measurement-container h-[360px] min-w-0">
         <OrdersTable
           v-if="orders.length > 0 || state === 'success'"
           key="results"
@@ -94,6 +105,7 @@ defineExpose({
               <p>{{ t('experiments.loading') }}</p>
             </div>
           </template>
+
           <template v-else-if="state === 'error'" #empty>
             <div role="alert" class="max-w-sm text-sm">
               <AlertCircle class="mx-auto mb-3 size-5 text-destructive" aria-hidden="true" />
@@ -104,7 +116,7 @@ defineExpose({
             </div>
           </template>
         </OrdersTable>
-      </div></template
-    >
+      </div>
+    </template>
   </ExperimentLayout>
 </template>

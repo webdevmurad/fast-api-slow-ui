@@ -16,6 +16,7 @@ import { measurementText } from '@/utils/measurement-policy'
 const { t } = useLabI18n()
 
 const article = useTemplateRef<HTMLElement>('article')
+
 const sections = [
   {
     id: 'problem',
@@ -66,6 +67,7 @@ const sections = [
     },
   },
 ]
+
 function navigateToSection(id: string) {
   if (!sections.some((section) => section.id === id)) return
   const heading = article.value?.querySelector<HTMLElement>(`#${id}-heading`)
@@ -77,31 +79,39 @@ function navigateToSection(id: string) {
 <template>
   <div class="min-w-0 space-y-8">
     <header class="rounded-xl border bg-surface p-5 sm:p-8">
-      <Badge variant="outline" class="mb-4 gap-2 text-primary"
-        ><BookOpen class="size-3.5" aria-hidden="true" />{{ t('education.badge') }}</Badge
-      >
+      <!-- prettier-ignore -->
+      <Badge variant="outline" class="mb-4 gap-2 text-primary">
+        <BookOpen class="size-3.5" aria-hidden="true" />{{ t('education.badge') }}
+      </Badge>
+
       <h2 class="text-3xl font-semibold tracking-tight">{{ t('common.navigation.education') }}</h2>
       <p class="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
         {{ t('education.intro') }}
       </p>
+      <!-- prettier-ignore -->
       <p class="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
         <Clock3 class="size-3.5" aria-hidden="true" />{{ t('education.readingTime') }}
       </p>
+
       <div class="mt-5 flex flex-wrap gap-3">
         <RouterLink
           to="/baseline"
           class="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus-ring"
-          >{{ t('education.openExperiments') }}</RouterLink
         >
+          {{ t('education.openExperiments') }}
+        </RouterLink>
         <RouterLink
           to="/comparison"
           class="rounded-lg border px-4 py-2 text-sm font-medium hover:bg-muted focus-ring"
-          >{{ t('education.openComparison') }}</RouterLink
         >
+          {{ t('education.openComparison') }}
+        </RouterLink>
       </div>
     </header>
+
     <div class="grid min-w-0 items-start gap-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10">
       <TableOfContents :sections="sections" @select="navigateToSection" />
+
       <article
         ref="article"
         :aria-label="t('education.region')"
@@ -109,7 +119,8 @@ function navigateToSection(id: string) {
       >
         <ArticleSection id="problem" number="01" :title="t('education.sections.problem')">
           <p>
-            <strong>{{ t('education.problem.claim') }}</strong> {{ t('education.problem.body') }}
+            <strong>{{ t('education.problem.claim') }}</strong>
+            {{ t('education.problem.body') }}
           </p>
           <figure
             :aria-label="t('education.problem.diagramRegion')"
@@ -127,12 +138,13 @@ function navigateToSection(id: string) {
               </li>
             </ol>
           </figure>
-          <i18n-t scope="global" keypath="education.problem.flow" tag="p"
-            ><template #fetch><code>fetch</code></template
-            ><template #body><code>response.text()</code></template
-            ><template #parse><code>JSON.parse</code></template></i18n-t
-          >
+          <i18n-t scope="global" keypath="education.problem.flow" tag="p">
+            <template #fetch><code>fetch</code></template>
+            <template #body><code>response.text()</code></template>
+            <template #parse><code>JSON.parse</code></template>
+          </i18n-t>
         </ArticleSection>
+
         <ArticleSection
           id="response-to-pixels"
           number="02"
@@ -140,59 +152,63 @@ function navigateToSection(id: string) {
         >
           <RenderingPipeline />
           <h4>{{ t('education.reactivity.heading') }}</h4>
-          <i18n-t scope="global" keypath="education.reactivity.explanation" tag="p"
-            ><template #reference
-              ><a
+          <i18n-t scope="global" keypath="education.reactivity.explanation" tag="p">
+            <template #reference>
+              <a
                 href="https://vuejs.org/guide/extras/reactivity-in-depth.html"
                 class="rounded-sm focus-ring"
-                >{{ t('education.reactivity.link') }}</a
-              ></template
-            ></i18n-t
-          >
+              >
+                {{ t('education.reactivity.link') }}
+              </a>
+            </template>
+          </i18n-t>
           <h4>{{ t('education.vdom.heading') }}</h4>
-          <i18n-t scope="global" keypath="education.vdom.body" tag="p"
-            ><template #key><code>:key="order.id"</code></template
-            ><template #reference
-              ><a
+          <i18n-t scope="global" keypath="education.vdom.body" tag="p">
+            <template #key><code>:key="order.id"</code></template>
+            <template #reference>
+              <a
                 href="https://vuejs.org/guide/extras/rendering-mechanism.html"
                 class="rounded-sm focus-ring"
-                >{{ t('education.vdom.link') }}</a
-              ></template
-            ></i18n-t
-          >
+              >
+                {{ t('education.vdom.link') }}
+              </a>
+            </template>
+          </i18n-t>
           <h4>{{ t('education.mainThread.heading') }}</h4>
-          <i18n-t scope="global" keypath="education.mainThread.body" tag="p"
-            ><template #reference
-              ><a
-                href="https://web.dev/articles/optimize-long-tasks/"
-                class="rounded-sm focus-ring"
-                >{{ t('education.mainThread.link') }}</a
-              ></template
-            ></i18n-t
-          >
+          <i18n-t scope="global" keypath="education.mainThread.body" tag="p">
+            <template #reference>
+              <a href="https://web.dev/articles/optimize-long-tasks/" class="rounded-sm focus-ring">
+                {{ t('education.mainThread.link') }}
+              </a>
+            </template>
+          </i18n-t>
         </ArticleSection>
+
         <ArticleSection id="strategies" number="03" :title="t('education.sections.strategies')">
           <StrategyComparison />
         </ArticleSection>
+
         <ArticleSection id="metrics" number="04" :title="t('education.sections.metrics')">
-          <i18n-t scope="global" keypath="education.metrics.intro" tag="p"
-            ><template #unmeasured
-              ><strong>{{ t('common.states.unmeasured') }}</strong></template
-            ><template #na
-              ><strong>{{ t('common.states.na') }}</strong></template
-            ><template #zero><strong>0</strong></template></i18n-t
-          >
+          <i18n-t scope="global" keypath="education.metrics.intro" tag="p">
+            <template #unmeasured>
+              <strong>{{ t('common.states.unmeasured') }}</strong>
+            </template>
+            <template #na>
+              <strong>{{ t('common.states.na') }}</strong>
+            </template>
+            <template #zero><strong>0</strong></template>
+          </i18n-t>
           <MetricExplanation />
           <p>{{ measurementText.guide }}</p>
           <p>{{ t('education.localeNote') }}</p>
-          <i18n-t scope="global" keypath="education.metrics.patchBoundary" tag="p"
-            ><template #reference
-              ><a href="https://vuejs.org/api/general.html#nexttick" class="rounded-sm focus-ring"
-                >nextTick</a
-              ></template
-            ></i18n-t
-          >
+          <i18n-t scope="global" keypath="education.metrics.patchBoundary" tag="p">
+            <template #reference>
+              <!-- prettier-ignore -->
+              <a href="https://vuejs.org/api/general.html#nexttick" class="rounded-sm focus-ring">nextTick</a>
+            </template>
+          </i18n-t>
         </ArticleSection>
+
         <ArticleSection id="methodology" number="05" :title="t('education.sections.methodology')">
           <p>
             {{ t('education.methodology.schedule') }}
@@ -213,47 +229,50 @@ function navigateToSection(id: string) {
           <p>
             {{ t('education.methodology.relativeLimits') }}
           </p>
-          <i18n-t scope="global" keypath="education.methodology.conditions" tag="p"
-            ><template #cache><code>cache: 'no-store'</code></template></i18n-t
-          >
+          <i18n-t scope="global" keypath="education.methodology.conditions" tag="p">
+            <template #cache><code>cache: 'no-store'</code></template>
+          </i18n-t>
         </ArticleSection>
+
         <ArticleSection id="profiling" number="06" :title="t('education.sections.profiling')">
           <CodeExample :label="t('education.profiling.serve')" code="pnpm build&#10;pnpm preview" />
           <ol class="list-decimal space-y-2 pl-5">
-            <i18n-t scope="global" keypath="education.profiling.network" tag="li"
-              ><template #network><strong>Network</strong></template
-              ><template #file><code>orders.json</code></template></i18n-t
-            >
-            <i18n-t scope="global" keypath="education.profiling.record" tag="li"
-              ><template #performance><strong>Performance</strong></template></i18n-t
-            >
-            <i18n-t scope="global" keypath="education.profiling.main" tag="li"
-              ><template #main><strong>Main</strong></template></i18n-t
-            >
-            <i18n-t scope="global" keypath="education.profiling.marks" tag="li"
-              ><template #start><code>baseline:&lt;runId&gt;:fetch-start</code></template
-              ><template #body><code>body-ready</code></template
-              ><template #ready><code>dom-ready</code></template></i18n-t
-            >
-            <i18n-t scope="global" keypath="education.profiling.tools" tag="li"
-              ><template #bottom><strong>Bottom-up</strong></template
-              ><template #tree><strong>Call Tree</strong></template
-              ><template #screenshots><strong>Screenshots</strong></template></i18n-t
-            >
-            <i18n-t scope="global" keypath="education.profiling.repeat" tag="li"
-              ><template #reference
-                ><a
+            <i18n-t scope="global" keypath="education.profiling.network" tag="li">
+              <template #network><strong>Network</strong></template>
+              <template #file><code>orders.json</code></template>
+            </i18n-t>
+            <i18n-t scope="global" keypath="education.profiling.record" tag="li">
+              <template #performance><strong>Performance</strong></template>
+            </i18n-t>
+            <i18n-t scope="global" keypath="education.profiling.main" tag="li">
+              <template #main><strong>Main</strong></template>
+            </i18n-t>
+            <i18n-t scope="global" keypath="education.profiling.marks" tag="li">
+              <template #start><code>baseline:&lt;runId&gt;:fetch-start</code></template>
+              <template #body><code>body-ready</code></template>
+              <template #ready><code>dom-ready</code></template>
+            </i18n-t>
+            <i18n-t scope="global" keypath="education.profiling.tools" tag="li">
+              <template #bottom><strong>Bottom-up</strong></template>
+              <template #tree><strong>Call Tree</strong></template>
+              <template #screenshots><strong>Screenshots</strong></template>
+            </i18n-t>
+            <i18n-t scope="global" keypath="education.profiling.repeat" tag="li">
+              <template #reference>
+                <a
                   href="https://developer.chrome.com/docs/devtools/performance/reference/"
                   class="rounded-sm focus-ring"
-                  >{{ t('education.profiling.reference') }}</a
-                ></template
-              ></i18n-t
-            >
+                >
+                  {{ t('education.profiling.reference') }}
+                </a>
+              </template>
+            </i18n-t>
           </ol>
           <p>
             {{ t('education.profiling.overhead') }}
           </p>
         </ArticleSection>
+
         <ArticleSection id="limitations" number="07" :title="t('education.sections.limitations')">
           <ul class="list-disc space-y-2 pl-5">
             <li>
@@ -273,6 +292,7 @@ function navigateToSection(id: string) {
             </li>
           </ul>
         </ArticleSection>
+
         <ArticleSection
           id="further-reading"
           number="08"
@@ -283,11 +303,12 @@ function navigateToSection(id: string) {
           </p>
           <ReferenceLinks />
           <div class="flex flex-wrap gap-4 pt-3">
-            <RouterLink to="/baseline" class="rounded-sm font-medium focus-ring">{{
-              t('education.tryExperiments')
-            }}</RouterLink><RouterLink to="/comparison" class="rounded-sm font-medium focus-ring">{{
-              t('education.compareResults')
-            }}</RouterLink>
+            <RouterLink to="/baseline" class="rounded-sm font-medium focus-ring">
+              {{ t('education.tryExperiments') }}
+            </RouterLink>
+            <RouterLink to="/comparison" class="rounded-sm font-medium focus-ring">
+              {{ t('education.compareResults') }}
+            </RouterLink>
           </div>
         </ArticleSection>
       </article>
