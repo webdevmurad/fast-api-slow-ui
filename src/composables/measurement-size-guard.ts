@@ -20,6 +20,7 @@ export function watchMeasurementSize(
 
   function stop() {
     if (stopped) return
+
     stopped = true
     monitor.disconnect()
     checkpoint?.disconnect()
@@ -29,6 +30,7 @@ export function watchMeasurementSize(
 
   function fail(issue: SizeIssue) {
     if (stopped) return
+
     stop()
     onIssue(issue)
   }
@@ -36,8 +38,10 @@ export function watchMeasurementSize(
   function observe(onMatch?: () => void) {
     const observer = new ResizeObserver((entries) => {
       if (stopped) return
+
       const entry = entries.find((item) => item.target === container)
       if (!entry) return
+
       const box = entry.borderBoxSize?.[0]
       if (!box || !Number.isFinite(box.inlineSize) || !Number.isFinite(box.blockSize)) {
         fail('unavailable')
@@ -50,23 +54,29 @@ export function watchMeasurementSize(
         onMatch?.()
       }
     })
+
     try {
       observer.observe(container, { box: 'border-box' })
     } catch (error) {
       observer.disconnect()
       throw error
     }
+
     return observer
   }
 
   const monitor = observe()
+
   return {
     stop,
+
     confirm() {
       if (stopped) return Promise.resolve()
+
       return new Promise<void>((resolve) => {
         settle = resolve
         timer = setTimeout(() => fail('unavailable'), confirmationTimeout)
+
         try {
           // A fresh observer requests an initial sample even if the size is
           // unchanged. Keep monitoring until that sample is actually delivered.

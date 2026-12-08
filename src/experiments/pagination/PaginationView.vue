@@ -11,22 +11,16 @@ import OrdersTable from '@/components/orders/OrdersTable.vue'
 import OrderPagination from '@/components/orders/OrderPagination.vue'
 import { useExperimentPerformance } from '@/composables/useExperimentPerformance'
 
-const { t, num } = useLabI18n()
-
 const PAGE_SIZE = 30
+
 const props = withDefaults(defineProps<{ benchmark?: boolean }>(), { benchmark: false })
+
 const layout = useTemplateRef<InstanceType<typeof ExperimentLayout>>('layout')
-const getContainer = () => layout.value?.getContainer() ?? null
+const table = useTemplateRef<InstanceType<typeof OrdersTable>>('table')
 const orders = ref<Order[]>([])
 const currentPage = ref(1)
-const table = useTemplateRef<InstanceType<typeof OrdersTable>>('table')
-const totalPages = computed(() => Math.ceil(orders.value.length / PAGE_SIZE))
-const startIndex = computed(() =>
-  orders.value.length === 0 ? 0 : (currentPage.value - 1) * PAGE_SIZE,
-)
-const endIndex = computed(() => Math.min(startIndex.value + PAGE_SIZE, orders.value.length))
-const visibleOrders = computed(() => orders.value.slice(startIndex.value, endIndex.value))
-const renderedRows = computed(() => visibleOrders.value.length)
+
+const { t, num } = useLabI18n()
 const { state, error, result, run, reset } = useExperimentPerformance(
   'pagination',
   {
@@ -42,19 +36,14 @@ const { state, error, result, run, reset } = useExperimentPerformance(
   },
   { benchmark: props.benchmark },
 )
-async function goToPage(page: number) {
-  if (
-    state.value !== 'success' ||
-    !Number.isInteger(page) ||
-    page < 1 ||
-    page > totalPages.value ||
-    page === currentPage.value
-  )
-    return
-  currentPage.value = page
-  await nextTick()
-  table.value?.scrollToTop()
-}
+
+const totalPages = computed(() => Math.ceil(orders.value.length / PAGE_SIZE))
+const startIndex = computed(() =>
+  orders.value.length === 0 ? 0 : (currentPage.value - 1) * PAGE_SIZE,
+)
+const endIndex = computed(() => Math.min(startIndex.value + PAGE_SIZE, orders.value.length))
+const visibleOrders = computed(() => orders.value.slice(startIndex.value, endIndex.value))
+const renderedRows = computed(() => visibleOrders.value.length)
 const ordersStatus = computed(() => {
   if (state.value === 'loading') return t('experiments.loading')
   if (state.value === 'error') return t('experiments.failed')
@@ -66,11 +55,33 @@ const ordersStatus = computed(() => {
     )
   return t('experiments.awaiting')
 })
+
+function getContainer() {
+  return layout.value?.getContainer() ?? null
+}
+
+async function goToPage(page: number) {
+  if (
+    state.value !== 'success' ||
+    !Number.isInteger(page) ||
+    page < 1 ||
+    page > totalPages.value ||
+    page === currentPage.value
+  )
+    return
+
+  currentPage.value = page
+  await nextTick()
+  table.value?.scrollToTop()
+}
+
+async function runForBenchmark() {
+  await run()
+  return result.value
+}
+
 defineExpose({
-  run: async () => {
-    await run()
-    return result.value
-  },
+  run: runForBenchmark,
   reset,
   getContainer,
 })
@@ -94,12 +105,15 @@ defineExpose({
         @reset="reset"
       />
     </template>
-    <template #metrics
-      ><MetricsOverview :result="result" :current-rendered-rows="renderedRows"
-    /></template>
+
+    <template #metrics>
+      <MetricsOverview :result="result" :current-rendered-rows="renderedRows" />
+    </template>
+
     <template #timeline><PerformanceTimeline :result="result" /></template>
-    <template #table
-      ><div class="measurement-container h-[360px] min-w-0">
+
+    <template #table>
+      <div class="measurement-container h-[360px] min-w-0">
         <OrdersTable
           v-if="orders.length > 0 || state === 'success'"
           key="results"
@@ -126,6 +140,7 @@ defineExpose({
               <p>{{ t('experiments.loading') }}</p>
             </div>
           </template>
+
           <template v-else-if="state === 'error'" #empty>
             <div role="alert" class="max-w-sm text-sm">
               <AlertCircle class="mx-auto mb-3 size-5 text-destructive" aria-hidden="true" />

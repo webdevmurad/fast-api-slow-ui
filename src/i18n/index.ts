@@ -6,6 +6,7 @@ import { measurementBusy } from './measurement-lock'
 import { formatNumber, formatters, type NumberStyle } from './format'
 
 export const localeStorageKey = 'fast-api-slow-ui:locale'
+
 export function readSavedLocale(): SupportedLocale {
   try {
     const saved = globalThis.localStorage?.getItem(localeStorageKey)
@@ -14,6 +15,7 @@ export function readSavedLocale(): SupportedLocale {
     return 'en'
   }
 }
+
 // Russian: zero, singular, paucal, plural (including 11–14).
 export function russianPlural(choice: number) {
   const count = Math.abs(choice)
@@ -22,6 +24,7 @@ export function russianPlural(choice: number) {
   if (count % 10 >= 2 && count % 10 <= 4 && !(count % 100 >= 12 && count % 100 <= 14)) return 2
   return 3
 }
+
 export const i18n = createI18n<[typeof en], SupportedLocale, false>({
   legacy: false,
   locale: readSavedLocale(),
@@ -29,20 +32,26 @@ export const i18n = createI18n<[typeof en], SupportedLocale, false>({
   messages: { en, ru },
   pluralRules: { ru: russianPlural },
 })
+
 export function getLocale(): SupportedLocale {
   return i18n.global.locale.value
 }
+
 export function setLocale(locale: SupportedLocale): boolean {
   if (!isSupportedLocale(locale) || measurementBusy.value) return false
+
   i18n.global.locale.value = locale
   if (globalThis.document) document.documentElement.lang = locale
+
   try {
     globalThis.localStorage?.setItem(localeStorageKey, locale)
   } catch {
     /* Preference remains usable in memory. */
   }
+
   return true
 }
+
 export function initializeLocale() {
   // Compile eager message resources outside every measured interval.
   function prepare(value: object, prefix = '') {
@@ -54,11 +63,14 @@ export function initializeLocale() {
       } else prepare(entry, path)
     }
   }
+
   prepare(en)
   if (globalThis.document) document.documentElement.lang = getLocale()
 }
+
 export function useLabI18n() {
   const composer = useI18n({ useScope: 'global' })
+
   return {
     ...composer,
     num: (value: number, style: NumberStyle = 'integer') => formatNumber(value, getLocale(), style),
@@ -67,10 +79,12 @@ export function useLabI18n() {
       value ? composer.t(`common.units.${value}`, {}, { plural: count }) : '',
   }
 }
+
 export const translate = (key: string, values: Record<string, unknown> = {}) =>
   i18n.global.t(key, values)
 
 type MessageSchema = typeof en
+
 declare module 'vue-i18n' {
   export interface DefineLocaleMessage {
     common: MessageSchema['common']

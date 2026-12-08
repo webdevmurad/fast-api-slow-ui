@@ -10,6 +10,7 @@ export function useVirtualScroll(
 ) {
   const scrollTop = ref(0)
   const viewportHeight = ref(0)
+
   const range = computed(() =>
     calculateVirtualRange({
       totalItems: totalItems.value,
@@ -23,7 +24,9 @@ export function useVirtualScroll(
   function syncScroll() {
     const element = viewport.value
     if (!element) return
+
     scrollTop.value = element.scrollTop
+
     // Clamp elastic overscroll and positions left behind by a resize/data shrink.
     const clamped = range.value.scrollTop
     if (element.scrollTop !== clamped) element.scrollTop = clamped
@@ -34,17 +37,21 @@ export function useVirtualScroll(
     [viewport, header],
     ([element, heading], _, onCleanup) => {
       if (!element || !heading) return
+
       function measure() {
         // Sticky header covers the top of the scrollport; only the rest shows rows.
         // clientHeight also excludes a horizontal scrollbar when one is present.
         viewportHeight.value = Math.max(0, element!.clientHeight - heading!.offsetHeight)
         syncScroll()
       }
+
       measure()
       element.addEventListener('scroll', syncScroll, { passive: true })
+
       const observer = new ResizeObserver(measure)
       observer.observe(element)
       observer.observe(heading)
+
       onCleanup(() => {
         observer.disconnect()
         element.removeEventListener('scroll', syncScroll)

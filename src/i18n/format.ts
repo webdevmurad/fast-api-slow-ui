@@ -8,7 +8,9 @@ const options = {
   percent: { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 },
   currency: { style: 'currency', currency: 'USD' },
 } satisfies Record<string, Intl.NumberFormatOptions>
+
 export type NumberStyle = keyof typeof options
+
 export const formatters = Object.fromEntries(
   Object.entries(localeTags).map(([locale, tag]) => [
     locale,
@@ -23,6 +25,7 @@ export const formatters = Object.fromEntries(
   SupportedLocale,
   { numbers: Record<NumberStyle, Intl.NumberFormat>; date: Intl.DateTimeFormat }
 >
+
 export const formatNumber = (
   value: number,
   locale: SupportedLocale,
