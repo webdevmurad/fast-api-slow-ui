@@ -1,0 +1,816 @@
+{
+  "schemaVersion": 1,
+  "revision": "336fb1b7776aa427c1b5be45e63ee85bfbd4e0df",
+  "branch": "dev",
+  "aud05Commit": "3a7eb8a02a0462fd6b8d3a4d26505b02af9fc3c3",
+  "environment": {
+    "hostOs": "Windows 11 Home Single Language",
+    "hostOsBuild": "10.0.26300",
+    "hostCpu": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "hostCpuCores": 6,
+    "hostLogicalProcessors": 12,
+    "hostPhysicalMemoryBytes": 7896625152,
+    "hostVisibleMemoryKiB": 7711548,
+    "hostFreeMemoryKiBAtPreparation": 898740,
+    "hostHypervisorPresent": true,
+    "browserVirtualizationAndResourceQuotas": null,
+    "nodeVersion": "22.22.3",
+    "pnpmVersion": "9.7.1",
+    "browser": "ChatGPT in-app Chromium",
+    "browserVersionFromUserAgent": "158.0.0.0",
+    "browserLaunchMode": null,
+    "browserTabVisibilityObserved": "visible",
+    "viewportCssPx": {
+      "width": 1440,
+      "height": 1000
+    },
+    "containerCssPxDisplayed": {
+      "width": 870.67,
+      "height": 360
+    },
+    "devicePixelRatioObserved": 1.0000000298023224,
+    "visualViewportScaleObserved": 1,
+    "browserZoomPercentVerified": null,
+    "cpuThrottlingConfiguredByExperimenter": false,
+    "networkThrottlingConfiguredByExperimenter": false,
+    "underlyingThrottlingVerified": false,
+    "locale": "en",
+    "url": "http://127.0.0.1:4179/fast-api-slow-ui/#/comparison"
+  },
+  "methodology": {
+    "source": "Production Comparison UI. Values are displayed aggregates, rounded by the application.",
+    "independentDocumentReloadBetweenSeries": true,
+    "warmupRunsPerStrategy": 1,
+    "measuredRunsPerStrategy": 5,
+    "warmupRunsPerSeries": 3,
+    "measuredRunsPerSeries": 15,
+    "completedRunsPerSeries": 18,
+    "strategyOrderByMeasuredRound": [
+      ["baseline", "pagination", "virtualization"],
+      ["pagination", "virtualization", "baseline"],
+      ["virtualization", "baseline", "pagination"],
+      ["baseline", "pagination", "virtualization"],
+      ["pagination", "virtualization", "baseline"]
+    ],
+    "warmupOrder": ["baseline", "pagination", "virtualization"],
+    "cache": "no-store",
+    "datasetRecords": 5000,
+    "rowHeightCssPx": 40,
+    "longTasksInterval": "[fetchStart, domReady)",
+    "missingValueRepresentation": "null (N/A in the report)",
+    "rawPerRunDataExported": false,
+    "metricUnits": {
+      "receivedRecords": "records",
+      "networkDuration": "ms",
+      "fetchAndReadDuration": "ms",
+      "jsonParsingDuration": "ms",
+      "domUpdateDuration": "ms",
+      "timeToDomReady": "ms",
+      "estimatedRenderOpportunity": "ms",
+      "renderedRows": "rows",
+      "longTaskCount": "tasks",
+      "totalLongTaskDuration": "ms",
+      "longestTaskDuration": "ms"
+    }
+  },
+  "series": [
+    {
+      "number": 1,
+      "recordedAt": "2026-12-07T22:38:51+03:00",
+      "completedRuns": 18,
+      "relativeRafComparisonAvailable": false,
+      "rawRuns": null,
+      "strategies": {
+        "baseline": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 28.4,
+            "min": 25.3,
+            "max": 31.9,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 33,
+            "min": 27.1,
+            "max": 33.9,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 3.8,
+            "min": 2.7,
+            "max": 4.2,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 336.9,
+            "min": 265.9,
+            "max": 370.2,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 375.2,
+            "min": 295.8,
+            "max": 407.6,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 341,
+            "min": 269,
+            "max": 374,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 341,
+            "min": 269,
+            "max": 374,
+            "available": 5,
+            "total": 5
+          }
+        },
+        "pagination": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 30.7,
+            "min": 27.4,
+            "max": 46.8,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 33.8,
+            "min": 29.2,
+            "max": 50.7,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 3.1,
+            "min": 2.9,
+            "max": 3.9,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 2.9,
+            "min": 2.7,
+            "max": 3.9,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 40.6,
+            "min": 35.3,
+            "max": 56.6,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": 59.3,
+            "min": 55.7,
+            "max": 83.6,
+            "available": 5,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 30,
+            "min": 30,
+            "max": 30,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          }
+        },
+        "virtualization": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 34,
+            "min": 26.3,
+            "max": 46.6,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 36.1,
+            "min": 28,
+            "max": 48.5,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 3.4,
+            "min": 3.1,
+            "max": 4.2,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 5.6,
+            "min": 4.3,
+            "max": 56.3,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 51.7,
+            "min": 35.6,
+            "max": 91,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": 63.8,
+            "min": 47.6,
+            "max": 113.9,
+            "available": 5,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 13,
+            "min": 13,
+            "max": 13,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 0,
+            "min": 0,
+            "max": 1,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 60,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 60,
+            "available": 5,
+            "total": 5
+          }
+        }
+      }
+    },
+    {
+      "number": 2,
+      "recordedAt": "2026-12-07T22:39:22+03:00",
+      "completedRuns": 18,
+      "relativeRafComparisonAvailable": false,
+      "rawRuns": null,
+      "strategies": {
+        "baseline": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 28.3,
+            "min": 27.2,
+            "max": 36.3,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 30.2,
+            "min": 29.1,
+            "max": 43.2,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 3.2,
+            "min": 3.1,
+            "max": 7,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 356.2,
+            "min": 319.9,
+            "max": 428.3,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 388.6,
+            "min": 352.6,
+            "max": 468.6,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 359,
+            "min": 323,
+            "max": 433,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 359,
+            "min": 323,
+            "max": 433,
+            "available": 5,
+            "total": 5
+          }
+        },
+        "pagination": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 38,
+            "min": 29.2,
+            "max": 49,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 45.8,
+            "min": 34.3,
+            "max": 91.3,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 4.2,
+            "min": 3.6,
+            "max": 4.4,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 4.7,
+            "min": 3.1,
+            "max": 6.1,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 54.3,
+            "min": 41.1,
+            "max": 101.9,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": 78.3,
+            "min": 75.6,
+            "max": 131.5,
+            "available": 5,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 30,
+            "min": 30,
+            "max": 30,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          }
+        },
+        "virtualization": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 40.8,
+            "min": 32.1,
+            "max": 78.9,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 44.4,
+            "min": 36,
+            "max": 82.2,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 4.5,
+            "min": 3.3,
+            "max": 7.3,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 8.6,
+            "min": 4.9,
+            "max": 13.1,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 62.3,
+            "min": 46.8,
+            "max": 90.6,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": 111.1,
+            "min": 73.6,
+            "max": 175.3,
+            "available": 5,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 13,
+            "min": 13,
+            "max": 13,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          }
+        }
+      }
+    },
+    {
+      "number": 3,
+      "recordedAt": "2026-12-07T22:39:50+03:00",
+      "completedRuns": 18,
+      "relativeRafComparisonAvailable": false,
+      "rawRuns": null,
+      "strategies": {
+        "baseline": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 28.8,
+            "min": 24.6,
+            "max": 37.4,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 31.2,
+            "min": 26.7,
+            "max": 40.5,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 3.3,
+            "min": 2.7,
+            "max": 12.3,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 379.8,
+            "min": 355.5,
+            "max": 409.6,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 411.9,
+            "min": 396.1,
+            "max": 445.9,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 384,
+            "min": 359,
+            "max": 413,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 384,
+            "min": 359,
+            "max": 413,
+            "available": 5,
+            "total": 5
+          }
+        },
+        "pagination": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 26,
+            "min": 25.2,
+            "max": 28.3,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 28.8,
+            "min": 27.1,
+            "max": 30.7,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 3,
+            "min": 2.8,
+            "max": 5,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 3,
+            "min": 2.7,
+            "max": 3.1,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 34.8,
+            "min": 33.1,
+            "max": 37,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 30,
+            "min": 30,
+            "max": 30,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          }
+        },
+        "virtualization": {
+          "receivedRecords": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "available": 5,
+            "total": 5
+          },
+          "networkDuration": {
+            "median": 27.8,
+            "min": 24.9,
+            "max": 80.9,
+            "available": 5,
+            "total": 5
+          },
+          "fetchAndReadDuration": {
+            "median": 29.8,
+            "min": 26.9,
+            "max": 84.2,
+            "available": 5,
+            "total": 5
+          },
+          "jsonParsingDuration": {
+            "median": 3.2,
+            "min": 2.8,
+            "max": 3.4,
+            "available": 5,
+            "total": 5
+          },
+          "domUpdateDuration": {
+            "median": 6.1,
+            "min": 4.7,
+            "max": 16.4,
+            "available": 5,
+            "total": 5
+          },
+          "timeToDomReady": {
+            "median": 38.9,
+            "min": 35,
+            "max": 103.6,
+            "available": 5,
+            "total": 5
+          },
+          "estimatedRenderOpportunity": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0,
+            "total": 5
+          },
+          "renderedRows": {
+            "median": 13,
+            "min": 13,
+            "max": 13,
+            "available": 5,
+            "total": 5
+          },
+          "longTaskCount": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "totalLongTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          },
+          "longestTaskDuration": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5,
+            "total": 5
+          }
+        }
+      }
+    }
+  ]
+}

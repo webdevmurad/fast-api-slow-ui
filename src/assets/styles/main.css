@@ -18,6 +18,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -45,6 +46,7 @@
   --popover: var(--surface);
   --popover-foreground: var(--foreground);
   --primary: #2563eb;
+  --primary-hover: #1d4ed8;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
   --secondary-foreground: var(--foreground);
@@ -57,6 +59,12 @@
   --input: var(--border);
   --ring: var(--primary);
   --radius: 10px;
+  --status-completed-background: #ecfdf5;
+  --status-completed-foreground: #047857;
+  --status-pending-background: #fffbeb;
+  --status-pending-foreground: #92400e;
+  --status-cancelled-background: #fef2f2;
+  --status-cancelled-foreground: #b91c1c;
 }
 
 @layer base {
@@ -68,5 +76,11 @@
     @apply bg-background font-sans text-foreground antialiased;
     margin: 0;
     min-width: 320px;
+  }
+}
+
+@layer components {
+  .focus-ring {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
   }
 }

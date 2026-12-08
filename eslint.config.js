@@ -11,6 +11,8 @@ export default ts.config(
   {
     files: ['**/*.vue'],
     languageOptions: { parserOptions: { parser: ts.parser } },
+    // TypeScript checks identifiers, including DOM types in Vue script setup.
+    rules: { 'no-undef': 'off' },
   },
   {
     files: ['src/components/ui/**/*.vue'],

@@ -1,0 +1,2 @@
+# Keep source formatting and dataset bytes stable on Windows and Unix.
+* text=auto eol=lf

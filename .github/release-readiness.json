@@ -1,0 +1,6 @@
+{
+  "ready": false,
+  "blockingFindings": [],
+  "audit": "docs/audit/final-release-audit.md",
+  "note": "The final audit, findings validation, and performance research are documented. Publication remains disabled pending owner approval of v1.0.0. See docs/release/v1.0.0-release-report.md."
+}

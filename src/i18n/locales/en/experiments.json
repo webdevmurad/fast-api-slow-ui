@@ -1,0 +1,70 @@
+{
+  "names": {
+    "baseline": "Baseline",
+    "pagination": "Pagination",
+    "virtualization": "Virtualization"
+  },
+  "controls": "Experiment controls",
+  "running": "Running…",
+  "run": "Run experiment",
+  "reset": "Reset",
+  "futureControls": "Experiment controls will be enabled in a future update.",
+  "awaiting": "Awaiting experiment",
+  "descriptions": {
+    "baseline": "Full DOM rendering.",
+    "pagination": "Client-side pagination.",
+    "virtualization": "Virtual scrolling."
+  },
+  "selected": "Selected",
+  "pagination": {
+    "region": "Order pagination",
+    "first": "First page",
+    "previous": "Previous page",
+    "next": "Next page",
+    "last": "Last page",
+    "range": "Showing {start}–{end} of {total} orders",
+    "position": "Page {page} of {total}",
+    "go": "Go to page {page}"
+  },
+  "table": {
+    "title": "Orders",
+    "region": "Orders table, scroll to view more rows or columns",
+    "customer": "Customer",
+    "product": "Product",
+    "amount": "Amount",
+    "status": "Status"
+  },
+  "status": {
+    "completed": "Completed",
+    "pending": "Pending",
+    "cancelled": "Cancelled"
+  },
+  "empty": {
+    "title": "No data loaded.",
+    "hint": "Run the experiment to display orders.",
+    "noOrders": "No orders available.",
+    "dataset": "The dataset contains no orders."
+  },
+  "loading": "Loading orders…",
+  "failed": "Load failed",
+  "intro": {
+    "baseline": "Render all 5,000 orders with a standard Vue v-for loop. The starting point for exploring the cost of a full DOM update.",
+    "pagination": "Display the shared dataset in pages of 30 orders. Explore how limiting the number of rendered rows affects the interface.",
+    "virtualization": "Render a visible window of fixed-height rows from the shared dataset. Explore virtual scrolling without a third-party library."
+  },
+  "notice": {
+    "baseline": "Each run recreates all rows in the table.",
+    "pagination": "One request loads all orders. Page changes stay on the client.",
+    "virtualization": "Fixed 40 px rows. Five extra rows on each side of the visible window."
+  },
+  "errorTitle": "Unable to load orders",
+  "errors": {
+    "sizeUnavailable": "Measurement cancelled because table size could not be confirmed. Keep the tab visible and retry in a browser with ResizeObserver support.",
+    "resized": "Measurement cancelled because viewport or table container dimensions changed before size confirmation. Retry with fixed dimensions.",
+    "load": "We could not load orders. Check your connection and run the experiment again."
+  },
+  "region": "{title} experiment",
+  "number": "Experiment {number}",
+  "sharedDataset": "Shared dataset · {count} orders",
+  "loaded": "{count} orders loaded | {count} order loaded | {count} orders loaded"
+}

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import App from '@/App.vue'
 import router from '@/router'
@@ -7,10 +7,13 @@ let wrapper: VueWrapper | undefined
 
 afterEach(() => {
   wrapper?.unmount()
+  vi.unstubAllGlobals()
 })
 
 describe('application shell and hash routes', () => {
   it('redirects the root and renders each experiment through navigation links', async () => {
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
     await router.push('/')
     await router.isReady()
     wrapper = mount(App, { global: { plugins: [router] } })
@@ -19,7 +22,7 @@ describe('application shell and hash routes', () => {
     expect(router.currentRoute.value.path).toBe('/baseline')
     expect(window.location.hash).toBe('#/baseline')
     expect(router.options.history.base).toBe(`${import.meta.env.BASE_URL}#`)
-    expect(wrapper.find('h1').text()).toBe('Fast API, Slow UI')
+    expect(wrapper.find('h1').text()).toBe('Same data. Different rendering.')
     expect(wrapper.find('svg').exists()).toBe(true)
 
     for (const [path, title] of [
@@ -27,15 +30,52 @@ describe('application shell and hash routes', () => {
       ['/pagination', 'Pagination'],
       ['/virtualization', 'Virtualization'],
     ] as const) {
-      const link = wrapper.get(`nav a[href$="#${path}"]`)
+      const link = wrapper.get(`nav[aria-label="Experiments"] a[href$="#${path}"]`)
       expect(link.attributes('href')).toBe(`#${path}`)
       await link.trigger('click')
       await flushPromises()
       expect(router.currentRoute.value.path).toBe(path)
       expect(window.location.hash).toBe(`#${path}`)
       expect(wrapper.get('main h2').text()).toBe(title)
-      expect(wrapper.get('main').text()).toContain('This experiment is not implemented yet.')
       expect(link.attributes('aria-current')).toBe('page')
+      expect(link.text()).toContain('Selected')
+      expect(wrapper.findAll('nav[aria-label="Experiments"] a[aria-current="page"]')).toHaveLength(
+        1,
+      )
+      expect(wrapper.get('main').text()).toContain('No data loaded.')
+      expect(wrapper.findAll('tbody tr')).toHaveLength(0)
+      expect(
+        wrapper.findAll('section[aria-label="Performance metrics"] h3').map((card) => card.text()),
+      ).toEqual([
+        'Network',
+        'JSON parsing',
+        'DOM update',
+        'Time to DOM Ready',
+        'Rendered rows',
+        'Long Tasks',
+      ])
+      expect(
+        wrapper
+          .findAll('section[aria-label="Performance metrics"] p')
+          .filter((p) => p.text() === 'Not measured'),
+      ).toHaveLength(6)
+      for (const control of wrapper.findAll('[aria-label="Experiment controls"] button')) {
+        expect(control.attributes('disabled')).toBeUndefined()
+      }
     }
+    expect(
+      wrapper.get('a[aria-label^="View Fast API, Slow UI on GitHub"]').attributes('href'),
+    ).toBe('https://github.com/webdevmurad/fast-api-slow-ui')
+    expect(wrapper.findAll('thead th').map((header) => header.text())).toEqual([
+      'ID',
+      'Customer',
+      'Product',
+      'Amount',
+      'Status',
+    ])
+    expect(wrapper.get('ol[aria-label="Measurement stages"]').text()).not.toMatch(
+      /Style|Layout|Paint/,
+    )
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 })

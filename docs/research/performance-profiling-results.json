@@ -1,0 +1,3770 @@
+{
+  "revision": "336fb1b7776aa427c1b5be45e63ee85bfbd4e0df",
+  "browser": "Chrome/158.0.8127.90",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "runs": [
+    {
+      "round": 1,
+      "strategy": "baseline",
+      "runId": "mxdoogmp-1",
+      "trace": "docs/research/traces/01-baseline-mxdoogmp-1.json.gz",
+      "eventCount": 52110,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "47.20 ms",
+        "fetchAndReadDuration": "857.20 ms",
+        "jsonParsingDuration": "4.00 ms",
+        "domUpdateDuration": "229.30 ms",
+        "timeToDomReady": "1,091.10 ms",
+        "estimatedRenderOpportunity": "N/A",
+        "renderedRows": "5,000 rows",
+        "longTaskCount": "1 task",
+        "totalLongTaskDuration": "235.00 ms",
+        "longestTaskDuration": "235.00 ms"
+      },
+      "timeOrigin": 1796672938292.8,
+      "capturedAt": "2026-12-07T19:49:05.687Z",
+      "marks": [
+        {
+          "name": "baseline:mxdoogmp-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 1276.7999999998137,
+          "duration": 0,
+          "navigationId": 4157
+        },
+        {
+          "name": "baseline:mxdoogmp-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 1277.2999999998137,
+          "duration": 0,
+          "navigationId": 4157
+        },
+        {
+          "name": "baseline:mxdoogmp-1:body-ready",
+          "entryType": "mark",
+          "startTime": 2134.5,
+          "duration": 0,
+          "navigationId": 4157
+        },
+        {
+          "name": "baseline:mxdoogmp-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 2138.5,
+          "duration": 0,
+          "navigationId": 4157
+        },
+        {
+          "name": "baseline:mxdoogmp-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 2139.0999999996275,
+          "duration": 0,
+          "navigationId": 4157
+        },
+        {
+          "name": "baseline:mxdoogmp-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 2368.399999999441,
+          "duration": 0,
+          "navigationId": 4157
+        }
+      ],
+      "measures": [
+        {
+          "name": "baseline:mxdoogmp-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 1277.2999999998137,
+          "duration": 857.2000000001863,
+          "navigationId": 4157
+        },
+        {
+          "name": "baseline:mxdoogmp-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 1277.2999999998137,
+          "duration": 1091.0999999996275,
+          "navigationId": 4157
+        },
+        {
+          "name": "baseline:mxdoogmp-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 2134.5,
+          "duration": 4,
+          "navigationId": 4157
+        },
+        {
+          "name": "baseline:mxdoogmp-1:dom-update",
+          "entryType": "measure",
+          "startTime": 2139.0999999996275,
+          "duration": 229.29999999981374,
+          "navigationId": 4157
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 1278.199999999255,
+          "duration": 47.200000000186265,
+          "navigationId": 4157,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 1278.199999999255,
+          "domainLookupStart": 1278.199999999255,
+          "domainLookupEnd": 1278.199999999255,
+          "connectStart": 1278.199999999255,
+          "secureConnectionStart": 0,
+          "connectEnd": 1278.199999999255,
+          "requestStart": 1279.2999999998137,
+          "responseStart": 1303.5,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 1303.5,
+          "responseEnd": 1325.3999999994412,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1147.8999999994412,
+          "duration": 132,
+          "navigationId": 4157,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 2134.2999999998137,
+          "duration": 235,
+          "navigationId": 4157,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 2369.5999999996275,
+          "duration": 2606,
+          "navigationId": 4157,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 4981.399999999441,
+          "duration": 57,
+          "navigationId": 4157,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 5039.699999999255,
+          "duration": 399,
+          "navigationId": 4157,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 5000,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdoogmp-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 47.2,
+          "browser": 47.2,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 857.2,
+          "browser": 857.2,
+          "userTimingMeasure": 857.2,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 4,
+          "browser": null,
+          "userTimingMeasure": 4,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 229.3,
+          "browser": 229.3,
+          "userTimingMeasure": 229.3,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 1091.1,
+          "browser": 1091.1,
+          "userTimingMeasure": 1091.1,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": null,
+          "browser": null,
+          "userTimingMeasure": null,
+          "difference": null,
+          "differenceAgainstUserTiming": null
+        },
+        "renderedRows": {
+          "app": 5000,
+          "browser": 5000,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 1,
+          "browser": 1,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 235,
+          "browser": 235,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 235,
+          "browser": 235,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 1035835,
+        "sha256": "dabaefe0f2acd01bc2f7700bb73a5fd987959424cd5a70b802235df203de4b15",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": 0,
+          "body-ready": 0.001,
+          "json-parsed": 0.001,
+          "dom-update-start": 0,
+          "dom-ready": 0,
+          "estimated-render-opportunity": null
+        },
+        "resourceEndToBodyReadyMs": 809.1,
+        "networkTrace": {
+          "requestId": "4756.14",
+          "resourceSendAfterFetchMs": 0.694,
+          "finishDispatchAfterResourceEndMs": 808.801,
+          "finishTimestampDifferenceFromResourceEndMs": 0.054
+        },
+        "beforeDomReady": {
+          "microtasks": 235.097,
+          "functionCall": 1.053,
+          "style": 1.453,
+          "layout": null,
+          "paint": 2.517,
+          "prePaint": 2.011,
+          "mainFrameCommit": 0.599,
+          "gc": 15.003
+        },
+        "duringDomUpdate": {
+          "microtasks": 229.3,
+          "functionCall": null,
+          "style": null,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": 15.003
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 1.192,
+          "functionCall": 0.283,
+          "style": 98.141,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 1.246,
+          "durationMs": 2606.743,
+          "activities": {
+            "microtasks": 1.267,
+            "functionCall": 7.667,
+            "style": 300.928,
+            "layout": 2001.352,
+            "paint": 20.186,
+            "prePaint": 247.452,
+            "mainFrameCommit": 0.021,
+            "gc": 18.499
+          }
+        },
+        "layoutStacks": [],
+        "compositorEventsInFirstMainFrame": [
+          "EndActivateToSubmitCompositorFrame",
+          "SubmitCompositorFrameToPresentationCompositorFrame"
+        ],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 1.154,
+            "firedAfterDomMs": 1.47,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 1.717,
+            "firedAfterDomMs": 2625.222,
+            "cancelled": false
+          }
+        ],
+        "eligibleLongTasks": [
+          {
+            "entryStartMs": 2134.3,
+            "entryDurationMs": 235,
+            "nearestTraceTaskStartDeltaMs": 0.021,
+            "traceTaskDurationMs": 235.307,
+            "activities": {
+              "microtasks": 235.123,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": 15.003
+            }
+          }
+        ],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -1220.5,
+            "durationMs": 132
+          },
+          {
+            "startRelativeToDomReadyMs": 1.2,
+            "durationMs": 2606
+          },
+          {
+            "startRelativeToDomReadyMs": 2613,
+            "durationMs": 57
+          },
+          {
+            "startRelativeToDomReadyMs": 2671.3,
+            "durationMs": 399
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 838.393,
+            "threadDurationMs": 28.632,
+            "startRelativeToResourceEndMs": -33.352,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 235.307,
+            "threadDurationMs": 211.111,
+            "startRelativeToResourceEndMs": 808.921,
+            "activities": {
+              "microtasks": 235.123,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": 15.003
+            }
+          },
+          {
+            "durationMs": 1.94,
+            "threadDurationMs": 1.789,
+            "startRelativeToResourceEndMs": 806.926,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 107,
+          ".pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": 51,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 50,
+          "createElement": 35,
+          "setAttribute": 34,
+          "src/components/orders/OrdersTable.vue": 33,
+          "insertBefore": 31,
+          "(garbage collector)": 26,
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 3,
+          ".pnpm/@vue+shared@3.5.47/node_modules/@vue/shared/dist/shared.esm-bundler.js": 3,
+          "": 2,
+          "removeChild": 2
+        }
+      }
+    },
+    {
+      "round": 1,
+      "strategy": "pagination",
+      "runId": "mxdoomks-1",
+      "trace": "docs/research/traces/01-pagination-mxdoomks-1.json.gz",
+      "eventCount": 29813,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "43.00 ms",
+        "fetchAndReadDuration": "46.60 ms",
+        "jsonParsingDuration": "5.00 ms",
+        "domUpdateDuration": "11.80 ms",
+        "timeToDomReady": "63.90 ms",
+        "estimatedRenderOpportunity": "112.10 ms",
+        "renderedRows": "30 rows",
+        "longTaskCount": "0 tasks",
+        "totalLongTaskDuration": "0.00 ms",
+        "longestTaskDuration": "0.00 ms"
+      },
+      "timeOrigin": 1796672946542.3,
+      "capturedAt": "2026-12-07T19:49:08.838Z",
+      "marks": [
+        {
+          "name": "pagination:mxdoomks-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 734.2999999998137,
+          "duration": 0,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 734.4000000003725,
+          "duration": 0,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:body-ready",
+          "entryType": "mark",
+          "startTime": 781,
+          "duration": 0,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 786,
+          "duration": 0,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 786.5,
+          "duration": 0,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 798.2999999998137,
+          "duration": 0,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:estimated-render-opportunity",
+          "entryType": "mark",
+          "startTime": 846.5,
+          "duration": 0,
+          "navigationId": 2880
+        }
+      ],
+      "measures": [
+        {
+          "name": "pagination:mxdoomks-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 734.4000000003725,
+          "duration": 46.59999999962747,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 734.4000000003725,
+          "duration": 63.89999999944121,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:estimated-render-opportunity",
+          "entryType": "measure",
+          "startTime": 734.4000000003725,
+          "duration": 112.09999999962747,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 781,
+          "duration": 5,
+          "navigationId": 2880
+        },
+        {
+          "name": "pagination:mxdoomks-1:dom-update",
+          "entryType": "measure",
+          "startTime": 786.5,
+          "duration": 11.799999999813735,
+          "navigationId": 2880
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 734.9000000003725,
+          "duration": 43,
+          "navigationId": 2880,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 734.9000000003725,
+          "domainLookupStart": 734.9000000003725,
+          "domainLookupEnd": 734.9000000003725,
+          "connectStart": 734.9000000003725,
+          "secureConnectionStart": 0,
+          "connectEnd": 734.9000000003725,
+          "requestStart": 735.9000000003725,
+          "responseStart": 747,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 747,
+          "responseEnd": 777.9000000003725,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 607.7999999998137,
+          "duration": 129,
+          "navigationId": 2880,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 30,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdoomks-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 43,
+          "browser": 43,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 46.6,
+          "browser": 46.6,
+          "userTimingMeasure": 46.6,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 5,
+          "browser": null,
+          "userTimingMeasure": 5,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 11.8,
+          "browser": 11.8,
+          "userTimingMeasure": 11.8,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 63.9,
+          "browser": 63.9,
+          "userTimingMeasure": 63.9,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": 112.1,
+          "browser": 112.1,
+          "userTimingMeasure": 112.1,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "renderedRows": {
+          "app": 30,
+          "browser": 30,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 701112,
+        "sha256": "db785570340a892d8a435f17b643f3e2933c5858e6819aa0248e275732ae4684",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": 0.001,
+          "body-ready": 0.001,
+          "json-parsed": 0.001,
+          "dom-update-start": 0.001,
+          "dom-ready": 0,
+          "estimated-render-opportunity": 0.001
+        },
+        "resourceEndToBodyReadyMs": 3.1,
+        "networkTrace": {
+          "requestId": "4756.27",
+          "resourceSendAfterFetchMs": 0.413,
+          "finishDispatchAfterResourceEndMs": 2.792,
+          "finishTimestampDifferenceFromResourceEndMs": 0
+        },
+        "beforeDomReady": {
+          "microtasks": 18.214,
+          "functionCall": 0.239,
+          "style": 3.527,
+          "layout": null,
+          "paint": 4.175,
+          "prePaint": 3.266,
+          "mainFrameCommit": 0.461,
+          "gc": null
+        },
+        "duringDomUpdate": {
+          "microtasks": 11.799,
+          "functionCall": null,
+          "style": null,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 1.513,
+          "functionCall": 0.595,
+          "style": 5.675,
+          "layout": 18.259,
+          "paint": 8.354,
+          "prePaint": 6.194,
+          "mainFrameCommit": 0.363,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 7.714,
+          "durationMs": 39.354,
+          "activities": {
+            "microtasks": 0.733,
+            "functionCall": 0.364,
+            "style": 4.358,
+            "layout": 18.259,
+            "paint": 8.354,
+            "prePaint": 2.766,
+            "mainFrameCommit": 0.363,
+            "gc": null
+          }
+        },
+        "layoutStacks": [],
+        "compositorEventsInFirstMainFrame": [
+          "SubmitCompositorFrameToPresentationCompositorFrame",
+          "EndActivateToSubmitCompositorFrame"
+        ],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 0.635,
+            "firedAfterDomMs": 7.879,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 8.144,
+            "firedAfterDomMs": 48.069,
+            "cancelled": false
+          }
+        ],
+        "eligibleLongTasks": [],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -190.5,
+            "durationMs": 129
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 18.34,
+            "threadDurationMs": 15.317,
+            "startRelativeToResourceEndMs": 2.86,
+            "activities": {
+              "microtasks": 18.098,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 2.911,
+            "threadDurationMs": 2.57,
+            "startRelativeToResourceEndMs": -1.91,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 0.958,
+            "threadDurationMs": 0.925,
+            "startRelativeToResourceEndMs": 1.892,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 8,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 7,
+          "set textContent": 3,
+          ".pnpm/@intlify+shared@11.4.25/node_modules/@intlify/shared/dist/shared.mjs": 2,
+          ".pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": 2,
+          "removeChild": 2,
+          "src/components/performance/MetricsOverview.vue": 1,
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 1,
+          ".pnpm/@vue+shared@3.5.47/node_modules/@vue/shared/dist/shared.esm-bundler.js": 1,
+          "src/components/orders/OrdersTable.vue": 1,
+          "insertBefore": 1,
+          "createElement": 1
+        }
+      }
+    },
+    {
+      "round": 1,
+      "strategy": "virtualization",
+      "runId": "mxdooonf-1",
+      "trace": "docs/research/traces/01-virtualization-mxdooonf-1.json.gz",
+      "eventCount": 10862,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "29.20 ms",
+        "fetchAndReadDuration": "31.60 ms",
+        "jsonParsingDuration": "5.00 ms",
+        "domUpdateDuration": "19.80 ms",
+        "timeToDomReady": "57.00 ms",
+        "estimatedRenderOpportunity": "74.40 ms",
+        "renderedRows": "13 rows",
+        "longTaskCount": "0 tasks",
+        "totalLongTaskDuration": "0.00 ms",
+        "longestTaskDuration": "0.00 ms"
+      },
+      "timeOrigin": 1796672949347.7,
+      "capturedAt": "2026-12-07T19:49:10.766Z",
+      "marks": [
+        {
+          "name": "virtualization:mxdooonf-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 616,
+          "duration": 0,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 616.2000000001863,
+          "duration": 0,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:body-ready",
+          "entryType": "mark",
+          "startTime": 647.7999999998137,
+          "duration": 0,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 652.7999999998137,
+          "duration": 0,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 653.4000000003725,
+          "duration": 0,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 673.2000000001863,
+          "duration": 0,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:estimated-render-opportunity",
+          "entryType": "mark",
+          "startTime": 690.6000000005588,
+          "duration": 0,
+          "navigationId": 1711
+        }
+      ],
+      "measures": [
+        {
+          "name": "virtualization:mxdooonf-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 616.2000000001863,
+          "duration": 31.59999999962747,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 616.2000000001863,
+          "duration": 57,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:estimated-render-opportunity",
+          "entryType": "measure",
+          "startTime": 616.2000000001863,
+          "duration": 74.40000000037253,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 647.7999999998137,
+          "duration": 5,
+          "navigationId": 1711
+        },
+        {
+          "name": "virtualization:mxdooonf-1:dom-update",
+          "entryType": "measure",
+          "startTime": 653.4000000003725,
+          "duration": 19.799999999813735,
+          "navigationId": 1711
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 616.5,
+          "duration": 29.200000000186265,
+          "navigationId": 1711,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 616.5,
+          "domainLookupStart": 616.5,
+          "domainLookupEnd": 616.5,
+          "connectStart": 616.5,
+          "secureConnectionStart": 0,
+          "connectEnd": 616.5,
+          "requestStart": 617.9000000003725,
+          "responseStart": 623.6000000005588,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 623.6000000005588,
+          "responseEnd": 645.7000000001863,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 482.90000000037253,
+          "duration": 138,
+          "navigationId": 1711,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 13,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdooonf-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 29.2,
+          "browser": 29.2,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 31.6,
+          "browser": 31.6,
+          "userTimingMeasure": 31.6,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 5,
+          "browser": null,
+          "userTimingMeasure": 5,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 19.8,
+          "browser": 19.8,
+          "userTimingMeasure": 19.8,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 57,
+          "browser": 57,
+          "userTimingMeasure": 57,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": 74.4,
+          "browser": 74.4,
+          "userTimingMeasure": 74.4,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "renderedRows": {
+          "app": 13,
+          "browser": 13,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 273370,
+        "sha256": "47f1eb46e25d988049af9f41b5279e8bdb44569857671d4dbc6cdcdf58943647",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": 0,
+          "body-ready": -0.001,
+          "json-parsed": -0.001,
+          "dom-update-start": 0,
+          "dom-ready": 0,
+          "estimated-render-opportunity": 0
+        },
+        "resourceEndToBodyReadyMs": 2.1,
+        "networkTrace": {
+          "requestId": "4756.40",
+          "resourceSendAfterFetchMs": 0.217,
+          "finishDispatchAfterResourceEndMs": 1.678,
+          "finishTimestampDifferenceFromResourceEndMs": 0.052
+        },
+        "beforeDomReady": {
+          "microtasks": 26.026,
+          "functionCall": 0.153,
+          "style": 2.878,
+          "layout": 1.864,
+          "paint": 2.856,
+          "prePaint": 4.04,
+          "mainFrameCommit": 0.4,
+          "gc": null
+        },
+        "duringDomUpdate": {
+          "microtasks": 19.8,
+          "functionCall": null,
+          "style": 1.772,
+          "layout": 1.864,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 1.326,
+          "functionCall": 0.431,
+          "style": 2.519,
+          "layout": 4.113,
+          "paint": 3.988,
+          "prePaint": 2.735,
+          "mainFrameCommit": 0.025,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 0.872,
+          "durationMs": 15.347,
+          "activities": {
+            "microtasks": 0.789,
+            "functionCall": 0.233,
+            "style": 2.042,
+            "layout": 4.113,
+            "paint": 3.988,
+            "prePaint": 1.65,
+            "mainFrameCommit": 0.025,
+            "gc": null
+          }
+        },
+        "layoutStacks": [
+          {
+            "event": "UpdateLayoutTree",
+            "startAfterDomMs": -10.51,
+            "durationMs": 1.772,
+            "sources": [
+              {
+                "file": "src/composables/useVirtualScroll.ts",
+                "line": 40,
+                "column": 53
+              }
+            ]
+          },
+          {
+            "event": "Layout",
+            "startAfterDomMs": -8.723,
+            "durationMs": 1.864,
+            "sources": [
+              {
+                "file": "src/composables/useVirtualScroll.ts",
+                "line": 40,
+                "column": 53
+              }
+            ]
+          }
+        ],
+        "compositorEventsInFirstMainFrame": [
+          "EndActivateToSubmitCompositorFrame",
+          "SubmitCompositorFrameToPresentationCompositorFrame"
+        ],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 0.722,
+            "firedAfterDomMs": 9.353,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 9.47,
+            "firedAfterDomMs": 17.295,
+            "cancelled": false
+          }
+        ],
+        "eligibleLongTasks": [],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -190.3,
+            "durationMs": 138
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 26.564,
+            "threadDurationMs": 23.444,
+            "startRelativeToResourceEndMs": 1.734,
+            "activities": {
+              "microtasks": 26.276,
+              "functionCall": null,
+              "style": 1.772,
+              "layout": 1.864,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 1.076,
+            "threadDurationMs": 1.01,
+            "startRelativeToResourceEndMs": -0.085,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 0.654,
+            "threadDurationMs": 0.62,
+            "startRelativeToResourceEndMs": 1.069,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 12,
+          "src/composables/useVirtualScroll.ts": 12,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 9,
+          "removeChild": 5,
+          "src/components/orders/OrdersTable.vue": 3,
+          "setup": 2,
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 2,
+          "src/composables/useExperimentPerformance.ts": 1,
+          "src/components/orders/OrdersPanel.vue": 1,
+          "src/utils/virtual-range.ts": 1,
+          "src/components/orders/VirtualizedOrdersTable.vue": 1,
+          "setAttribute": 1,
+          "insertBefore": 1,
+          "": 1,
+          "src/experiments/virtualization/VirtualizationView.vue": 1
+        }
+      }
+    },
+    {
+      "round": 2,
+      "strategy": "pagination",
+      "runId": "mxdoopy1-1",
+      "trace": "docs/research/traces/02-pagination-mxdoopy1-1.json.gz",
+      "eventCount": 12492,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "29.00 ms",
+        "fetchAndReadDuration": "32.70 ms",
+        "jsonParsingDuration": "3.90 ms",
+        "domUpdateDuration": "8.10 ms",
+        "timeToDomReady": "45.00 ms",
+        "estimatedRenderOpportunity": "68.20 ms",
+        "renderedRows": "30 rows",
+        "longTaskCount": "0 tasks",
+        "totalLongTaskDuration": "0.00 ms",
+        "longestTaskDuration": "0.00 ms"
+      },
+      "timeOrigin": 1796672950999.5,
+      "capturedAt": "2026-12-07T19:49:12.477Z",
+      "marks": [
+        {
+          "name": "pagination:mxdoopy1-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 642.5999999996275,
+          "duration": 0,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 642.5999999996275,
+          "duration": 0,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:body-ready",
+          "entryType": "mark",
+          "startTime": 675.2999999998137,
+          "duration": 0,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 679.2000000001863,
+          "duration": 0,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 679.5,
+          "duration": 0,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 687.5999999996275,
+          "duration": 0,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:estimated-render-opportunity",
+          "entryType": "mark",
+          "startTime": 710.7999999998137,
+          "duration": 0,
+          "navigationId": 534
+        }
+      ],
+      "measures": [
+        {
+          "name": "pagination:mxdoopy1-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 642.5999999996275,
+          "duration": 32.700000000186265,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 642.5999999996275,
+          "duration": 45,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:estimated-render-opportunity",
+          "entryType": "measure",
+          "startTime": 642.5999999996275,
+          "duration": 68.20000000018626,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 675.2999999998137,
+          "duration": 3.900000000372529,
+          "navigationId": 534
+        },
+        {
+          "name": "pagination:mxdoopy1-1:dom-update",
+          "entryType": "measure",
+          "startTime": 679.5,
+          "duration": 8.099999999627471,
+          "navigationId": 534
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 643.2000000001863,
+          "duration": 29,
+          "navigationId": 534,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 643.2000000001863,
+          "domainLookupStart": 643.2000000001863,
+          "domainLookupEnd": 643.2000000001863,
+          "connectStart": 643.2000000001863,
+          "secureConnectionStart": 0,
+          "connectEnd": 643.2000000001863,
+          "requestStart": 644.0999999996275,
+          "responseStart": 649.2000000001863,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 649.2000000001863,
+          "responseEnd": 672.2000000001863,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 501.5,
+          "duration": 143,
+          "navigationId": 534,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 30,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdoopy1-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 29,
+          "browser": 29,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 32.7,
+          "browser": 32.7,
+          "userTimingMeasure": 32.7,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 3.9,
+          "browser": null,
+          "userTimingMeasure": 3.9,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 8.1,
+          "browser": 8.1,
+          "userTimingMeasure": 8.1,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 45,
+          "browser": 45,
+          "userTimingMeasure": 45,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": 68.2,
+          "browser": 68.2,
+          "userTimingMeasure": 68.2,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "renderedRows": {
+          "app": 30,
+          "browser": 30,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 314590,
+        "sha256": "571bc338d024bc256c06b9a3c4d37e8eb0b6e2032c1589d604bc3b34a9feb891",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": 0,
+          "body-ready": 0,
+          "json-parsed": 0.001,
+          "dom-update-start": 0.001,
+          "dom-ready": 0,
+          "estimated-render-opportunity": 0
+        },
+        "resourceEndToBodyReadyMs": 3.1,
+        "networkTrace": {
+          "requestId": "4756.53",
+          "resourceSendAfterFetchMs": 0.522,
+          "finishDispatchAfterResourceEndMs": 2.676,
+          "finishTimestampDifferenceFromResourceEndMs": 0.032
+        },
+        "beforeDomReady": {
+          "microtasks": 13.284,
+          "functionCall": 0.289,
+          "style": 1.471,
+          "layout": null,
+          "paint": 3.366,
+          "prePaint": 1.977,
+          "mainFrameCommit": 0.522,
+          "gc": null
+        },
+        "duringDomUpdate": {
+          "microtasks": 8.099,
+          "functionCall": null,
+          "style": null,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 0.995,
+          "functionCall": 0.28,
+          "style": 3.784,
+          "layout": 9.939,
+          "paint": 3.407,
+          "prePaint": 2.672,
+          "mainFrameCommit": 0.024,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 0.739,
+          "durationMs": 21.684,
+          "activities": {
+            "microtasks": 0.686,
+            "functionCall": 0.156,
+            "style": 3.4,
+            "layout": 9.939,
+            "paint": 3.407,
+            "prePaint": 1.92,
+            "mainFrameCommit": 0.024,
+            "gc": null
+          }
+        },
+        "layoutStacks": [],
+        "compositorEventsInFirstMainFrame": ["SubmitCompositorFrameToPresentationCompositorFrame"],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 0.613,
+            "firedAfterDomMs": 0.834,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 0.895,
+            "firedAfterDomMs": 23.021,
+            "cancelled": false
+          }
+        ],
+        "eligibleLongTasks": [],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -186.1,
+            "durationMs": 143
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 13.332,
+            "threadDurationMs": 12.08,
+            "startRelativeToResourceEndMs": 2.764,
+            "activities": {
+              "microtasks": 13.01,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 1.86,
+            "threadDurationMs": 1.76,
+            "startRelativeToResourceEndMs": -0.308,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 1.137,
+            "threadDurationMs": 1.03,
+            "startRelativeToResourceEndMs": 1.615,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 6,
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 5,
+          "set textContent": 4,
+          "removeChild": 2,
+          "src/components/orders/OrdersTable.vue": 2,
+          "insertBefore": 2,
+          "mark": 1,
+          "src/experiments/pagination/PaginationView.vue": 1,
+          "": 1,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 1,
+          "createElement": 1,
+          ".pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": 1
+        }
+      }
+    },
+    {
+      "round": 2,
+      "strategy": "virtualization",
+      "runId": "mxdoorap-1",
+      "trace": "docs/research/traces/02-virtualization-mxdoorap-1.json.gz",
+      "eventCount": 12772,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "28.00 ms",
+        "fetchAndReadDuration": "31.00 ms",
+        "jsonParsingDuration": "4.30 ms",
+        "domUpdateDuration": "14.60 ms",
+        "timeToDomReady": "50.60 ms",
+        "estimatedRenderOpportunity": "64.70 ms",
+        "renderedRows": "13 rows",
+        "longTaskCount": "0 tasks",
+        "totalLongTaskDuration": "0.00 ms",
+        "longestTaskDuration": "0.00 ms"
+      },
+      "timeOrigin": 1796672952722.6,
+      "capturedAt": "2026-12-07T19:49:14.167Z",
+      "marks": [
+        {
+          "name": "virtualization:mxdoorap-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 671.5,
+          "duration": 0,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 671.5999999996275,
+          "duration": 0,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:body-ready",
+          "entryType": "mark",
+          "startTime": 702.5999999996275,
+          "duration": 0,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 707,
+          "duration": 0,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 707.5999999996275,
+          "duration": 0,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 722.2000000001863,
+          "duration": 0,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:estimated-render-opportunity",
+          "entryType": "mark",
+          "startTime": 736.2999999998137,
+          "duration": 0,
+          "navigationId": 6321
+        }
+      ],
+      "measures": [
+        {
+          "name": "virtualization:mxdoorap-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 671.5999999996275,
+          "duration": 31,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 671.5999999996275,
+          "duration": 50.60000000055879,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:estimated-render-opportunity",
+          "entryType": "measure",
+          "startTime": 671.5999999996275,
+          "duration": 64.70000000018626,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 702.7000000001863,
+          "duration": 4.2999999998137355,
+          "navigationId": 6321
+        },
+        {
+          "name": "virtualization:mxdoorap-1:dom-update",
+          "entryType": "measure",
+          "startTime": 707.5999999996275,
+          "duration": 14.600000000558794,
+          "navigationId": 6321
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 672.2000000001863,
+          "duration": 28,
+          "navigationId": 6321,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 672.2000000001863,
+          "domainLookupStart": 672.2000000001863,
+          "domainLookupEnd": 672.2000000001863,
+          "connectStart": 672.2000000001863,
+          "secureConnectionStart": 0,
+          "connectEnd": 672.2000000001863,
+          "requestStart": 673.0999999996275,
+          "responseStart": 678.5999999996275,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 678.5999999996275,
+          "responseEnd": 700.2000000001863,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 491,
+          "duration": 183,
+          "navigationId": 6321,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 13,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdoorap-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 28,
+          "browser": 28,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 31,
+          "browser": 31,
+          "userTimingMeasure": 31,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 4.3,
+          "browser": null,
+          "userTimingMeasure": 4.3,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 14.6,
+          "browser": 14.6,
+          "userTimingMeasure": 14.6,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 50.6,
+          "browser": 50.6,
+          "userTimingMeasure": 50.6,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": 64.7,
+          "browser": 64.7,
+          "userTimingMeasure": 64.7,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "renderedRows": {
+          "app": 13,
+          "browser": 13,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 319532,
+        "sha256": "367fba7772d3d8b42479c58fe7f357e131273369eb51d336b59a53437c709005",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": -0.001,
+          "body-ready": -0.001,
+          "json-parsed": 0,
+          "dom-update-start": -0.001,
+          "dom-ready": 0,
+          "estimated-render-opportunity": -0.001
+        },
+        "resourceEndToBodyReadyMs": 2.4,
+        "networkTrace": {
+          "requestId": "4756.66",
+          "resourceSendAfterFetchMs": 0.472,
+          "finishDispatchAfterResourceEndMs": 2.014,
+          "finishTimestampDifferenceFromResourceEndMs": -0.014
+        },
+        "beforeDomReady": {
+          "microtasks": 20.572,
+          "functionCall": 0.262,
+          "style": 3.518,
+          "layout": 1.335,
+          "paint": 2.38,
+          "prePaint": 1.818,
+          "mainFrameCommit": 0.492,
+          "gc": null
+        },
+        "duringDomUpdate": {
+          "microtasks": 14.601,
+          "functionCall": null,
+          "style": 1.913,
+          "layout": 1.335,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 1.064,
+          "functionCall": 0.401,
+          "style": 2.1,
+          "layout": 4.749,
+          "paint": 1.659,
+          "prePaint": 2.363,
+          "mainFrameCommit": 0.02,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 0.648,
+          "durationMs": 12.9,
+          "activities": {
+            "microtasks": 0.595,
+            "functionCall": 0.314,
+            "style": 1.886,
+            "layout": 4.749,
+            "paint": 1.659,
+            "prePaint": 1.796,
+            "mainFrameCommit": 0.02,
+            "gc": null
+          }
+        },
+        "layoutStacks": [
+          {
+            "event": "UpdateLayoutTree",
+            "startAfterDomMs": -9.62,
+            "durationMs": 1.913,
+            "sources": [
+              {
+                "file": "src/composables/useVirtualScroll.ts",
+                "line": 40,
+                "column": 53
+              }
+            ]
+          },
+          {
+            "event": "Layout",
+            "startAfterDomMs": -7.686,
+            "durationMs": 1.335,
+            "sources": [
+              {
+                "file": "src/composables/useVirtualScroll.ts",
+                "line": 40,
+                "column": 53
+              }
+            ]
+          }
+        ],
+        "compositorEventsInFirstMainFrame": [],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 0.537,
+            "firedAfterDomMs": 8.941,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 9.156,
+            "firedAfterDomMs": 14.027,
+            "cancelled": false
+          }
+        ],
+        "eligibleLongTasks": [],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -231.2,
+            "durationMs": 183
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 20.52,
+            "threadDurationMs": 18.766,
+            "startRelativeToResourceEndMs": 2.086,
+            "activities": {
+              "microtasks": 20.151,
+              "functionCall": null,
+              "style": 1.913,
+              "layout": 1.335,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 0.972,
+            "threadDurationMs": 0.889,
+            "startRelativeToResourceEndMs": -0.345,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 0.824,
+            "threadDurationMs": 0.794,
+            "startRelativeToResourceEndMs": 1.249,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 15,
+          "get clientHeight": 8,
+          "removeChild": 4,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 4,
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 3,
+          "setAttribute": 2,
+          "src/components/orders/OrdersTable.vue": 2,
+          ".pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": 1,
+          "insertBefore": 1,
+          "src/experiments/virtualization/VirtualizationView.vue": 1,
+          ".pnpm/vue-i18n@11.4.25_vue@3.5.47_typescript@6.0.3_/node_modules/vue-i18n/dist/vue-i18n.mjs": 1
+        }
+      }
+    },
+    {
+      "round": 2,
+      "strategy": "baseline",
+      "runId": "mxdoosos-1",
+      "trace": "docs/research/traces/02-baseline-mxdoosos-1.json.gz",
+      "eventCount": 57364,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "27.60 ms",
+        "fetchAndReadDuration": "30.50 ms",
+        "jsonParsingDuration": "5.10 ms",
+        "domUpdateDuration": "304.70 ms",
+        "timeToDomReady": "340.90 ms",
+        "estimatedRenderOpportunity": "N/A",
+        "renderedRows": "5,000 rows",
+        "longTaskCount": "1 task",
+        "totalLongTaskDuration": "311.00 ms",
+        "longestTaskDuration": "311.00 ms"
+      },
+      "timeOrigin": 1796672954440.1,
+      "capturedAt": "2026-12-07T19:49:19.860Z",
+      "marks": [
+        {
+          "name": "baseline:mxdoosos-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 756.7999999998137,
+          "duration": 0,
+          "navigationId": 4863
+        },
+        {
+          "name": "baseline:mxdoosos-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 756.9000000003725,
+          "duration": 0,
+          "navigationId": 4863
+        },
+        {
+          "name": "baseline:mxdoosos-1:body-ready",
+          "entryType": "mark",
+          "startTime": 787.4000000003725,
+          "duration": 0,
+          "navigationId": 4863
+        },
+        {
+          "name": "baseline:mxdoosos-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 792.5,
+          "duration": 0,
+          "navigationId": 4863
+        },
+        {
+          "name": "baseline:mxdoosos-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 793.1000000005588,
+          "duration": 0,
+          "navigationId": 4863
+        },
+        {
+          "name": "baseline:mxdoosos-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 1097.7999999998137,
+          "duration": 0,
+          "navigationId": 4863
+        }
+      ],
+      "measures": [
+        {
+          "name": "baseline:mxdoosos-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 756.9000000003725,
+          "duration": 30.5,
+          "navigationId": 4863
+        },
+        {
+          "name": "baseline:mxdoosos-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 756.9000000003725,
+          "duration": 340.8999999994412,
+          "navigationId": 4863
+        },
+        {
+          "name": "baseline:mxdoosos-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 787.4000000003725,
+          "duration": 5.099999999627471,
+          "navigationId": 4863
+        },
+        {
+          "name": "baseline:mxdoosos-1:dom-update",
+          "entryType": "measure",
+          "startTime": 793.1000000005588,
+          "duration": 304.69999999925494,
+          "navigationId": 4863
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 757.5,
+          "duration": 27.600000000558794,
+          "navigationId": 4863,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 757.5,
+          "domainLookupStart": 757.5,
+          "domainLookupEnd": 757.5,
+          "connectStart": 757.5,
+          "secureConnectionStart": 0,
+          "connectEnd": 757.5,
+          "requestStart": 758.7999999998137,
+          "responseStart": 762.7999999998137,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 762.7999999998137,
+          "responseEnd": 785.1000000005588,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 469.5,
+          "duration": 289,
+          "navigationId": 4863,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 787,
+          "duration": 311,
+          "navigationId": 4863,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 1098.6000000005588,
+          "duration": 2087,
+          "navigationId": 4863,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3190.2999999998137,
+          "duration": 310,
+          "navigationId": 4863,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 5000,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdoosos-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 27.6,
+          "browser": 27.6,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 30.5,
+          "browser": 30.5,
+          "userTimingMeasure": 30.5,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 5.1,
+          "browser": null,
+          "userTimingMeasure": 5.1,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 304.7,
+          "browser": 304.7,
+          "userTimingMeasure": 304.7,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 340.9,
+          "browser": 340.9,
+          "userTimingMeasure": 340.9,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": null,
+          "browser": null,
+          "userTimingMeasure": null,
+          "difference": null,
+          "differenceAgainstUserTiming": null
+        },
+        "renderedRows": {
+          "app": 5000,
+          "browser": 5000,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 1,
+          "browser": 1,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 311,
+          "browser": 311,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 311,
+          "browser": 311,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 1245627,
+        "sha256": "959b56e9fd555107acbcc70682578bdad36513e669c873d6103e6abb01eb95bb",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": 0.001,
+          "body-ready": 0.001,
+          "json-parsed": 0.001,
+          "dom-update-start": 0.001,
+          "dom-ready": 0,
+          "estimated-render-opportunity": null
+        },
+        "resourceEndToBodyReadyMs": 2.3,
+        "networkTrace": {
+          "requestId": "4756.79",
+          "resourceSendAfterFetchMs": 0.517,
+          "finishDispatchAfterResourceEndMs": 1.89,
+          "finishTimestampDifferenceFromResourceEndMs": 0.014
+        },
+        "beforeDomReady": {
+          "microtasks": 311.437,
+          "functionCall": 0.328,
+          "style": 1.438,
+          "layout": null,
+          "paint": 2.265,
+          "prePaint": 1.816,
+          "mainFrameCommit": 0.565,
+          "gc": 15.673
+        },
+        "duringDomUpdate": {
+          "microtasks": 304.699,
+          "functionCall": null,
+          "style": null,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": 15.673
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 0.691,
+          "functionCall": 0.058,
+          "style": 98.66,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 0.817,
+          "durationMs": 2087.873,
+          "activities": {
+            "microtasks": 0.744,
+            "functionCall": 0.157,
+            "style": 331.626,
+            "layout": 1499.167,
+            "paint": 17.415,
+            "prePaint": 216.626,
+            "mainFrameCommit": 0.027,
+            "gc": null
+          }
+        },
+        "layoutStacks": [],
+        "compositorEventsInFirstMainFrame": [
+          "EndActivateToSubmitCompositorFrame",
+          "SubmitCompositorFrameToPresentationCompositorFrame"
+        ],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 0.655,
+            "firedAfterDomMs": 1.05,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 1.169,
+            "firedAfterDomMs": null,
+            "cancelled": true
+          }
+        ],
+        "eligibleLongTasks": [
+          {
+            "entryStartMs": 787,
+            "entryDurationMs": 311,
+            "nearestTraceTaskStartDeltaMs": 0.072,
+            "traceTaskDurationMs": 311.49,
+            "activities": {
+              "microtasks": 311.129,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": 15.673
+            }
+          }
+        ],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -628.3,
+            "durationMs": 289
+          },
+          {
+            "startRelativeToDomReadyMs": 0.8,
+            "durationMs": 2087
+          },
+          {
+            "startRelativeToDomReadyMs": 2092.5,
+            "durationMs": 310
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 311.49,
+            "threadDurationMs": 259.695,
+            "startRelativeToResourceEndMs": 1.972,
+            "activities": {
+              "microtasks": 311.129,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": 15.673
+            }
+          },
+          {
+            "durationMs": 1.723,
+            "threadDurationMs": 1.592,
+            "startRelativeToResourceEndMs": -1.329,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 1.127,
+            "threadDurationMs": 1.057,
+            "startRelativeToResourceEndMs": 0.831,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 71,
+          "insertBefore": 64,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 51,
+          "src/components/orders/OrdersTable.vue": 50,
+          ".pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": 43,
+          "setAttribute": 33,
+          "(garbage collector)": 32,
+          "set textContent": 28,
+          "createElement": 25,
+          ".pnpm/@vue+shared@3.5.47/node_modules/@vue/shared/dist/shared.esm-bundler.js": 12,
+          "": 3,
+          "removeAttribute": 3,
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 2,
+          "mark": 1,
+          "src/i18n/format.ts": 1,
+          "src/components/performance/MetricsOverview.vue": 1,
+          "removeChild": 1,
+          "src/i18n/index.ts": 1,
+          "(program)": 1
+        }
+      }
+    },
+    {
+      "round": 3,
+      "strategy": "virtualization",
+      "runId": "mxdooxg5-1",
+      "trace": "docs/research/traces/03-virtualization-mxdooxg5-1.json.gz",
+      "eventCount": 16567,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "42.70 ms",
+        "fetchAndReadDuration": "169.60 ms",
+        "jsonParsingDuration": "3.30 ms",
+        "domUpdateDuration": "13.90 ms",
+        "timeToDomReady": "187.20 ms",
+        "estimatedRenderOpportunity": "220.30 ms",
+        "renderedRows": "13 rows",
+        "longTaskCount": "0 tasks",
+        "totalLongTaskDuration": "0.00 ms",
+        "longestTaskDuration": "0.00 ms"
+      },
+      "timeOrigin": 1796672960680.7,
+      "capturedAt": "2026-12-07T19:49:22.438Z",
+      "marks": [
+        {
+          "name": "virtualization:mxdooxg5-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 684.5,
+          "duration": 0,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 684.7000000001863,
+          "duration": 0,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:body-ready",
+          "entryType": "mark",
+          "startTime": 854.2999999998137,
+          "duration": 0,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 857.6000000005588,
+          "duration": 0,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 858,
+          "duration": 0,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 871.9000000003725,
+          "duration": 0,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:estimated-render-opportunity",
+          "entryType": "mark",
+          "startTime": 905,
+          "duration": 0,
+          "navigationId": 1398
+        }
+      ],
+      "measures": [
+        {
+          "name": "virtualization:mxdooxg5-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 684.7000000001863,
+          "duration": 169.59999999962747,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 684.7000000001863,
+          "duration": 187.20000000018626,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:estimated-render-opportunity",
+          "entryType": "measure",
+          "startTime": 684.7000000001863,
+          "duration": 220.29999999981374,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 854.2999999998137,
+          "duration": 3.300000000745058,
+          "navigationId": 1398
+        },
+        {
+          "name": "virtualization:mxdooxg5-1:dom-update",
+          "entryType": "measure",
+          "startTime": 858,
+          "duration": 13.900000000372529,
+          "navigationId": 1398
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 685.4000000003725,
+          "duration": 42.700000000186265,
+          "navigationId": 1398,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 685.4000000003725,
+          "domainLookupStart": 685.4000000003725,
+          "domainLookupEnd": 685.4000000003725,
+          "connectStart": 685.4000000003725,
+          "secureConnectionStart": 0,
+          "connectEnd": 685.4000000003725,
+          "requestStart": 686.2999999998137,
+          "responseStart": 690.7000000001863,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 690.7000000001863,
+          "responseEnd": 728.1000000005588,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 499.1000000005588,
+          "duration": 187,
+          "navigationId": 1398,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 13,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdooxg5-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 42.7,
+          "browser": 42.7,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 169.6,
+          "browser": 169.6,
+          "userTimingMeasure": 169.6,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 3.3,
+          "browser": null,
+          "userTimingMeasure": 3.3,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 13.9,
+          "browser": 13.9,
+          "userTimingMeasure": 13.9,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 187.2,
+          "browser": 187.2,
+          "userTimingMeasure": 187.2,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": 220.3,
+          "browser": 220.3,
+          "userTimingMeasure": 220.3,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "renderedRows": {
+          "app": 13,
+          "browser": 13,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 399613,
+        "sha256": "87908ce10187956feccacaf6ee177324ac764eee613caa09754a5063df92fa73",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": 0,
+          "body-ready": -0.001,
+          "json-parsed": 0,
+          "dom-update-start": 0,
+          "dom-ready": 0,
+          "estimated-render-opportunity": 0
+        },
+        "resourceEndToBodyReadyMs": 126.2,
+        "networkTrace": {
+          "requestId": "4756.92",
+          "resourceSendAfterFetchMs": 0.504,
+          "finishDispatchAfterResourceEndMs": 121.415,
+          "finishTimestampDifferenceFromResourceEndMs": 0.042
+        },
+        "beforeDomReady": {
+          "microtasks": 18.607,
+          "functionCall": 0.249,
+          "style": 3.689,
+          "layout": 1.194,
+          "paint": 2.231,
+          "prePaint": 2.751,
+          "mainFrameCommit": 0.424,
+          "gc": 124.685
+        },
+        "duringDomUpdate": {
+          "microtasks": 13.9,
+          "functionCall": null,
+          "style": 1.295,
+          "layout": 1.194,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 0.6,
+          "functionCall": 1.912,
+          "style": 2.428,
+          "layout": 3.825,
+          "paint": 3.361,
+          "prePaint": 2.055,
+          "mainFrameCommit": 0.018,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 0.397,
+          "durationMs": 16.582,
+          "activities": {
+            "microtasks": 0.33,
+            "functionCall": 1.777,
+            "style": 2.288,
+            "layout": 3.825,
+            "paint": 3.361,
+            "prePaint": 1.625,
+            "mainFrameCommit": 0.018,
+            "gc": null
+          }
+        },
+        "layoutStacks": [
+          {
+            "event": "UpdateLayoutTree",
+            "startAfterDomMs": -9.178,
+            "durationMs": 1.295,
+            "sources": [
+              {
+                "file": "src/composables/useVirtualScroll.ts",
+                "line": 40,
+                "column": 53
+              }
+            ]
+          },
+          {
+            "event": "Layout",
+            "startAfterDomMs": -7.863,
+            "durationMs": 1.194,
+            "sources": [
+              {
+                "file": "src/composables/useVirtualScroll.ts",
+                "line": 40,
+                "column": 53
+              }
+            ]
+          }
+        ],
+        "compositorEventsInFirstMainFrame": [
+          "EndActivateToSubmitCompositorFrame",
+          "SubmitCompositorFrameToPresentationCompositorFrame"
+        ],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 0.278,
+            "firedAfterDomMs": 8.279,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 8.471,
+            "firedAfterDomMs": 32.934,
+            "cancelled": false
+          }
+        ],
+        "eligibleLongTasks": [],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -372.8,
+            "durationMs": 187
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 124.908,
+            "threadDurationMs": 76.649,
+            "startRelativeToResourceEndMs": -6.508,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": 124.685
+            }
+          },
+          {
+            "durationMs": 18.114,
+            "threadDurationMs": 16.442,
+            "startRelativeToResourceEndMs": 126.025,
+            "activities": {
+              "microtasks": 17.962,
+              "functionCall": null,
+              "style": 1.295,
+              "layout": 1.194,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 2.114,
+            "threadDurationMs": 1.617,
+            "startRelativeToResourceEndMs": 122.409,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 10,
+          "removeChild": 5,
+          "get clientHeight": 5,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 3,
+          ".pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": 2,
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 2,
+          "setup": 1,
+          "src/i18n/index.ts": 1,
+          "src/composables/useVirtualScroll.ts": 1,
+          "src/components/orders/VirtualizedOrdersTable.vue": 1,
+          "src/components/orders/OrdersTable.vue": 1,
+          "insertBefore": 1,
+          "createElement": 1,
+          "set textContent": 1,
+          ".pnpm/@intlify+shared@11.4.25/node_modules/@intlify/shared/dist/shared.mjs": 1,
+          "src/i18n/format.ts": 1
+        }
+      }
+    },
+    {
+      "round": 3,
+      "strategy": "baseline",
+      "runId": "mxdooz1f-1",
+      "trace": "docs/research/traces/03-baseline-mxdooz1f-1.json.gz",
+      "eventCount": 46528,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "26.10 ms",
+        "fetchAndReadDuration": "30.60 ms",
+        "jsonParsingDuration": "3.80 ms",
+        "domUpdateDuration": "188.60 ms",
+        "timeToDomReady": "223.30 ms",
+        "estimatedRenderOpportunity": "N/A",
+        "renderedRows": "5,000 rows",
+        "longTaskCount": "1 task",
+        "totalLongTaskDuration": "193.00 ms",
+        "longestTaskDuration": "193.00 ms"
+      },
+      "timeOrigin": 1796672962702,
+      "capturedAt": "2026-12-07T19:49:28.518Z",
+      "marks": [
+        {
+          "name": "baseline:mxdooz1f-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 726,
+          "duration": 0,
+          "navigationId": 5892
+        },
+        {
+          "name": "baseline:mxdooz1f-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 726.2000000001863,
+          "duration": 0,
+          "navigationId": 5892
+        },
+        {
+          "name": "baseline:mxdooz1f-1:body-ready",
+          "entryType": "mark",
+          "startTime": 756.8000000007451,
+          "duration": 0,
+          "navigationId": 5892
+        },
+        {
+          "name": "baseline:mxdooz1f-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 760.6000000005588,
+          "duration": 0,
+          "navigationId": 5892
+        },
+        {
+          "name": "baseline:mxdooz1f-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 760.9000000003725,
+          "duration": 0,
+          "navigationId": 5892
+        },
+        {
+          "name": "baseline:mxdooz1f-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 949.5,
+          "duration": 0,
+          "navigationId": 5892
+        }
+      ],
+      "measures": [
+        {
+          "name": "baseline:mxdooz1f-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 726.2000000001863,
+          "duration": 30.600000000558794,
+          "navigationId": 5892
+        },
+        {
+          "name": "baseline:mxdooz1f-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 726.2000000001863,
+          "duration": 223.29999999981374,
+          "navigationId": 5892
+        },
+        {
+          "name": "baseline:mxdooz1f-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 756.8000000007451,
+          "duration": 3.7999999998137355,
+          "navigationId": 5892
+        },
+        {
+          "name": "baseline:mxdooz1f-1:dom-update",
+          "entryType": "measure",
+          "startTime": 760.9000000003725,
+          "duration": 188.59999999962747,
+          "navigationId": 5892
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 726.6000000005588,
+          "duration": 26.09999999962747,
+          "navigationId": 5892,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 726.6000000005588,
+          "domainLookupStart": 726.6000000005588,
+          "domainLookupEnd": 726.6000000005588,
+          "connectStart": 726.6000000005588,
+          "secureConnectionStart": 0,
+          "connectEnd": 726.6000000005588,
+          "requestStart": 727.5,
+          "responseStart": 732.3000000007451,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 732.3000000007451,
+          "responseEnd": 752.7000000001863,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 539.7000000001863,
+          "duration": 188,
+          "navigationId": 5892,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 756.4000000003725,
+          "duration": 193,
+          "navigationId": 5892,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 950.1000000005588,
+          "duration": 2359,
+          "navigationId": 5892,
+          "attribution": [{}]
+        },
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 3345.9000000003725,
+          "duration": 273,
+          "navigationId": 5892,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 5000,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdooz1f-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 26.1,
+          "browser": 26.1,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 30.6,
+          "browser": 30.6,
+          "userTimingMeasure": 30.6,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 3.8,
+          "browser": null,
+          "userTimingMeasure": 3.8,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 188.6,
+          "browser": 188.6,
+          "userTimingMeasure": 188.6,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 223.3,
+          "browser": 223.3,
+          "userTimingMeasure": 223.3,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": null,
+          "browser": null,
+          "userTimingMeasure": null,
+          "difference": null,
+          "differenceAgainstUserTiming": null
+        },
+        "renderedRows": {
+          "app": 5000,
+          "browser": 5000,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 1,
+          "browser": 1,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 193,
+          "browser": 193,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 193,
+          "browser": 193,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 929028,
+        "sha256": "a585e7fabf922102b28795213325b111545b290b7af66af960dad3533825d333",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": 0,
+          "body-ready": 0,
+          "json-parsed": 0,
+          "dom-update-start": 0,
+          "dom-ready": 0,
+          "estimated-render-opportunity": null
+        },
+        "resourceEndToBodyReadyMs": 4.1,
+        "networkTrace": {
+          "requestId": "4756.105",
+          "resourceSendAfterFetchMs": 0.34,
+          "finishDispatchAfterResourceEndMs": 3.759,
+          "finishTimestampDifferenceFromResourceEndMs": 0.085
+        },
+        "beforeDomReady": {
+          "microtasks": 193.397,
+          "functionCall": 0.163,
+          "style": 1.643,
+          "layout": null,
+          "paint": 2.109,
+          "prePaint": 1.683,
+          "mainFrameCommit": 0.384,
+          "gc": null
+        },
+        "duringDomUpdate": {
+          "microtasks": 188.6,
+          "functionCall": null,
+          "style": null,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 0.522,
+          "functionCall": 0.049,
+          "style": 99.11,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 0.615,
+          "durationMs": 2359.227,
+          "activities": {
+            "microtasks": 0.544,
+            "functionCall": 0.158,
+            "style": 306.525,
+            "layout": 1830.013,
+            "paint": 15.228,
+            "prePaint": 188.977,
+            "mainFrameCommit": 0.02,
+            "gc": 72.578
+          }
+        },
+        "layoutStacks": [],
+        "compositorEventsInFirstMainFrame": [
+          "EndActivateToSubmitCompositorFrame",
+          "SubmitCompositorFrameToPresentationCompositorFrame"
+        ],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 0.487,
+            "firedAfterDomMs": 0.746,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 0.804,
+            "firedAfterDomMs": 2371.137,
+            "cancelled": false
+          }
+        ],
+        "eligibleLongTasks": [
+          {
+            "entryStartMs": 756.4,
+            "entryDurationMs": 193,
+            "nearestTraceTaskStartDeltaMs": 0.126,
+            "traceTaskDurationMs": 193.552,
+            "activities": {
+              "microtasks": 193.276,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -409.8,
+            "durationMs": 188
+          },
+          {
+            "startRelativeToDomReadyMs": 0.6,
+            "durationMs": 2359
+          },
+          {
+            "startRelativeToDomReadyMs": 2396.4,
+            "durationMs": 273
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 193.552,
+            "threadDurationMs": 178.133,
+            "startRelativeToResourceEndMs": 3.826,
+            "activities": {
+              "microtasks": 193.276,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 3.028,
+            "threadDurationMs": 2.876,
+            "startRelativeToResourceEndMs": -1.279,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 2.002,
+            "threadDurationMs": 1.905,
+            "startRelativeToResourceEndMs": 1.812,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 65,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 37,
+          "insertBefore": 37,
+          ".pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": 34,
+          "src/components/orders/OrdersTable.vue": 33,
+          "set textContent": 26,
+          "setAttribute": 26,
+          "createElement": 16,
+          ".pnpm/@vue+shared@3.5.47/node_modules/@vue/shared/dist/shared.esm-bundler.js": 10,
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 3,
+          "removeChild": 3,
+          ".pnpm/vue-i18n@11.4.25_vue@3.5.47_typescript@6.0.3_/node_modules/vue-i18n/dist/vue-i18n.mjs": 1,
+          "": 1,
+          "removeAttribute": 1,
+          "createComment": 1
+        }
+      }
+    },
+    {
+      "round": 3,
+      "strategy": "pagination",
+      "runId": "mxdop427-1",
+      "trace": "docs/research/traces/03-pagination-mxdop427-1.json.gz",
+      "eventCount": 12390,
+      "environment": {
+        "viewport": [1440, 1000],
+        "dpr": 1,
+        "scale": 1,
+        "visibility": "visible",
+        "lang": "en"
+      },
+      "display": {
+        "receivedRecords": "5,000 records",
+        "networkDuration": "28.90 ms",
+        "fetchAndReadDuration": "32.60 ms",
+        "jsonParsingDuration": "3.70 ms",
+        "domUpdateDuration": "6.50 ms",
+        "timeToDomReady": "43.00 ms",
+        "estimatedRenderOpportunity": "67.40 ms",
+        "renderedRows": "30 rows",
+        "longTaskCount": "0 tasks",
+        "totalLongTaskDuration": "0.00 ms",
+        "longestTaskDuration": "0.00 ms"
+      },
+      "timeOrigin": 1796672969210.4,
+      "capturedAt": "2026-12-07T19:49:30.718Z",
+      "marks": [
+        {
+          "name": "pagination:mxdop427-1:experiment-start",
+          "entryType": "mark",
+          "startTime": 725,
+          "duration": 0,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:fetch-start",
+          "entryType": "mark",
+          "startTime": 725.1000000005588,
+          "duration": 0,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:body-ready",
+          "entryType": "mark",
+          "startTime": 757.7000000001863,
+          "duration": 0,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:json-parsed",
+          "entryType": "mark",
+          "startTime": 761.4000000003725,
+          "duration": 0,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:dom-update-start",
+          "entryType": "mark",
+          "startTime": 761.6000000005588,
+          "duration": 0,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:dom-ready",
+          "entryType": "mark",
+          "startTime": 768.1000000005588,
+          "duration": 0,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:estimated-render-opportunity",
+          "entryType": "mark",
+          "startTime": 792.5,
+          "duration": 0,
+          "navigationId": 8376
+        }
+      ],
+      "measures": [
+        {
+          "name": "pagination:mxdop427-1:fetch-and-read",
+          "entryType": "measure",
+          "startTime": 725.1000000005588,
+          "duration": 32.59999999962747,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:time-to-dom-ready",
+          "entryType": "measure",
+          "startTime": 725.1000000005588,
+          "duration": 43,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:estimated-render-opportunity",
+          "entryType": "measure",
+          "startTime": 725.1000000005588,
+          "duration": 67.3999999994412,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:json-parsing",
+          "entryType": "measure",
+          "startTime": 757.7000000001863,
+          "duration": 3.7000000001862645,
+          "navigationId": 8376
+        },
+        {
+          "name": "pagination:mxdop427-1:dom-update",
+          "entryType": "measure",
+          "startTime": 761.6000000005588,
+          "duration": 6.5,
+          "navigationId": 8376
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4180/fast-api-slow-ui/data/orders.json",
+          "entryType": "resource",
+          "startTime": 725.4000000003725,
+          "duration": 28.90000000037253,
+          "navigationId": 8376,
+          "initiatorType": "fetch",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "application/json",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 725.4000000003725,
+          "domainLookupStart": 725.4000000003725,
+          "domainLookupEnd": 725.4000000003725,
+          "connectStart": 725.4000000003725,
+          "secureConnectionStart": 0,
+          "connectEnd": 725.4000000003725,
+          "requestStart": 726.3000000007451,
+          "responseStart": 730.4000000003725,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 730.4000000003725,
+          "responseEnd": 754.3000000007451,
+          "transferSize": 68958,
+          "encodedBodySize": 68658,
+          "decodedBodySize": 693640,
+          "responseStatus": 200,
+          "serverTiming": []
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "entryType": "longtask",
+          "startTime": 526.3000000007451,
+          "duration": 201,
+          "navigationId": 8376,
+          "attribution": [{}]
+        }
+      ],
+      "visibilityChanges": [],
+      "visibleAtEnd": "visible",
+      "directRows": 30,
+      "details": "Long Tasks methodology v2: fetchStart → DOM Ready; task starts inside the interval; full durations. Collection status: collected. Run mxdop427-1",
+      "metrics": {
+        "networkDuration": {
+          "app": 28.9,
+          "browser": 28.9,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "fetchAndReadDuration": {
+          "app": 32.6,
+          "browser": 32.6,
+          "userTimingMeasure": 32.6,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "jsonParsingDuration": {
+          "app": 3.7,
+          "browser": null,
+          "userTimingMeasure": 3.7,
+          "difference": null,
+          "differenceAgainstUserTiming": 0
+        },
+        "domUpdateDuration": {
+          "app": 6.5,
+          "browser": 6.5,
+          "userTimingMeasure": 6.5,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "timeToDomReady": {
+          "app": 43,
+          "browser": 43,
+          "userTimingMeasure": 43,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "estimatedRenderOpportunity": {
+          "app": 67.4,
+          "browser": 67.4,
+          "userTimingMeasure": 67.4,
+          "difference": 0,
+          "differenceAgainstUserTiming": 0
+        },
+        "renderedRows": {
+          "app": 30,
+          "browser": 30,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longTaskCount": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "totalLongTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        },
+        "longestTaskDuration": {
+          "app": 0,
+          "browser": 0,
+          "userTimingMeasure": null,
+          "difference": 0,
+          "differenceAgainstUserTiming": null
+        }
+      },
+      "traceSummary": {
+        "compressedBytes": 305866,
+        "sha256": "3b360ad5027d0fd0959087ab7c80df6772a5f882405c2cb5ffc0c344546b70e9",
+        "rendererPid": 4756,
+        "rendererMainTid": 22020,
+        "timingComparisonMs": {
+          "fetch-start": 0,
+          "body-ready": 0,
+          "json-parsed": 0,
+          "dom-update-start": 0,
+          "dom-ready": 0,
+          "estimated-render-opportunity": 0
+        },
+        "resourceEndToBodyReadyMs": 3.4,
+        "networkTrace": {
+          "requestId": "4756.118",
+          "resourceSendAfterFetchMs": 0.221,
+          "finishDispatchAfterResourceEndMs": 3.092,
+          "finishTimestampDifferenceFromResourceEndMs": -0.035
+        },
+        "beforeDomReady": {
+          "microtasks": 11.016,
+          "functionCall": 0.121,
+          "style": 1.739,
+          "layout": null,
+          "paint": 1.805,
+          "prePaint": 2.064,
+          "mainFrameCommit": 0.4,
+          "gc": null
+        },
+        "duringDomUpdate": {
+          "microtasks": 6.5,
+          "functionCall": null,
+          "style": null,
+          "layout": null,
+          "paint": null,
+          "prePaint": null,
+          "mainFrameCommit": null,
+          "gc": null
+        },
+        "first100msAfterDomReady": {
+          "microtasks": 0.62,
+          "functionCall": 0.353,
+          "style": 3.546,
+          "layout": 8.789,
+          "paint": 2.815,
+          "prePaint": 2.79,
+          "mainFrameCommit": 0.025,
+          "gc": null
+        },
+        "throughFirstMainFrame": {
+          "startAfterDomMs": 3.419,
+          "durationMs": 19.938,
+          "activities": {
+            "microtasks": 0.382,
+            "functionCall": 0.262,
+            "style": 3.044,
+            "layout": 8.789,
+            "paint": 2.815,
+            "prePaint": 1.543,
+            "mainFrameCommit": 0.025,
+            "gc": null
+          }
+        },
+        "layoutStacks": [],
+        "compositorEventsInFirstMainFrame": [
+          "EndActivateToSubmitCompositorFrame",
+          "SubmitCompositorFrameToPresentationCompositorFrame"
+        ],
+        "animationFrames": [
+          {
+            "id": 1,
+            "requestedAfterDomMs": 0.332,
+            "firedAfterDomMs": 3.553,
+            "cancelled": false
+          },
+          {
+            "id": 2,
+            "requestedAfterDomMs": 3.68,
+            "firedAfterDomMs": 24.224,
+            "cancelled": false
+          }
+        ],
+        "eligibleLongTasks": [],
+        "observedButExcludedLongTasks": [
+          {
+            "startRelativeToDomReadyMs": -241.8,
+            "durationMs": 201
+          }
+        ],
+        "longestTraceTasksBetweenResourceEndAndBodyReady": [
+          {
+            "durationMs": 10.939,
+            "threadDurationMs": 10,
+            "startRelativeToResourceEndMs": 3.247,
+            "activities": {
+              "microtasks": 10.793,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 1.46,
+            "threadDurationMs": 1.354,
+            "startRelativeToResourceEndMs": 1.077,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": 0.388,
+              "layout": null,
+              "paint": null,
+              "prePaint": 0.378,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          },
+          {
+            "durationMs": 0.632,
+            "threadDurationMs": 0.59,
+            "startRelativeToResourceEndMs": -0.375,
+            "activities": {
+              "microtasks": null,
+              "functionCall": null,
+              "style": null,
+              "layout": null,
+              "paint": null,
+              "prePaint": null,
+              "mainFrameCommit": null,
+              "gc": null
+            }
+          }
+        ],
+        "domUpdateCpuSamplesByLeafSource": {
+          ".pnpm/@vue+runtime-core@3.5.47/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": 4,
+          ".pnpm/@intlify+core-base@11.4.25/node_modules/@intlify/core-base/dist/core-base.mjs": 3,
+          ".pnpm/@intlify+shared@11.4.25/node_modules/@intlify/shared/dist/shared.mjs": 2,
+          "set textContent": 2,
+          ".pnpm/@vue+reactivity@3.5.47/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": 2,
+          "removeChild": 1,
+          "src/components/orders/OrdersTable.vue": 1,
+          ".pnpm/@vue+runtime-dom@3.5.47/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": 1,
+          "insertBefore": 1,
+          "now": 1
+        }
+      }
+    }
+  ],
+  "methodology": {
+    "mode": "CDP Tracing in a separate headless Chrome process",
+    "networkThrottling": false,
+    "cpuThrottling": false,
+    "stackMapping": "Hidden source map generated separately for byte-identical index-CPKWznOp.js",
+    "durations": "Trace intervals clipped to each window and unioned per event category; different categories can overlap",
+    "missing": "null means unavailable or no attributable event for trace group; numeric zero is a measured zero"
+  }
+}
