@@ -15,9 +15,11 @@ export async function fetchOrders(
 
   const text = await response.text()
   const bodyReady = performance.now()
+
   const jsonParsingStart = performance.now()
   const orders = JSON.parse(text) as Order[]
   const jsonParsed = performance.now()
+
   onTiming?.({
     url: new URL(url, globalThis.location?.href ?? 'http://localhost/').href,
     fetchStart,
@@ -25,5 +27,6 @@ export async function fetchOrders(
     jsonParsingStart,
     jsonParsed,
   })
+
   return orders
 }

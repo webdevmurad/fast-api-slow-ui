@@ -2,6 +2,7 @@ import { getLocale, translate as t } from '@/i18n'
 import { formatNumber } from '@/i18n/format'
 import type { ExperimentResult, ExperimentType } from '@/types/performance'
 import { measurementText } from '@/utils/measurement-policy'
+
 export const strategies: {
   id: ExperimentType
   label: string
@@ -39,6 +40,7 @@ export const strategies: {
     },
   },
 ]
+
 export type MetricKey =
   | 'receivedRecords'
   | 'networkDuration'
@@ -51,6 +53,7 @@ export type MetricKey =
   | 'longTaskCount'
   | 'totalLongTaskDuration'
   | 'longestTaskDuration'
+
 export const metrics: { key: MetricKey; label: string; unit: string; description: string }[] = [
   {
     key: 'receivedRecords',
@@ -163,10 +166,12 @@ export const metrics: { key: MetricKey; label: string; unit: string; description
     },
   },
 ]
+
 export type ComparisonRun = Pick<
   ExperimentResult,
   MetricKey | 'longTaskMethodology' | 'longTaskStatus'
 >
+
 export function displayMetric(value: number | null, unit: string) {
   return value === null
     ? t('common.states.na')

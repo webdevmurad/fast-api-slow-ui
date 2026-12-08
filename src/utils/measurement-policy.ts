@@ -13,6 +13,7 @@ export const longTaskMethodology: ExperimentResult['longTaskMethodology'] = Obje
 export const measurementText = {
   sizeUnavailable: 'experiments.errors.sizeUnavailable' as const,
   resized: 'experiments.errors.resized' as const,
+
   get incompatible() {
     return t('comparison.policy.incompatible')
   },
@@ -34,6 +35,7 @@ export const measurementText = {
 }
 
 type ComparableRun = Pick<ExperimentResult, 'longTaskMethodology' | 'longTaskStatus'>
+
 export function compatibleLongTasks(runs: readonly ComparableRun[]) {
   return (
     runs.length > 0 &&

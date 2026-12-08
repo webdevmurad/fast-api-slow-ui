@@ -5,13 +5,16 @@ import { getLocale } from '@/i18n'
 
 const latest = shallowRef<Partial<Record<ExperimentType, SavedExperiment>>>({})
 const benchmark = shallowRef<BenchmarkResult | null>(null)
+
 // Results contain only plain timing metadata, never order arrays or component state.
 function snapshot<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
 }
+
 export function captureConditions(container?: HTMLElement | null): MeasurementConditions {
   // Capture before the run. Post-update guards use delivered ResizeObserver sizes.
   const size = container?.getBoundingClientRect()
+
   return {
     locale: getLocale(),
     timestamp: Date.now(),
@@ -24,6 +27,7 @@ export function captureConditions(container?: HTMLElement | null): MeasurementCo
     appVersion: import.meta.env.VITE_APP_VERSION ?? null,
   }
 }
+
 export function comparableConditions(a: MeasurementConditions, b: MeasurementConditions) {
   return (
     a.locale === b.locale &&
@@ -38,16 +42,20 @@ export function comparableConditions(a: MeasurementConditions, b: MeasurementCon
     a.appVersion === b.appVersion
   )
 }
+
 export function useExperimentResults() {
   return {
     latest: readonly(latest),
     benchmark: readonly(benchmark),
+
     saveManual(result: ExperimentResult, conditions: MeasurementConditions) {
       latest.value = { ...latest.value, [result.experiment]: snapshot({ result, conditions }) }
     },
+
     saveBenchmark(result: BenchmarkResult) {
       benchmark.value = snapshot(result)
     },
+
     clearResults() {
       latest.value = {}
       benchmark.value = null

@@ -2,5 +2,17 @@
   "semi": false,
   "singleQuote": true,
   "trailingComma": "all",
-  "printWidth": 100
+  "printWidth": 100,
+  "overrides": [
+    {
+      "files": [
+        "src/comparison/ComparisonView.vue",
+        "src/experiments/**/*View.vue",
+        "src/pages/HowItWorksPage.vue"
+      ],
+      "options": {
+        "htmlWhitespaceSensitivity": "ignore"
+      }
+    }
+  ]
 }

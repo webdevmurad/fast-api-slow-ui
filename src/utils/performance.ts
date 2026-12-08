@@ -23,8 +23,10 @@ export function matchResourceTiming(
       Number.isFinite(entry.duration) &&
       entry.duration >= 0,
   )
+
   // Ambiguous concurrent requests are unavailable rather than misattributed.
   if (matches.length !== 1) return null
+
   const entry = matches[0]!
   return {
     startTime: entry.startTime,
@@ -46,6 +48,7 @@ export function summarizeLongTasks(
   let count = 0,
     total = 0,
     longest = 0
+
   for (const entry of entries) {
     const key = `${entry.startTime}:${entry.duration}`
     if (
@@ -57,11 +60,13 @@ export function summarizeLongTasks(
       seen.has(key)
     )
       continue
+
     seen.add(key)
     count++
     total += entry.duration
     longest = Math.max(longest, entry.duration)
   }
+
   return { longTaskCount: count, totalLongTaskDuration: total, longestTaskDuration: longest }
 }
 
@@ -81,15 +86,18 @@ export function waitForDelivery(signal: AbortSignal, duration: number): Promise<
       globalThis.document?.removeEventListener('visibilitychange', hidden)
       resolve(complete)
     }
+
     const aborted = () => finish(false)
     const hidden = () => {
       if (document.visibilityState !== 'visible') finish(false)
     }
     const timer = setTimeout(() => finish(true), duration)
+
     if (signal.aborted || (globalThis.document && document.visibilityState !== 'visible')) {
       finish(false)
       return
     }
+
     signal.addEventListener('abort', aborted, { once: true })
     globalThis.document?.addEventListener('visibilitychange', hidden)
   })
@@ -100,15 +108,18 @@ export function observeLongTasks() {
   let observer: PerformanceObserver | null = null
   let status: ExperimentResult['longTaskStatus'] = 'unsupported'
   const delivery = new AbortController()
+
   const hidden = () => {
     if (document.visibilityState !== 'visible') delivery.abort()
   }
   globalThis.document?.addEventListener('visibilitychange', hidden)
+
   const disconnect = () => {
     observer?.disconnect()
     observer = null
     globalThis.document?.removeEventListener('visibilitychange', hidden)
   }
+
   try {
     if (
       typeof PerformanceObserver !== 'undefined' &&
@@ -125,19 +136,23 @@ export function observeLongTasks() {
     observer?.disconnect()
     observer = null
   }
+
   return {
     get status() {
       return status
     },
+
     cancel() {
       delivery.abort()
       disconnect()
     },
+
     async finish(start: number, end: number, signal: AbortSignal): Promise<LongTaskMetrics> {
       const current = observer
       const aborted = () => delivery.abort()
       signal.addEventListener('abort', aborted, { once: true })
       if (signal.aborted) delivery.abort()
+
       try {
         if (!current) return { ...unavailableLongTasks }
         entries.push(...current.takeRecords())
@@ -145,6 +160,7 @@ export function observeLongTasks() {
         entries.push(...current.takeRecords())
         if (!complete || delivery.signal.aborted || current !== observer)
           return { ...unavailableLongTasks }
+
         status = 'collected'
         return summarizeLongTasks(entries, start, end)
       } catch {
@@ -163,6 +179,7 @@ export function estimateRenderOpportunity(signal: AbortSignal): Promise<number |
     const deadline = performance.now() + 250
     let frame: number | null = null
     let settled = false
+
     const finish = (time: number | null) => {
       if (settled) return
       settled = true
@@ -172,11 +189,13 @@ export function estimateRenderOpportunity(signal: AbortSignal): Promise<number |
       globalThis.document?.removeEventListener('visibilitychange', hidden)
       resolve(time)
     }
+
     const aborted = () => finish(null)
     const hidden = () => {
       if (document.visibilityState !== 'visible') finish(null)
     }
     const timer = setTimeout(() => finish(null), 250)
+
     if (
       signal.aborted ||
       !globalThis.document ||
@@ -187,8 +206,10 @@ export function estimateRenderOpportunity(signal: AbortSignal): Promise<number |
       finish(null)
       return
     }
+
     signal.addEventListener('abort', aborted, { once: true })
     document.addEventListener('visibilitychange', hidden)
+
     frame = requestAnimationFrame(() => {
       if (settled || signal.aborted) return
       frame = null
@@ -196,6 +217,7 @@ export function estimateRenderOpportunity(signal: AbortSignal): Promise<number |
         finish(null)
         return
       }
+
       frame = requestAnimationFrame(() => {
         if (settled) return
         frame = null
@@ -208,6 +230,7 @@ export function estimateRenderOpportunity(signal: AbortSignal): Promise<number |
 
 const retainedRuns: { marks: string[]; measures: string[] }[] = []
 let runCounter = 0
+
 export function newRunId() {
   return `${Date.now().toString(36)}-${++runCounter}`
 }
@@ -215,12 +238,15 @@ export function newRunId() {
 export function userTiming(experiment: ExperimentType, runId: string) {
   const names = { marks: [] as string[], measures: [] as string[] }
   retainedRuns.push(names)
+
   while (retainedRuns.length > 20) {
     const old = retainedRuns.shift()!
     old.marks.forEach((name) => performance.clearMarks?.(name))
     old.measures.forEach((name) => performance.clearMeasures?.(name))
   }
+
   const prefix = `${experiment}:${runId}`
+
   return {
     mark(label: string, time: number) {
       const name = `${prefix}:${label}`
@@ -231,6 +257,7 @@ export function userTiming(experiment: ExperimentType, runId: string) {
         /* User Timing may be restricted. */
       }
     },
+
     measure(label: string, start: number, end: number) {
       const name = `${prefix}:${label}`
       try {
@@ -286,6 +313,7 @@ export function timelineSegments(result: ExperimentResult | null) {
   const timing = result?.timing
   const origin = timing?.experimentStart ?? 0
   const span = timing ? timing.domReady - origin : 0
+
   return [
     { label: 'Fetch & Body Read', start: timing?.fetchStart, end: timing?.bodyReady },
     { label: 'JSON parsing', start: timing?.jsonParsingStart, end: timing?.jsonParsed },

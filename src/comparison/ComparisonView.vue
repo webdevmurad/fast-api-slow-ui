@@ -14,30 +14,23 @@ import { strategies } from './metrics'
 import type { ExperimentHandle } from '@/types/benchmark'
 import type { ExperimentType } from '@/types/performance'
 
-const { t, num } = useLabI18n()
-
-const mode = ref('latest')
-const activeExperiment = shallowRef<ExperimentType | null>(null)
-const runner = useTemplateRef<ExperimentHandle>('runner')
 const components = {
   baseline: BaselineView,
   pagination: PaginationView,
   virtualization: VirtualizationView,
 }
+
+const mode = ref('latest')
+const activeExperiment = shallowRef<ExperimentType | null>(null)
+const runner = useTemplateRef<ExperimentHandle>('runner')
+
+const { t, num } = useLabI18n()
 const store = useExperimentResults()
 const { state, message, completed, current, run, cancel } = useBenchmark(
-  async (experiment, signal) => {
-    if (signal.aborted) throw new DOMException('Aborted', 'AbortError')
-    activeExperiment.value = experiment
-    await nextTick()
-    if (!runner.value || signal.aborted) throw new DOMException('Aborted', 'AbortError')
-    return runner.value
-  },
-  async () => {
-    activeExperiment.value = null
-    await nextTick()
-  },
+  mountExperiment,
+  unmountExperiment,
 )
+
 const running = computed(() => state.value === 'running')
 const latestRuns = computed(() =>
   Object.fromEntries(
@@ -58,11 +51,27 @@ const mismatched = computed(() =>
     (item) => !comparableConditions(item.conditions, latestConditions.value[0]!.conditions),
   ),
 )
+
+async function mountExperiment(experiment: ExperimentType, signal: AbortSignal) {
+  if (signal.aborted) throw new DOMException('Aborted', 'AbortError')
+  activeExperiment.value = experiment
+  await nextTick()
+
+  if (!runner.value || signal.aborted) throw new DOMException('Aborted', 'AbortError')
+  return runner.value
+}
+
+async function unmountExperiment() {
+  activeExperiment.value = null
+  await nextTick()
+}
+
 async function start() {
   mode.value = 'benchmark'
   await nextTick()
   await run()
 }
+
 function clear() {
   if (running.value) return
   store.clearResults()
@@ -81,20 +90,21 @@ function clear() {
           {{ t('comparison.subtitle') }}
         </p>
       </div>
+
       <div class="flex flex-wrap gap-2">
-        <Button :disabled="running" @click="start">{{ t('comparison.run') }}</Button><Button
-          variant="outline"
-          :disabled="running"
-          @click="clear"
-          >{{ t('comparison.clear') }}</Button
-        >
+        <Button :disabled="running" @click="start">{{ t('comparison.run') }}</Button>
+        <Button variant="outline" :disabled="running" @click="clear">
+          {{ t('comparison.clear') }}
+        </Button>
       </div>
     </header>
+
     <Tabs v-model="mode">
-      <TabsList :aria-label="t('comparison.mode')"
-        ><TabsTrigger value="latest" :disabled="running">{{ t('comparison.latest') }}</TabsTrigger
-        ><TabsTrigger value="benchmark">{{ t('comparison.benchmark') }}</TabsTrigger></TabsList
-      >
+      <TabsList :aria-label="t('comparison.mode')">
+        <TabsTrigger value="latest" :disabled="running">{{ t('comparison.latest') }}</TabsTrigger>
+        <TabsTrigger value="benchmark">{{ t('comparison.benchmark') }}</TabsTrigger>
+      </TabsList>
+
       <TabsContent value="latest" class="mt-5 space-y-6">
         <p
           v-if="mismatched"
@@ -106,6 +116,7 @@ function clear() {
         <ComparisonResults :runs="latestRuns" :benchmark="false" />
         <ExperimentConditions :items="latestConditions" :benchmark="false" />
       </TabsContent>
+
       <TabsContent value="benchmark" class="benchmark-panel relative mt-5 space-y-6">
         <!-- Give the runner the panel width without adding page height or painting its table. -->
         <div
@@ -120,13 +131,15 @@ function clear() {
             benchmark
           />
         </div>
+
         <div class="rounded-xl border bg-surface p-5" role="status" aria-live="polite">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <p class="font-medium capitalize">{{ t(`comparison.states.${state}`) }}</p>
-            <Button v-if="running" variant="outline" @click="cancel()">{{
-              t('comparison.cancel')
-            }}</Button>
+            <Button v-if="running" variant="outline" @click="cancel()">
+              {{ t('comparison.cancel') }}
+            </Button>
           </div>
+
           <p v-if="running && current && completed < 18" class="mt-2 text-sm">
             {{
               t('comparison.currentRun', {
@@ -138,9 +151,11 @@ function clear() {
               })
             }}
           </p>
+
           <p class="mt-2 text-xs text-muted-foreground">
             {{ t('comparison.completedCount', { count: num(completed) }) }}
           </p>
+
           <progress
             :value="completed"
             max="18"
@@ -149,9 +164,11 @@ function clear() {
           >
             {{ t('comparison.progressValue', { count: num(completed) }) }}
           </progress>
+
           <p v-if="message" class="mt-3 text-sm" :role="state === 'error' ? 'alert' : undefined">
             {{ t(message) }}
           </p>
+
           <p
             v-if="store.benchmark.value && state !== 'completed'"
             class="mt-3 text-xs text-muted-foreground"
@@ -159,7 +176,9 @@ function clear() {
             {{ t('comparison.previousSeries') }}
           </p>
         </div>
+
         <ComparisonResults :runs="store.benchmark.value?.results ?? {}" benchmark />
+
         <ExperimentConditions
           :items="
             store.benchmark.value

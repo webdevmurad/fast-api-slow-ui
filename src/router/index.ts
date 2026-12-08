@@ -1,4 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+
 import BaselineView from '@/experiments/baseline/BaselineView.vue'
 import PaginationView from '@/experiments/pagination/PaginationView.vue'
 import VirtualizationView from '@/experiments/virtualization/VirtualizationView.vue'
