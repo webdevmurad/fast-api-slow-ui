@@ -2,8 +2,8 @@
 
 [Русский](README.ru.md) · [Live demo](https://webdevmurad.github.io/fast-api-slow-ui/) · [Performance research](docs/research/README.md)
 
-[![CI](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml/badge.svg?branch=dev)](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml)
-[![Package version](https://img.shields.io/github/package-json/v/webdevmurad/fast-api-slow-ui/dev)](package.json)
+[![CI](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml/badge.svg?branch=main)](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml)
+[![Package version](https://img.shields.io/github/package-json/v/webdevmurad/fast-api-slow-ui/main)](package.json)
 [![Vue 3 and TypeScript](https://img.shields.io/badge/Vue%203-TypeScript-35495e)](#technology-stack-and-verification)
 
 **A fast API response does not guarantee a fast user interface.** This lab
@@ -48,13 +48,13 @@ Frame callbacks and Long Tasks show how browser scheduling relates to that work.
 
 The [final technical audit](docs/audit/final-release-audit.md), its
 [follow-up validation](docs/audit/final-findings-validation.md) and the
-[performance research](docs/research/README.md) are complete. Publishing v1.0.0
-requires the owner's approval.
+[performance research](docs/research/README.md) are complete. See the
+[v1.0.0 release notes](docs/release/v1.0.0-release-notes.md).
 
 ## Live demo
 
 [Open the existing published demo](https://webdevmurad.github.io/fast-api-slow-ui/).
-The public demo may differ from current `dev`. Check the latest successful
+The public demo may differ from current `main`. Check the latest successful
 Pages deployment in Actions for its source revision.
 
 ![Comparison page with manual smoke-test results for Baseline, Pagination and Virtualization](docs/release/screenshots/comparison.jpg)
@@ -152,8 +152,8 @@ add forced layout reads.
 The light dashboard includes accessible navigation, keyboard focus, responsive
 metric cards, definition tooltips, compact measurement details, and a CSS timeline.
 Comparison is available at `/comparison`; the educational guide is at `/how-it-works`.
-No Pinia, persistent result history, export or backend is included. CI/Pages
-automation is prepared below, with publication blocked until audit clearance.
+Results are kept in memory. See [CI and GitHub Pages](#ci-and-github-pages) for
+the release workflow.
 
 ## How it works guide
 
@@ -513,8 +513,8 @@ universal superiority for production applications.
 
 ## CI and GitHub Pages
 
-The verified repository default branch is **dev**. `.github/workflows/ci-pages.yml`
-runs on pushes and pull requests to dev, with manual dispatch available. The verify
+The default and release branch is **main**. `.github/workflows/ci-pages.yml`
+runs on pushes and pull requests to `dev` and `main`. The verify
 job checks out code, installs pnpm from `packageManager` (9.7.1), sets up Node.js
 22.22.3 and a pnpm store cache keyed by `pnpm-lock.yaml`, then runs exactly one
 frozen-lockfile installation followed by typecheck, ESLint, Prettier, tests and a
@@ -530,48 +530,24 @@ package or repository-write permission is used.
 
 ### Release gate
 
-`.github/release-readiness.json` keeps publication disabled (`ready: false`).
-The audit and follow-up validation are linked in the [release report](docs/release/v1.0.0-release-report.md).
-Release approval is pending.
-`scripts/check-release-readiness.mjs` exposes that status to the workflow; malformed
-or inconsistent records fail closed. While blocked, CI still verifies the project,
-and ordinary push/PR runs upload no Pages artifact and skip deployment. Passing CI
-does **not** alone establish measurement validity. The gate is a reviewed release
-record, not an automatic proof that measurement methodology is valid.
+`.github/release-readiness.json` records approval and open blockers.
+`scripts/check-release-readiness.mjs` validates that record. A release deployment
+requires a manual workflow run on `main`, successful checks, `ready: true`, and
+an empty blocker list. CI pushes and PRs only verify the project. The deploy job
+publishes `dist` through the official Pages actions and the `github-pages` environment.
 
-After the owner approves publication, update the readiness record to `ready: true`
-with an empty blocker list. PRs and manual
-dispatches from feature branches cannot publish. Only a successful push/manual
-run on `refs/heads/dev`, with a clear gate, uploads **dist only** using the official
-Pages artifact action. The deploy job depends on verification and uses official
-configure-pages/deploy-pages with `pages: write`, `id-token: write` and the
-`github-pages` environment. CI otherwise has only `contents: read`. Concurrency
-keeps dev workflows ordered and serializes Pages deployment jobs.
-
-An owner-requested demo update can use `workflow_dispatch` (**Run workflow**) on
-**dev** with `publish_demo: true`, without changing `ready: false`. It still requires successful
-checks and an empty blocker list. This single dispatch publishes the demonstration.
-The input defaults to false and cannot authorize publication from a feature branch
-or pull request. Ordinary future pushes remain gated while release review is pending.
+An owner-requested demo can use the same manual workflow on `main` with
+`publish_demo: true` while `ready: false`, if checks pass and no blockers are recorded.
+The demo option defaults to false.
 
 ### Actions deployment setup
 
-1. Review the [release report](docs/release/v1.0.0-release-report.md) and obtain
-   owner approval before changing the release gate.
-2. Push the approved preparation changes through the normal PR process to dev.
-3. In repository **Settings → Pages → Build and deployment → Source**, select
-   **GitHub Actions**. The previous publication mechanism was legacy
-   `gh-pages`/root; Actions deployment uses the checked build artifact instead.
-4. Ensure Actions is enabled, vendor actions are allowed, and the `github-pages`
-   environment permits dev. Review any existing environment protection rules;
-   satisfy required approvals rather than removing them. No personal token is
-   required in the workflow.
-5. After readiness is clear, push the approved change to dev or run **CI and GitHub
-   Pages** manually with **dev** selected. Check the verify, artifact upload and
-   deployment outcomes. The environment link is the deployment's authoritative URL.
-6. Smoke-test all hash routes, JS/CSS/local fonts, `data/orders.json`, favicon,
-   manual runs/Reset, Benchmark/Cancel and the guide at the published base path.
-   Inspect console/network for 404s before declaring the new release successful.
+1. Review the [release report](docs/release/v1.0.0-release-report.md), confirm the
+   release gate, and tag the verified `main` commit.
+2. Set Pages source to **GitHub Actions** and allow `main` in the `github-pages` environment.
+3. Use **Run workflow** for **CI and GitHub Pages** on `main`. Use the default
+   demo option for an approved release. Confirm the deployment SHA matches the tag.
+4. Open the public site and check navigation, the dataset, and EN/RU.
 
 Production configuration stays at Vite base `/fast-api-slow-ui/` and Router hash
 history. JSON loads via BASE_URL; HTML favicon uses the same base. No guessed

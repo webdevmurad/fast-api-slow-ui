@@ -2,20 +2,20 @@
 
 [English](README.md) · [Демонстрация](https://webdevmurad.github.io/fast-api-slow-ui/) · [Материалы исследования](docs/research/README.md)
 
-[![CI](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml/badge.svg?branch=dev)](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml)
-[![Версия пакета](https://img.shields.io/github/package-json/v/webdevmurad/fast-api-slow-ui/dev)](package.json)
+[![CI](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml/badge.svg?branch=main)](https://github.com/webdevmurad/fast-api-slow-ui/actions/workflows/ci-pages.yml)
+[![Версия пакета](https://img.shields.io/github/package-json/v/webdevmurad/fast-api-slow-ui/main)](package.json)
 
 **Быстрый ответ API не гарантирует быстрый интерфейс.** Учебная лаборатория
 показывает работу клиента после ответа: чтение тела, разбор JSON, обновление
 состояния Vue и создание DOM. Все стратегии используют одни и те же 5 000 заказов.
 
 Финальный аудит, проверка исправлений и исследование производительности завершены.
-Публикация v1.0.0 ожидает разрешения владельца.
+См. [заметки о релизе v1.0.0](docs/release/v1.0.0-release-notes.md).
 
 ## Демонстрация
 
 [Открыть опубликованную демонстрацию](https://webdevmurad.github.io/fast-api-slow-ui/).
-Опубликованная версия может отличаться от текущей `dev`. Ревизия доступна в
+Опубликованная версия может отличаться от текущей `main`. Ревизия доступна в
 последнем успешном деплое Pages в Actions.
 
 [Снимок страницы сравнения](docs/release/screenshots/comparison.jpg) показывает три
@@ -188,26 +188,19 @@ Lucide, локальный Inter, vue-i18n, Vitest и Vue Test Utils. Backend и
 
 ## GitHub Pages
 
-Основная ветка — `dev`. CI проверяет push и PR, устанавливает зависимости с frozen
+Основная и релизная ветка — `main`. CI проверяет push и PR в `dev` и `main`,
+устанавливает зависимости с frozen
 lockfile, выполняет typecheck, ESLint, Prettier, тесты и production build. Base path
 Vite — `/fast-api-slow-ui/`; JSON учитывает BASE_URL, маршруты используют hash history.
 
-Финальная публикация требует проверки замечаний аудита, разрешения владельца,
-`ready: true` и пустого списка `blockingFindings`. Для GitHub Pages нужны
-**Settings → Pages → Source → GitHub Actions** и подходящие правила environment
-`github-pages`. Только успешный push или ручной запуск на **dev** с разрешённым
-release gate публикует `dist`; deploy зависит от успешного verify. PR и ручные
-запуски из других веток не публикуются. Успешный CI сам по себе не подтверждает
-достоверность измерений или готовность чисел для статьи.
+Релиз публикуется через **Run workflow** из `main`. Для этого требуются успешный
+CI, `ready: true` и пустой список `blockingFindings`. Источник Pages —
+**GitHub Actions**, среда публикации — `github-pages`. После публикации сверьте
+SHA деплоя с тегом. Push и PR только запускают проверки.
 
-Отдельное обновление демонстрации по запросу владельца доступно через
-`workflow_dispatch` (**Run workflow**) на **dev** с `publish_demo: true`, без
-изменения `ready: false`. Оно также требует успешных проверок и пустого списка
-`blockingFindings`. Это разрешение только на одну демонстрационную публикацию,
-а не подтверждение завершения финального аудита, валидации чисел статьи или
-готовности финального релиза. По умолчанию `publish_demo` равен `false`;
-параметр не разрешает публикацию PR или других веток. Следующие обычные push
-остаются закрыты release gate, пока проверка и одобрение релиза не завершены.
+По запросу владельца при `ready: false` можно запустить тот же workflow из
+`main` с `publish_demo: true`. Для демонстрации также требуются успешные проверки
+и пустой список `blockingFindings`. По умолчанию `publish_demo` равен `false`.
 
 ## Дополнительные материалы и лицензия
 
