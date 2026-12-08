@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (prepared, publication pending)
+## 1.0.0
 
 - Added Baseline, client-side Pagination and custom Virtualization experiments on
   the same deterministic dataset of 5,000 orders.
